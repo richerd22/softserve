@@ -145,3 +145,29 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 - The poster type. It asks for Helvetica Neue Condensed Black, which is on Macs but not on this Linux box, so the screenshots show a fallback.
 
 **Stop E** - yours: hosting and the DNS record. Proposal: GitHub Pages like curtain.cold.fyi, with `docs/drafts/pages.yml` moved into `.github/workflows/`. Nothing is hosted.
+
+## M7 / M8 / M9 - prepared, not done (Dec 14)
+
+**Built**
+
+- `installer/App.m` - the installer, modelled on Safety Curtain's: Install / Update, Flavours Folder, Make Flavours (opens the site), Uninstall to the Trash. Never overwrites your Flavours folder. Also `--install`, `--uninstall`, `--status` from a terminal.
+- `plugin/build-mac.sh` now builds the app around the plugin folder; `tools/release.sh` signs and notarizes twice like Safety Curtain, with SIGN_ID and NOTARY_PROFILE from your shell. It makes zip files and publishes nothing.
+- `README.md`, `LICENSE` (Safety Curtain's MIT text, plus the FFGL SDK's notice).
+- `plugin/build-win.bat` and `docs/drafts/windows.yml` - Windows build with Visual Studio, GLEW taken from the FFGL repository at the pinned commit. The workflow is a draft outside `.github/`.
+- `docs/drafts/juicebar-note.md`, `docs/drafts/forum-post.md` - drafts only.
+
+**Checked, and how**
+
+- The two shell scripts pass `bash -n`.
+- Windows: the same sources link into a DLL with MinGW against FFGL's own glew32s.lib (see M3/M4).
+
+**Not verified**
+
+- `installer/App.m` has never been compiled - there is no Mac here. Same for `plugin/build-mac.sh` and `tools/release.sh` past a syntax check.
+- `plugin/build-win.bat` and the Windows workflow have never run.
+- No app icon yet: `installer/AppIcon.icns` does not exist, so the app gets the default icon. Design work, yours or later.
+
+**Waiting on**
+
+- Mac folder (Remote Control) - to build, run the probe, and get Soft Serve into Resolume (stops C and D).
+- Stop G (sign, notarize, release, go public with the site), stop H (the workflow, who tests on Windows), stop I (send or not).
