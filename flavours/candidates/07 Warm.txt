@@ -1,0 +1,15 @@
+# Warm - candidates for the cut at stop F. Not a tub file: more than 8 lines, and a number in front of each.
+083 softserve1 / Caramel / C8742A E8A45C F5D29E 8A4A18 FFF0D6 / soft 65 / grain 15 / move 35
+084 softserve1 / Dulce de Leche / B5763A D9A066 F2D3A8 7A4A22 FFEBD0 / soft 70 / grain 15 / move 30
+085 softserve1 / Honeycomb / F2A900 FFC93C FFE7A0 C47A00 5A3300 / soft 60 / grain 20 / move 40
+086 softserve1 / Pumpkin Spice / D9661F F2994A 8A3A12 F5C890 4A1E0A / soft 60 / grain 20 / move 35
+087 softserve1 / Cinnamon Roll / A65A2E D99A6C F5E1C8 6E3618 FFF6EA / soft 65 / grain 20 / move 35
+088 softserve1 / Apricot / F7A25C FFC48A FFE2C4 E07A3A FFF4E8 / soft 70 / grain 10 / move 35
+089 softserve1 / Toffee / 8A5220 B87A3D E0B077 4A2A0E F5DDBA / soft 60 / grain 20 / move 30
+090 softserve1 / Saffron / F5A300 FFCC33 E06A00 FFE699 7A2E00 / soft 55 / grain 15 / move 45
+091 softserve1 / Brown Butter / 8C5A2B C69560 EBD2A6 5A3517 F7EBD7 / soft 70 / grain 20 / move 30
+092 softserve1 / Chai / B07C52 D8B08A F0DEC8 7A4F2E E6C9A8 / soft 75 / grain 20 / move 30
+093 softserve1 / Hot Fudge Sundae / 2B120A FFF6EA 7A2E1A D91E36 F2D7B8 / soft 50 / grain 20 / move 45
+094 softserve1 / Sweet Potato Pie / C2552A E8874F F5C29A 7A2E14 FFE6CC / soft 65 / grain 15 / move 35
+095 softserve1 / Marmalade / F27A12 FFA94D FFD299 B84A00 FFF0D9 / soft 60 / grain 15 / move 40
+096 softserve1 / Ginger Snap / 9C4A1A C97B3F E8B583 5E2A0C F5DCC0 / soft 60 / grain 25 / move 35

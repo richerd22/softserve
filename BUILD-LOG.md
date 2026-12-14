@@ -101,3 +101,23 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 **For stop B**
 
 - The edges between colour fields are softer than M1's first try but still fairly crisp - you can see a seam move across. Say if you want them softer.
+
+## M6 - the candidates (Dec 14) - drafted, waiting on the cut
+
+**Built**
+
+- `tools/candidates.py` -> `flavours/candidates/` - 146 candidates, numbered, in 11 tubs. `flavours/candidates/CUT.md` explains the cut.
+- `sheets/candidates/` - one sheet per tub (plain, hue rotated, colorized) and `00 all.png`.
+- `flavours/02 After Hours.txt`, `flavours/03 Neon.txt` - provisional, so the plugin has its 24 built-in flavours now.
+
+**Checked, and how**
+
+- Every candidate parses with the site's reader (the sheet script stops on any that does not).
+- Looked at all the sheets.
+
+**Not verified**
+
+- Trademarks for any name. Known brand names were left out from memory only.
+- Whether E5170F is the Alarm Box red.
+
+**Stop F** - yours: the numbers to kill. See CUT.md for the Guest tub question.

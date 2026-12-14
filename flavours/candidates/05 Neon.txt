@@ -1,0 +1,15 @@
+# Neon - candidates for the cut at stop F. Not a tub file: more than 8 lines, and a number in front of each.
+056 softserve1 / Electric Lime / 0A0F05 B6FF1A 39FF88 1A3300 F2FF8A / soft 45 / grain 20 / move 55
+057 softserve1 / Hot Pink / FF1A8C FF66B3 2A0018 FF99CC 8C004D / soft 50 / grain 20 / move 50
+058 softserve1 / Laser Lemon / FFFF1A FFE600 1A1A00 FFF599 FF9900 / soft 50 / grain 15 / move 50
+059 softserve1 / Cyber Grape / 1A0033 7A00FF D500FF 00E5FF 0A001A / soft 45 / grain 20 / move 55
+060 softserve1 / Blue Raspberry Slush / 001A66 0066FF 00E5FF 66FFFF 000A33 / soft 45 / grain 20 / move 55
+061 softserve1 / Sour Apple / 66FF00 CCFF33 003300 99FF66 1AFF8C / soft 50 / grain 20 / move 50
+062 softserve1 / Tangerine Fizz / FF5500 FF9900 FF2200 FFCC00 330A00 / soft 50 / grain 15 / move 50
+063 softserve1 / Ultraviolet / 0D001A 5500FF 9933FF FF00CC 1A0033 / soft 45 / grain 25 / move 55
+064 softserve1 / Glow Stick / 00FF99 00FFEE 001A12 66FFCC 00CC66 / soft 45 / grain 20 / move 55
+065 softserve1 / Cotton Candy Rave / FF33CC 33CCFF FF99EE 99E6FF 1A001A / soft 45 / grain 20 / move 55
+066 softserve1 / Fruit Punch / FF0033 FF6600 FF0099 FFCC00 330008 / soft 45 / grain 20 / move 55
+067 softserve1 / Bubblegum Shock / FF4DD2 00E5FF FFF000 FF0080 0A0A1A / soft 40 / grain 20 / move 60
+068 softserve1 / Toxic Mint / 00FFB3 0A1A14 33FF99 B3FFE6 00805A / soft 45 / grain 25 / move 50
+069 softserve1 / Plasma / FF0066 6600FF 00CCFF 1A0033 FF66CC / soft 40 / grain 20 / move 60

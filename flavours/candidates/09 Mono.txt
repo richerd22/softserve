@@ -1,0 +1,13 @@
+# Mono - candidates for the cut at stop F. Not a tub file: more than 8 lines, and a number in front of each.
+111 softserve1 / Milk / FFFFFF F5F3EF E8E5DE FAF8F4 / soft 85 / grain 20 / move 25
+112 softserve1 / Charcoal / 1A1A1A 2E2E2E 454545 0D0D0D / soft 65 / grain 30 / move 30
+113 softserve1 / All Strawberry / FFD6DE F7A1B2 E8586E B32E48 / soft 65 / grain 15 / move 35
+114 softserve1 / All Blueberry / D9DEFF 9CA6F0 5A66D1 2A3399 / soft 65 / grain 15 / move 35
+115 softserve1 / All Lime / EFFFC2 C8F060 8FD13F 4E9A2A / soft 65 / grain 15 / move 35
+116 softserve1 / All Mango / FFE6B3 FFC266 FF9E1A D96E00 / soft 65 / grain 15 / move 35
+117 softserve1 / All Grape / EAD9F5 C79BE6 9A5AD1 5E2A99 / soft 65 / grain 15 / move 35
+118 softserve1 / All Mint / E0FFF2 A8F0D2 5BD1A8 1F8A66 / soft 65 / grain 15 / move 35
+119 softserve1 / All Chocolate / C08457 8A5232 5A3221 2B160E / soft 65 / grain 20 / move 35
+120 softserve1 / Grey Matter / D9D9D9 A6A6A6 737373 404040 F2F2F2 / soft 70 / grain 30 / move 30
+121 softserve1 / All Cherry / FFC2CC E04A5F A3122E 5E0A18 / soft 60 / grain 15 / move 40
+122 softserve1 / All Ocean / C2EEFF 66C7F2 1E8AC7 0A4A73 / soft 65 / grain 15 / move 35

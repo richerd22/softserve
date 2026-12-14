@@ -1,0 +1,14 @@
+# Boston - candidates for the cut at stop F. Not a tub file: more than 8 lines, and a number in front of each.
+029 softserve1 / Boston Cream / F5E6B8 E8C97A 2B160E FFF6DC 5A3221 / soft 60 / grain 20 / move 35
+030 softserve1 / Jimmies / 3A1F14 FF5C8A FFD23F 3EC1D3 F6EBD9 7A4328 / soft 45 / grain 30 / move 55
+031 softserve1 / Frappe / D9BFA0 F2E6D6 8A5A3C FFF9F0 B58A66 / soft 70 / grain 20 / move 35
+032 softserve1 / Common at Dusk / 1B2A4A 3E5C8A E08A5F F2C38B 0E1626 / soft 60 / grain 20 / move 35
+033 softserve1 / Harbour Fog / B8C4CC 8A9BA8 E6ECEF 5C6E7A D0D9DE / soft 80 / grain 25 / move 25
+034 softserve1 / Brownstone / 6B3A2A 9C5B43 C98B6B 3A1E15 E2C2A8 / soft 60 / grain 25 / move 30
+035 softserve1 / Indian Pudding / 8A4B1F C27A3D 4A2410 E8B57E F5DEC0 / soft 65 / grain 20 / move 30
+036 softserve1 / Snow Day / FFFFFF E8EEF3 C9D6E0 F7FAFC A9BAC8 / soft 80 / grain 30 / move 25
+037 softserve1 / Late Train / 0B0F1A 1F3A5F E8B04A 26150F 4A6C8F / soft 55 / grain 25 / move 40
+038 softserve1 / Brick and Ivy / 8E3B2E 2F5D3A B5654A 1D3A24 D9A38A / soft 55 / grain 20 / move 35
+039 softserve1 / Cranberry Bog / 7A0F24 B3203A E04A5F 3A0812 F2A0AE / soft 60 / grain 20 / move 35
+040 softserve1 / Maple Walnut / C8873A F0C98A 6B3D1E FFF0D6 9A5A28 / soft 65 / grain 20 / move 30
+041 softserve1 / Clam Shack / F2E8D5 D9C3A0 8FA9B5 FFFFFF C79F6E / soft 70 / grain 25 / move 30

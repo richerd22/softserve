@@ -1,0 +1,9 @@
+# After Hours
+softserve1 / Last Call / 120818 3B0F45 8A1E6B E04A8C 06030A / soft 55 / grain 25 / move 40
+softserve1 / Espresso Martini / 120A06 3A2216 C9A27A 241309 F2E3CC / soft 55 / grain 25 / move 35
+softserve1 / Blackberry Night / 0E0614 2A0F3D 4E1C6B 7E3FA0 05020A / soft 55 / grain 25 / move 40
+softserve1 / Ube After Dark / 120A1F 3B1F66 6A3FA6 B39DDB 07040D / soft 55 / grain 25 / move 40
+softserve1 / Coal and Ember / 0A0605 2A0E08 8C2A10 E8622A 140805 / soft 50 / grain 30 / move 45
+softserve1 / Deep Sea Salt / 04121A 0B2B3D 145A73 5FA8BF 020A0F / soft 60 / grain 25 / move 35
+softserve1 / Wine Gum / 1A0612 5A0F2E 8E1B47 2A3F8C 0A030A / soft 50 / grain 25 / move 45
+softserve1 / Afterglow / 0F0A1A 2E1A3F 8A3A5A E07A5A 1A0F2A / soft 55 / grain 25 / move 40

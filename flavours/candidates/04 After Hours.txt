@@ -1,0 +1,15 @@
+# After Hours - candidates for the cut at stop F. Not a tub file: more than 8 lines, and a number in front of each.
+042 softserve1 / Last Call / 120818 3B0F45 8A1E6B E04A8C 06030A / soft 55 / grain 25 / move 40
+043 softserve1 / Espresso Martini / 120A06 3A2216 C9A27A 241309 F2E3CC / soft 55 / grain 25 / move 35
+044 softserve1 / Black Sesame / 16151A 2E2C33 4D4A54 8A8792 0A0A0D / soft 60 / grain 30 / move 30
+045 softserve1 / Midnight Fudge / 0D0604 2B140B 4E2617 1A0A05 6E3A22 / soft 60 / grain 25 / move 35
+046 softserve1 / Blackberry Night / 0E0614 2A0F3D 4E1C6B 7E3FA0 05020A / soft 55 / grain 25 / move 40
+047 softserve1 / Dark Cherry Cola / 140406 3D0A12 6E1420 A62A35 08020A / soft 55 / grain 25 / move 40
+048 softserve1 / Smoke Vanilla / 1A1714 3A332C 6E6255 C9B89E 0D0B09 / soft 65 / grain 30 / move 30
+049 softserve1 / Ube After Dark / 120A1F 3B1F66 6A3FA6 B39DDB 07040D / soft 55 / grain 25 / move 40
+050 softserve1 / Coal and Ember / 0A0605 2A0E08 8C2A10 E8622A 140805 / soft 50 / grain 30 / move 45
+051 softserve1 / Deep Sea Salt / 04121A 0B2B3D 145A73 5FA8BF 020A0F / soft 60 / grain 25 / move 35
+052 softserve1 / Liquorice / 080808 1F1A1C 3A1F2A 5E2A3F 000000 / soft 60 / grain 30 / move 35
+053 softserve1 / Wine Gum / 1A0612 5A0F2E 8E1B47 2A3F8C 0A030A / soft 50 / grain 25 / move 45
+054 softserve1 / Velvet Hour / 1C0A14 4A1430 2A1A4A 8A2A50 0A050C / soft 60 / grain 25 / move 35
+055 softserve1 / Afterglow / 0F0A1A 2E1A3F 8A3A5A E07A5A 1A0F2A / soft 55 / grain 25 / move 40

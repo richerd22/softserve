@@ -1,0 +1,15 @@
+# Sorbet - candidates for the cut at stop F. Not a tub file: more than 8 lines, and a number in front of each.
+015 softserve1 / Lemon Sorbet / FFF3A3 FFE45C FFFBE0 F2C230 FFFFFF / soft 70 / grain 10 / move 35
+016 softserve1 / Raspberry Sorbet / E0245E FF6F91 FFC2D1 A3123F FFE8EE / soft 60 / grain 15 / move 40
+017 softserve1 / Mango / FFB347 FF8C1A FFD98A F26B1D FFF0C7 / soft 65 / grain 10 / move 40
+018 softserve1 / Blood Orange / C81D25 F26430 FF9E58 5E0B15 FFD0A8 / soft 55 / grain 15 / move 45
+019 softserve1 / Lime / C8F060 8FD13F EFFFB8 4E9A2A F7FFE6 / soft 65 / grain 10 / move 40
+020 softserve1 / Passion Fruit / F9C80E F86624 EA3546 662E9B FFE6A0 / soft 50 / grain 15 / move 50
+021 softserve1 / Watermelon / FF4F6D FF8FA3 2F8F4E FFD3DB 1B5E33 / soft 55 / grain 15 / move 45
+022 softserve1 / Grapefruit / FF8A80 FFB3A7 FFD9CF E85D5D FFF2EC / soft 70 / grain 10 / move 35
+023 softserve1 / Peach / FFCBA4 FFA978 FFE6D3 F28A5B FFF5EC / soft 75 / grain 10 / move 30
+024 softserve1 / Blackcurrant / 3C0F3D 7B2A6E B44C9A E6A4D6 1E0620 / soft 55 / grain 20 / move 40
+025 softserve1 / Kiwi / 9CCB3B 5E8C23 E8F5C4 3D2B1F C9E77A / soft 60 / grain 15 / move 40
+026 softserve1 / Cantaloupe / FFB27A F7C59F FFE0C2 E88D4F FFF4E8 / soft 75 / grain 10 / move 30
+027 softserve1 / Pink Lemonade / FFD1DC FFF59D FF8FAB FFFBEA FFB3C6 / soft 70 / grain 10 / move 40
+028 softserve1 / Cucumber Mint / D8F3DC 95D5B2 F1FFF5 52B788 B7E4C7 / soft 75 / grain 10 / move 30

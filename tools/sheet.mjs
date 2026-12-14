@@ -1,6 +1,7 @@
 // Contact sheets, drawn by the real shader in headless Chromium.
 //   node tools/sheet.mjs m1                     sheets/m1-blends.png: the 8 Classics and the 7 halfway blends
 //   node tools/sheet.mjs tubs [file ...]        sheets/<tub>.png per tub: plain, hue rotated, colorized
+//   node tools/sheet.mjs candidates             sheets/candidates/*.png: the M6 drafts, numbered, plus all.png
 //   node tools/sheet.mjs frames                 sheets/m1-motion.png: one flavour over two minutes
 // Options: --t=<motion time>  --w=<tile width>
 import fs from 'node:fs';
@@ -93,6 +94,26 @@ if( mode === 'm1' ) {
 		}
 		await sheet( `Soft Serve - ${tub.name}`, tiles, 6, path.join( outDir, f.replace( /\.txt$/, '.png' ) ) );
 	}
+}
+else if( mode === 'candidates' ) {
+	const dir = path.join( root, 'flavours/candidates' ), outDir = path.join( root, 'sheets/candidates' );
+	const all = [];
+	for( const f of fs.readdirSync( dir ).filter( f => f.endsWith( '.txt' ) ).sort() ) {
+		const tubName = f.replace( /^\d+ /, '' ).replace( /\.txt$/, '' ), tiles = [];
+		for( const line of fs.readFileSync( path.join( dir, f ), 'utf8' ).split( '\n' ) ) {
+			const m = line.match( /^(\d{3}) (.*)$/ );
+			if( !m ) continue;
+			const r = F.parse( m[ 2 ] );
+			if( !r.ok ) throw new Error( line + ': ' + r.error );
+			const label = `${m[ 1 ]}  ${r.flavour.name}`, code = m[ 2 ];
+			tiles.push( { label, sub: 'plain', code, t: T } );
+			tiles.push( { label, sub: 'hue rotate 0.33', code, t: T, hue: 0.33 } );
+			tiles.push( { label, sub: 'colorize amber', code, t: T, colorize: 1 } );
+			all.push( { label, sub: tubName, code, t: T } );
+		}
+		await sheet( `Soft Serve - ${tubName} - candidates (each: plain, hue rotated, colorized)`, tiles, 6, path.join( outDir, f.replace( /\.txt$/, '.png' ) ) );
+	}
+	await sheet( `Soft Serve - all ${ all.length } candidates. Reply with the numbers to kill.`, all, 10, path.join( outDir, '00 all.png' ) );
 }
 if( errors.length ) { console.log( 'page errors:', errors ); process.exitCode = 1; }
 await browser.close();
