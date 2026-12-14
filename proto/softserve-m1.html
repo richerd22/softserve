@@ -164,8 +164,8 @@ var TUBS = [{"file":"Classics","text":"# Classics\nsoftserve1 / Vanilla Bean / F
 
 		var name = words( parts[ 1 ] ).join( ' ' );
 		if( name === '' ) return fail( 'name is empty' );
-		if( name.length > 32 ) return fail( 'name is longer than 32 characters' );
 		if( !NAME_OK.test( name ) ) return fail( 'name has a character that is not allowed' );
+		if( name.length > 32 ) return fail( 'name is longer than 32 characters' );
 
 		var cols = words( parts[ 2 ] );
 		if( cols.length < 4 ) return fail( 'needs at least 4 colours' );
