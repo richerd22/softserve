@@ -14,8 +14,8 @@ prove Resolume does what we hope with them.
 Quit Resolume first.
 
 ```
-./build.sh probe install            # Arena
-./build.sh probe install avenue     # Avenue
+plugin/build-mac.sh probe install            # Arena
+plugin/build-mac.sh probe install avenue     # Avenue
 ```
 
 That puts probe A in `~/Documents/Resolume Arena/Extra Effects/SS Probe/`.
@@ -38,7 +38,7 @@ help for your version. Every probe line starts with `SS Probe:`.
 | 9 | What do BPM and bar phase look like? | Play the deck at 120 BPM. **Beat readout** shows "bpm phase". The white bar on the bottom fills once per... bar or beat? Log lines show each wrap. | Follow the beat swirls once a bar. If phase wraps every beat, change it. | not run |
 | 10 | What GL does Resolume give us? | Read the `GL_VERSION`, `GL_RENDERER`, `GLSL` lines in the log. | Shader is `#version 410 core`. | not run |
 | 11 | Host name and plugin folder | `host` and `plugin folder` lines in the log. | Flavours folder location. | not run |
-| 12 | Saved compositions survive a new param | Save a composition with probe A in it (set some knobs). Quit. Run `./build.sh probe` and copy `build/probe/B` over the installed folder. Open the composition. Knobs kept? **Added in B** at its default (0.75)? | Adding params in v1.1 without breaking people's sets. | not run |
+| 12 | Saved compositions survive a new param | Save a composition with probe A in it (set some knobs). Quit. Run `plugin/build-mac.sh probe` and copy `build/probe/B` over the installed folder. Open the composition. Knobs kept? **Added in B** at its default (0.75)? | Adding params in v1.1 without breaking people's sets. | not run |
 | 13 | Two copies at once | Put SS Probe in two clips. Grow the list in one. Does the other change? | Each Soft Serve clip has its own tub list. | not run |
 
 ## What to send back

@@ -70,7 +70,7 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 **Built**
 
 - `plugin/src/SoftServe.{h,cpp}`, `engine.{h,cpp}`, `store.{h,cpp}` - the FFGL source plugin. 34 parameters (see NOTES.md).
-- `build.sh` - Mac build, universal, ad-hoc signed unless SIGN_ID is set; `install`, `probe`, `linux` targets.
+- `plugin/build-mac.sh` - Mac build, universal, ad-hoc signed unless SIGN_ID is set; `install`, `probe`, `linux` targets.
 - `probe/Probe.cpp` and `probe/PROBE.md` - 13 questions only Resolume can answer.
 - `tools/host/host.cpp` - a small FFGL host for Linux (EGL, no window) that loads the plugin through plugMain only and writes PNGs.
 - `tools/compare-plugin.mjs` - plugin frame vs browser frame.

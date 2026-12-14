@@ -1,18 +1,18 @@
 #!/bin/bash
 # Builds Soft Serve for the Mac (universal arm64 + x86_64). Needs only the Xcode command line tools.
 #
-#   ./build.sh                  build/Soft Serve/            the plugin folder (bundle + Flavours)
-#   ./build.sh install          also copy the plugin folder into Arena's Extra Effects (quit Resolume first)
-#   ./build.sh install avenue   same, for Avenue
-#   ./build.sh probe            build/probe/A and build/probe/B: the throwaway probe (see probe/PROBE.md)
-#   ./build.sh probe install    also copy probe A into Arena's Extra Effects
-#   ./build.sh linux            build/SoftServe.so and build/host, for the checks in tools/ (Linux only)
+#   plugin/build-mac.sh                  build/Soft Serve/            the plugin folder (bundle + Flavours)
+#   plugin/build-mac.sh install          also copy the plugin folder into Arena's Extra Effects (quit Resolume first)
+#   plugin/build-mac.sh install avenue   same, for Avenue
+#   plugin/build-mac.sh probe            build/probe/A and build/probe/B: the throwaway probe (see probe/PROBE.md)
+#   plugin/build-mac.sh probe install    also copy probe A into Arena's Extra Effects
+#   plugin/build-mac.sh linux            build/SoftServe.so and build/host, for the checks in tools/ (Linux only)
 #
 # Set SIGN_ID="Developer ID Application: Name (TEAMID)" to sign for distribution
 # (default is an ad-hoc signature, which only works on the Mac that built it).
 # Nothing here signs with a real identity unless you set SIGN_ID yourself.
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 VERSION=1.0.0
 OUT="build/Soft Serve"
@@ -108,5 +108,5 @@ case "${1:-}" in
       echo "Installed to $DEST"
     fi
     ;;
-  *) echo "usage: ./build.sh [install [avenue] | probe [install [avenue]] | linux]"; exit 2 ;;
+  *) echo "usage: plugin/build-mac.sh [install [avenue] | probe [install [avenue]] | linux]"; exit 2 ;;
 esac

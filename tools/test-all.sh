@@ -13,7 +13,7 @@ SOFTSERVE_WRITE="$T/cpp.txt" SOFTSERVE_CROSS="$T/js.txt" sh plugin/test.sh
 SOFTSERVE_CROSS="$T/cpp.txt" node tools/test-flavour.mjs
 # The plugin itself, on Linux, if the GL libraries are here (see tools/host/host.cpp).
 if [ "$(uname)" = Linux ] && [ -f /usr/include/EGL/egl.h ] && [ -f /usr/include/GL/glew.h ]; then
-	./build.sh linux >/dev/null 2>&1 || { echo "plugin build failed - run ./build.sh linux"; exit 1; }
+	plugin/build-mac.sh linux >/dev/null 2>&1 || { echo "plugin build failed - run plugin/build-mac.sh linux"; exit 1; }
 	F="$T/flavours"; rm -rf "$F"; mkdir -p "$F"
 	OUT=$(SOFTSERVE_FLAVOURS="$F" build/host build/SoftServe.so run 160 90 \
 		"frames 2;display 0;text 7=softserve1 / Check / 112233 445566 778899 aabbcc;frames 1;display 0;event 8;elements 5" 2>&1)
