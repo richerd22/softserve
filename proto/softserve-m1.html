@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Serve - M1, the look</title>
+<style>
+:root {
+	--ink: #fff;
+	--dim: rgba(255,255,255,.62);
+	--glass: rgba(12,10,14,.55);
+	--line: rgba(255,255,255,.16);
+	--sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+	--mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font: 15px/1.4 var(--sans); overflow: hidden; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+.hidden .ui { display: none; }
+.mark { position: fixed; top: 22px; left: 26px; font-weight: 800; letter-spacing: .32em; font-size: 13px; text-transform: uppercase; mix-blend-mode: difference; }
+.mark small { display: block; font-weight: 500; letter-spacing: .08em; text-transform: none; opacity: .8; margin-top: 4px; }
+.stats { position: fixed; top: 22px; right: 26px; font: 12px/1.5 var(--mono); text-align: right; mix-blend-mode: difference; }
+.panel { position: fixed; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: minmax(280px, 1.1fr) 2fr; gap: 18px;
+	padding: 18px 20px; background: var(--glass); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
+	border: 1px solid var(--line); border-radius: 14px; }
+.name { font-size: clamp(34px, 5vw, 64px); font-weight: 850; letter-spacing: -.03em; line-height: .95; margin: 0 0 10px; }
+.tub { font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.code { font: 12px/1.45 var(--mono); color: var(--dim); word-break: break-word; margin-bottom: 10px; }
+.knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; align-content: start; }
+label { display: block; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+label b { color: var(--ink); font-weight: 600; float: right; letter-spacing: 0; }
+input[type=range] { width: 100%; margin: 8px 0 0; accent-color: #fff; }
+button { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #000; background: #fff; border: 0; border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+button.on { background: #fff; color: #000; }
+button:active { transform: translateY(1px); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.keys { font: 11px/1.6 var(--mono); color: var(--dim); }
+kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: var(--ink); }
+.codes { position: fixed; top: 70px; right: 16px; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 330px); overflow: auto; display: none;
+	padding: 14px 16px; background: var(--glass); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--line); border-radius: 14px; }
+.codes.open { display: block; }
+.codes div { font: 11.5px/1.45 var(--mono); padding: 8px 0; border-bottom: 1px solid var(--line); cursor: copy; }
+.codes div:last-child { border: 0; }
+.codes div:hover { color: #fff; }
+.toast { position: fixed; left: 50%; top: 22px; transform: translateX(-50%); background: #fff; color: #000; font: 600 12px var(--mono); padding: 8px 12px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+.err { position: fixed; inset: 0; display: grid; place-items: center; padding: 40px; font: 14px var(--mono); }
+@media (max-width: 760px) { .panel { grid-template-columns: 1fr; } .keys { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+	<div class="mark">Soft Serve<small>M1 - the look. Not the plugin yet.</small></div>
+	<div class="stats" id="stats"></div>
+	<div class="codes" id="codes"></div>
+	<div class="panel">
+		<div>
+			<div class="tub" id="tub"></div>
+			<h1 class="name" id="name"></h1>
+			<div class="code" id="code"></div>
+			<div class="row">
+				<button id="copy">Copy code</button>
+				<button class="ghost" id="showcodes">All codes</button>
+				<button class="ghost" id="k4">4K</button>
+			</div>
+		</div>
+		<div>
+			<div class="knobs">
+				<div><label>Flavour <b id="vflavour"></b></label><input id="flavour" type="range" min="0" max="1" step="0.001" value="0"></div>
+				<div><label>Melt <b id="vmelt"></b></label><input id="melt" type="range" min="0" max="1" step="0.001" value="0.25"></div>
+				<div><label>Sprinkles <b id="vsprinkles"></b></label><input id="sprinkles" type="range" min="0" max="1" step="0.001" value="0.5"></div>
+				<div><label>Pulse <b id="vpulse"></b></label><input id="pulse" type="range" min="0" max="1" step="0.001" value="0"></div>
+				<div><label>Test - hue rotate <b id="vhue"></b></label><input id="hue" type="range" min="0" max="1" step="0.001" value="0"></div>
+				<div><label>Test - colorize <b id="vcolorize"></b></label><input id="colorize" type="range" min="0" max="1" step="0.001" value="0"></div>
+			</div>
+			<div class="row" style="margin-top:14px; justify-content: space-between">
+				<div class="row"><button id="swirl">Swirl</button><button class="ghost" id="beat">Follow 120 BPM</button></div>
+				<div class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> flavour &nbsp; <kbd>1</kbd>-<kbd>8</kbd> jump &nbsp; <kbd>[</kbd><kbd>]</kbd> melt &nbsp; <kbd>space</kbd> swirl &nbsp; hold <kbd>P</kbd> pulse &nbsp; <kbd>U</kbd> hide all</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var CORE = "// Soft Serve - the drawing code. This is the only copy.\n//\n// The plugin (GLSL 4.10 core) and the site (WebGL2, GLSL ES 3.00) both paste this\n// file between their own few lines of wrapper. If you change it, run\n// `node tools/build.mjs` so both get the new copy, and look at it in both.\n//\n// Everything the CPU side works out (palette in OKLab, motion time, swirl) comes in\n// as uniforms. Nothing in here reads a clock.\n//\n// Motion is periodic over SS_PERIOD units of uT, with every frequency a whole\n// number of turns per period, so the CPU can wrap uT without a jump. At the\n// fastest Melt that period is about 17 minutes; at the default it is over an hour.\n\nuniform vec2  uRes;      // output size in pixels\nuniform float uT;        // motion time, 0 .. SS_PERIOD, wrapped by the CPU\nuniform vec3  uLab[6];   // palette, OKLab (L, a, b)\nuniform float uSoft;     // 0..1  how hazy the blend is\nuniform float uGrain;    // 0..2  grain amount (flavour grain x Sprinkles)\nuniform float uMove;     // 0..1  how far the colour wanders\nuniform float uMelt;     // 0..1  Melt knob (speed is already in uT)\nuniform float uPulse;    // 0..1  Pulse knob\nuniform vec3  uSwirl;    // x, y: centre in 0..1 of the frame; z: twist in radians\nuniform float uSeed;     // changes every frame, for grain\n\n#define SS_PERIOD 4096.0\n#define SS_TAU 6.28318530718\n\n// One phase per frequency: k whole turns per period.\nfloat ss_ph( float k, float offset )\n{\n\treturn uT * ( SS_TAU / SS_PERIOD ) * k + offset;\n}\n\nmat2 ss_rot( float a )\n{\n\tfloat c = cos( a ), s = sin( a );\n\treturn mat2( c, s, -s, c );\n}\n\n// Hash without sine (Dave Hoskins), stable at 4K coordinates.\nfloat ss_hash( vec2 p )\n{\n\tvec3 p3 = fract( vec3( p.xyx ) * 0.1031 );\n\tp3 += dot( p3, p3.yzx + 33.33 );\n\treturn fract( ( p3.x + p3.y ) * p3.z );\n}\n\nvec3 ss_oklab_to_linear( vec3 c )\n{\n\tfloat l_ = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;\n\tfloat m_ = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;\n\tfloat s_ = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;\n\tfloat l = l_ * l_ * l_;\n\tfloat m = m_ * m_ * m_;\n\tfloat s = s_ * s_ * s_;\n\treturn vec3(\n\t\t 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,\n\t\t-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,\n\t\t-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s );\n}\n\nvec3 ss_linear_to_srgb( vec3 c )\n{\n\tc = clamp( c, 0.0, 1.0 );\n\tvec3 lo = c * 12.92;\n\tvec3 hi = 1.055 * pow( c, vec3( 1.0 / 2.4 ) ) - 0.055;\n\treturn mix( lo, hi, step( vec3( 0.0031308 ), c ) );\n}\n\n// Where colour i sits at the current time. Six slow orbits, each from two\n// sines on different whole-number frequencies, so the paths never line up.\nvec2 ss_centre( int i, float aspect, float reach )\n{\n\tfloat fi = float( i );\n\tfloat kx = 37.0 + 17.0 * fi;\n\tfloat ky = 29.0 + 13.0 * fi + 2.0 * mod( fi, 2.0 );\n\tvec2 home = vec2( cos( fi * 1.0472 + 0.4 ), sin( fi * 1.0472 + 0.4 ) ) * vec2( 0.26 * aspect, 0.22 );\n\tvec2 wander = vec2(\n\t\tsin( ss_ph( kx, fi * 2.1 ) ) + 0.35 * sin( ss_ph( kx * 2.0 + 7.0, fi ) ),\n\t\tsin( ss_ph( ky, fi * 1.3 + 0.7 ) ) + 0.35 * sin( ss_ph( ky * 2.0 + 5.0, fi * 0.5 ) ) );\n\treturn home * ( 1.0 - 0.35 * reach ) + wander * vec2( 0.22 * aspect, 0.17 ) * reach;\n}\n\n// The picture before grain: sRGB, 0..1.\nvec3 softserve_colour( vec2 fragCoord )\n{\n\tfloat aspect = uRes.x / uRes.y;\n\tvec2 p = ( fragCoord - 0.5 * uRes ) / uRes.y;   // height is -0.5 .. 0.5, round blobs at any aspect\n\n\t// Swirl: twist around a point, strongest in the middle, fading out.\n\tvec2 sc = ( uSwirl.xy - 0.5 ) * vec2( aspect, 1.0 );\n\tvec2 sd = p - sc;\n\tp = sc + ss_rot( uSwirl.z * exp( -dot( sd, sd ) / 0.10 ) ) * sd;\n\n\t// Fold: two passes of a slow domain warp. This is what makes the fields\n\t// drift and fold into each other instead of sliding around as discs.\n\tfloat reach = mix( 0.25, 1.0, uMove );\n\tfloat amp = ( 0.10 + 0.26 * uMove ) * ( 0.75 + 0.5 * uMelt );\n\tvec2 q = p;\n\tq += amp * vec2(\n\t\tsin( dot( q, vec2( 4.3, 2.1 ) ) + ss_ph( 41.0, 0.0 ) ),\n\t\tsin( dot( q, vec2( -2.4, 4.6 ) ) + ss_ph( 53.0, 1.7 ) ) );\n\tq += amp * 0.7 * vec2(\n\t\tsin( dot( q, vec2( -4.2, 2.9 ) ) + ss_ph( 67.0, 2.9 ) ),\n\t\tsin( dot( q, vec2( 3.4, 4.6 ) ) + ss_ph( 79.0, 0.3 ) ) );\n\tq += amp * 0.35 * vec2(\n\t\tsin( dot( q, vec2( 6.3, -5.1 ) ) + ss_ph( 97.0, 4.1 ) ),\n\t\tsin( dot( q, vec2( 5.7, 6.9 ) ) + ss_ph( 89.0, 2.2 ) ) );\n\n\t// Six soft fields. Weights are a softmax of distance, so there is never an edge.\n\t// Each colour gets its own size, so the fields are not all the same.\n\tfloat s = mix( 0.15, 0.40, uSoft ) * ( 1.0 + 0.30 * uPulse );\n\tfloat d2[ 6 ];\n\tfloat dmin = 1e9;\n\tfor( int i = 0; i < 6; ++i )\n\t{\n\t\tvec2 d = q - ss_centre( i, aspect, reach );\n\t\tfloat size = s * ( 0.75 + 0.5 * fract( float( i ) * 0.618034 + 0.3 ) );\n\t\td2[ i ] = dot( d, d ) / ( size * size );\n\t\tdmin = min( dmin, d2[ i ] );\n\t}\n\tvec3 lab = vec3( 0.0 );\n\tfloat wsum = 0.0;\n\tfor( int i = 0; i < 6; ++i )\n\t{\n\t\tfloat w = exp( -( d2[ i ] - dmin ) );\n\t\tlab += w * uLab[ i ];\n\t\twsum += w;\n\t}\n\tlab /= wsum;\n\n\t// Haze: pull towards the palette's middle, more when soft is high.\n\tvec3 mid = ( uLab[ 0 ] + uLab[ 1 ] + uLab[ 2 ] + uLab[ 3 ] + uLab[ 4 ] + uLab[ 5 ] ) / 6.0;\n\tlab = mix( lab, mid, 0.22 * uSoft * uSoft );\n\n\t// Frosted glass: a slow, very wide ripple of light over the top.\n\tfloat light = sin( q.x * 1.7 + ss_ph( 23.0, 0.5 ) ) * sin( q.y * 2.1 - ss_ph( 31.0, 1.1 ) );\n\tlab.x += 0.035 * light;\n\n\t// Pulse: breathe brighter.\n\tlab.x += 0.10 * uPulse * ( 1.0 - lab.x );\n\n\treturn ss_linear_to_srgb( ss_oklab_to_linear( lab ) );\n}\n\n// Grain, then a little dither that stays on even at grain 0 so dark flavours\n// do not band on 8-bit outputs.\nvec3 softserve_finish( vec3 rgb, vec2 fragCoord )\n{\n\tvec2 fc = floor( fragCoord );\n\tfloat n1 = ss_hash( fc + uSeed * 1.37 );\n\tfloat n2 = ss_hash( fc.yx + uSeed * 2.71 + 17.0 );\n\tfloat g = ( n1 + n2 - 1.0 );                       // triangular, -1 .. 1\n\tfloat lum = dot( rgb, vec3( 0.2126, 0.7152, 0.0722 ) );\n\tfloat body = 0.35 + 0.65 * sqrt( clamp( lum, 0.0, 1.0 ) );   // less grain in the blacks\n\trgb += g * 0.07 * uGrain * body;\n\trgb += ( ss_hash( fc * 1.17 + uSeed ) + ss_hash( fc * 0.91 + uSeed + 5.3 ) - 1.0 ) / 255.0;\n\treturn clamp( rgb, 0.0, 1.0 );\n}\n";
+var TUBS = [{"file":"Classics","text":"# Classics\nsoftserve1 / Vanilla Bean / F6EBD9 EED9B7 FFF8EC D9C2A0 3A2A1E / soft 70 / grain 20 / move 30\nsoftserve1 / Chocolate / 2B160E 4A2617 7A4328 C08457 1A0C07 / soft 55 / grain 25 / move 30\nsoftserve1 / Strawberry / F7B6C2 E8586E FFE3E8 C73650 8A1F35 / soft 65 / grain 15 / move 40\nsoftserve1 / Mint Chip / BDF2D5 7FD9AE E9FFF3 3E2A1F 5BBF94 / soft 60 / grain 20 / move 35\nsoftserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35\nsoftserve1 / Pistachio / B8C98A DDE6B8 8FA35E F2EEDD 6B7D45 / soft 70 / grain 15 / move 30\nsoftserve1 / Twist / F3E6D0 3A1F14 F7F1E6 5C3522 / soft 45 / grain 20 / move 55\nsoftserve1 / Black Cherry / 1A0510 4D0B26 8E1538 D94A6A 2A0A18 / soft 55 / grain 25 / move 40\n"}];
+</script>
+<script>
+// Soft Serve - flavour codes, OKLab, blending. JavaScript side.
+// The C++ side is plugin/src/flavour.cpp. Both must pass flavour/tests.txt and
+// flavour/blend-tests.txt. Change one, change the other.
+//
+// A flavour code is one line:
+//   softserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
+(function( root ) {
+	'use strict';
+
+	var DEFAULTS = { soft: 60, grain: 15, move: 35 };
+	var SETTINGS = [ 'soft', 'grain', 'move' ];
+	var NAME_OK = /^[A-Za-z0-9 \-'&!.]+$/;
+	var HEX_OK = /^[0-9A-Fa-f]{6}$/;
+
+	function fail( reason ) { return { ok: false, error: reason }; }
+
+	function isSpace( c ) { return c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f' || c === '\v'; }
+	function trim( s ) {
+		var a = 0, b = s.length;
+		while( a < b && isSpace( s[ a ] ) ) a++;
+		while( b > a && isSpace( s[ b - 1 ] ) ) b--;
+		return s.slice( a, b );
+	}
+	function words( s ) {
+		var out = [], cur = '';
+		for( var i = 0; i < s.length; i++ ) {
+			if( isSpace( s[ i ] ) ) { if( cur ) { out.push( cur ); cur = ''; } }
+			else cur += s[ i ];
+		}
+		if( cur ) out.push( cur );
+		return out;
+	}
+
+	// %XX decoding, bytes as UTF-8. Bad escapes are left as they are.
+	function percentDecode( s ) {
+		var bytes = [];
+		for( var i = 0; i < s.length; i++ ) {
+			var c = s.charCodeAt( i );
+			if( s[ i ] === '%' && i + 2 < s.length + 0 && /^[0-9A-Fa-f]{2}$/.test( s.substr( i + 1, 2 ) ) ) {
+				bytes.push( parseInt( s.substr( i + 1, 2 ), 16 ) );
+				i += 2;
+			} else if( s[ i ] === '+' ) {
+				bytes.push( 32 );
+			} else if( c < 128 ) {
+				bytes.push( c );
+			} else {
+				var enc = unescape( encodeURIComponent( s[ i ] ) );
+				for( var j = 0; j < enc.length; j++ ) bytes.push( enc.charCodeAt( j ) );
+			}
+		}
+		var str = '';
+		for( var k = 0; k < bytes.length; k++ ) str += String.fromCharCode( bytes[ k ] );
+		try { return decodeURIComponent( escape( str ) ); } catch( e ) { return str; }
+	}
+
+	// Read one code. Never throws. Returns { ok:true, flavour } or { ok:false, error }.
+	function parse( input ) {
+		if( typeof input !== 'string' ) return fail( 'not text' );
+		var s = trim( input );
+		// A pasted link: everything after the first # is the code.
+		if( s.indexOf( '://' ) !== -1 ) {
+			var hash = s.indexOf( '#' );
+			if( hash === -1 ) return fail( 'link has no flavour in it' );
+			s = trim( percentDecode( s.slice( hash + 1 ) ) );
+		}
+		if( s === '' ) return fail( 'empty' );
+		if( s.length > 400 ) return fail( 'too long' );
+
+		var parts = s.split( '/' ).map( trim );
+		var head = parts[ 0 ].toLowerCase();
+		if( !/^softserve[0-9]+$/.test( head ) ) return fail( 'does not start with softserve1' );
+		if( head !== 'softserve1' ) return fail( 'made by a newer Soft Serve' );
+		if( parts.length < 3 ) return fail( 'needs a name and colours' );
+
+		var name = words( parts[ 1 ] ).join( ' ' );
+		if( name === '' ) return fail( 'name is empty' );
+		if( name.length > 32 ) return fail( 'name is longer than 32 characters' );
+		if( !NAME_OK.test( name ) ) return fail( 'name has a character that is not allowed' );
+
+		var cols = words( parts[ 2 ] );
+		if( cols.length < 4 ) return fail( 'needs at least 4 colours' );
+		if( cols.length > 6 ) return fail( 'has more than 6 colours' );
+		var colours = [];
+		for( var i = 0; i < cols.length; i++ ) {
+			var c = cols[ i ];
+			if( c[ 0 ] === '#' ) c = c.slice( 1 );
+			if( !HEX_OK.test( c ) ) return fail( 'colour ' + ( i + 1 ) + ' is not six hex digits' );
+			colours.push( c.toUpperCase() );
+		}
+
+		var f = { name: name, colours: colours, soft: DEFAULTS.soft, grain: DEFAULTS.grain, move: DEFAULTS.move };
+		for( var p = 3; p < parts.length; p++ ) {
+			var w = words( parts[ p ] );
+			if( w.length === 0 ) continue;
+			if( w.length % 2 !== 0 ) return fail( 'setting ' + ( p - 2 ) + ' needs a word and a number' );
+			for( var q = 0; q < w.length; q += 2 ) {
+				var key = w[ q ].toLowerCase();
+				if( SETTINGS.indexOf( key ) === -1 ) continue;   // unknown word: skipped, not an error
+				var num = w[ q + 1 ];
+				if( !/^[0-9]{1,3}$/.test( num ) || parseInt( num, 10 ) > 100 )
+					return fail( key + ' is not a whole number from 0 to 100' );
+				f[ key ] = parseInt( num, 10 );
+			}
+		}
+		return { ok: true, flavour: f };
+	}
+
+	function write( f ) {
+		return 'softserve1 / ' + f.name + ' / ' + f.colours.join( ' ' ) +
+			' / soft ' + f.soft + ' / grain ' + f.grain + ' / move ' + f.move;
+	}
+
+	// A tub file: up to 8 flavour lines. Lines starting with # are notes; the first
+	// note names the tub. Bad lines are reported and skipped.
+	function parseTub( text, fallbackName ) {
+		var lines = String( text ).split( /\r\n|\r|\n/ );
+		var tub = { name: '', flavours: [], problems: [] };
+		for( var i = 0; i < lines.length; i++ ) {
+			var line = trim( lines[ i ] );
+			if( line === '' ) continue;
+			if( line[ 0 ] === '#' ) {
+				if( tub.name === '' && tub.flavours.length === 0 ) tub.name = trim( line.slice( 1 ) );
+				continue;
+			}
+			var r = parse( line );
+			if( !r.ok ) { tub.problems.push( 'line ' + ( i + 1 ) + ': ' + r.error ); continue; }
+			if( tub.flavours.length >= 8 ) { tub.problems.push( 'line ' + ( i + 1 ) + ': a tub holds 8 flavours' ); continue; }
+			tub.flavours.push( r.flavour );
+		}
+		if( tub.name === '' ) tub.name = fallbackName || 'Tub';
+		return tub;
+	}
+
+	function writeTub( tub ) {
+		return '# ' + tub.name + '\n' + tub.flavours.map( write ).join( '\n' ) + '\n';
+	}
+
+	// ---- colour ----
+
+	function hexToSrgb( hex ) {
+		var n = parseInt( hex, 16 );
+		return [ ( ( n >> 16 ) & 255 ) / 255, ( ( n >> 8 ) & 255 ) / 255, ( n & 255 ) / 255 ];
+	}
+	function toLinear( c ) { return c <= 0.04045 ? c / 12.92 : Math.pow( ( c + 0.055 ) / 1.055, 2.4 ); }
+	function toSrgb( c ) {
+		c = Math.min( 1, Math.max( 0, c ) );
+		return c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow( c, 1 / 2.4 ) - 0.055;
+	}
+	function hexToLab( hex ) {
+		var s = hexToSrgb( hex );
+		var r = toLinear( s[ 0 ] ), g = toLinear( s[ 1 ] ), b = toLinear( s[ 2 ] );
+		var l = Math.cbrt( 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b );
+		var m = Math.cbrt( 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b );
+		var t = Math.cbrt( 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b );
+		return [
+			0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * t,
+			1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * t,
+			0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * t ];
+	}
+	function labToHex( lab ) {
+		var l_ = lab[ 0 ] + 0.3963377774 * lab[ 1 ] + 0.2158037573 * lab[ 2 ];
+		var m_ = lab[ 0 ] - 0.1055613458 * lab[ 1 ] - 0.0638541728 * lab[ 2 ];
+		var s_ = lab[ 0 ] - 0.0894841775 * lab[ 1 ] - 1.2914855480 * lab[ 2 ];
+		var l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+		var rgb = [
+			 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+			-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+			-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s ];
+		return rgb.map( function( c ) {
+			var v = Math.round( toSrgb( c ) * 255 );
+			return ( v < 16 ? '0' : '' ) + v.toString( 16 ).toUpperCase();
+		} ).join( '' );
+	}
+	function mixLab( a, b, t ) { return [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ]; }
+
+	// The six colour slots the shader draws. A flavour with fewer colours repeats
+	// from the start: 4 colours -> 1 2 3 4 1 2.
+	function slots( f ) {
+		var out = [];
+		for( var i = 0; i < 6; i++ ) out.push( hexToLab( f.colours[ i % f.colours.length ] ) );
+		return out;
+	}
+
+	// What the shader gets: 6 OKLab colours and the three settings as 0..1.
+	function look( f ) {
+		return { lab: slots( f ), soft: f.soft / 100, grain: f.grain / 100, move: f.move / 100 };
+	}
+	function blendLooks( a, b, t ) {
+		var lab = [];
+		for( var i = 0; i < 6; i++ ) lab.push( mixLab( a.lab[ i ], b.lab[ i ], t ) );
+		return {
+			lab: lab,
+			soft: a.soft + ( b.soft - a.soft ) * t,
+			grain: a.grain + ( b.grain - a.grain ) * t,
+			move: a.move + ( b.move - a.move ) * t };
+	}
+	// Flavour knob 0..1 across a tub. Each flavour sits at an exact step; between
+	// steps the blend is eased so the knob lingers a little on each flavour.
+	function lookAt( flavours, knob ) {
+		var n = flavours.length;
+		if( n === 0 ) return null;
+		if( n === 1 ) return look( flavours[ 0 ] );
+		var x = Math.min( 1, Math.max( 0, knob ) ) * ( n - 1 );
+		var i = Math.min( n - 2, Math.floor( x ) );
+		var t = x - i;
+		t = t * t * ( 3 - 2 * t );
+		return blendLooks( look( flavours[ i ] ), look( flavours[ i + 1 ] ), t );
+	}
+	function nearest( flavours, knob ) {
+		var n = flavours.length;
+		if( n === 0 ) return -1;
+		return Math.round( Math.min( 1, Math.max( 0, knob ) ) * ( n - 1 ) );
+	}
+
+	var api = {
+		DEFAULTS: DEFAULTS, parse: parse, write: write, parseTub: parseTub, writeTub: writeTub,
+		hexToLab: hexToLab, labToHex: labToHex, mixLab: mixLab,
+		look: look, blendLooks: blendLooks, lookAt: lookAt, nearest: nearest, percentDecode: percentDecode
+	};
+	root.SoftServeFlavour = api;
+	if( typeof module !== 'undefined' && module.exports ) module.exports = api;
+})( typeof window !== 'undefined' ? window : globalThis );
+
+// Soft Serve - the motion engine. JavaScript side.
+// Turns knobs, the clock and the beat into the uniforms shader/core.glsl reads.
+// The C++ side is plugin/src/engine.cpp and follows the same rules:
+//   - Melt sets speed. Time is integrated, so turning Melt never jumps the picture.
+//   - Time wraps at PERIOD; the shader's motion is periodic over it, so no jump.
+//   - Swirl twists from a random point and settles in one bar (1.5 s with no BPM).
+//   - Follow the beat swirls at the start of each bar.
+(function( root ) {
+	'use strict';
+	var F = root.SoftServeFlavour || ( typeof require !== 'undefined' ? require( './flavour.js' ) : null );
+
+	var PERIOD = 4096;
+	var SWIRL_TWIST = 2.4;   // radians at the peak
+
+	function rate( melt ) { return 0.15 + 3.85 * melt * melt; }
+	function smooth( a, b, x ) { var t = Math.min( 1, Math.max( 0, ( x - a ) / ( b - a ) ) ); return t * t * ( 3 - 2 * t ); }
+	function swirlEnvelope( x ) {
+		if( x <= 0 || x >= 1 ) return 0;
+		return x < 0.2 ? smooth( 0, 0.2, x ) : 1 - smooth( 0.2, 1, x );
+	}
+
+	function Engine( seed ) {
+		this.t = 0;
+		this.melt = 0.25;
+		this.pulse = 0;
+		this.sprinkles = 0.5;
+		this.knob = 0;
+		this.flavours = [];
+		this.override = null;      // a single flavour shown instead of the tub (pasted, or made)
+		this.swirl = { start: -1, dur: 1.5, cx: 0.5, cy: 0.5, sign: 1 };
+		this.lastPhase = -1;
+		this.frame = 0;
+		this.rng = ( seed >>> 0 ) || 0x5EED5;
+	}
+	Engine.prototype.random = function() {   // xorshift32, 0..1
+		var x = this.rng;
+		x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
+		this.rng = x;
+		return x / 4294967296;
+	};
+	Engine.prototype.setTub = function( flavours ) { this.flavours = flavours.slice(); };
+	Engine.prototype.startSwirl = function( now, bpm ) {
+		this.swirl.start = now;
+		this.swirl.dur = bpm > 0 ? 240 / bpm : 1.5;
+		this.swirl.cx = 0.2 + 0.6 * this.random();
+		this.swirl.cy = 0.2 + 0.6 * this.random();
+		this.swirl.sign = this.random() < 0.5 ? -1 : 1;
+	};
+	// Call every frame with the host's beat, if any. Swirls when a new bar starts.
+	Engine.prototype.followBeat = function( now, bpm, phase ) {
+		if( this.lastPhase >= 0 && phase < this.lastPhase - 0.5 ) this.startSwirl( now, bpm );
+		this.lastPhase = phase;
+	};
+	Engine.prototype.currentLook = function() {
+		if( this.override ) return F.look( this.override );
+		return F.lookAt( this.flavours, this.knob );
+	};
+	// dt and now in seconds.
+	Engine.prototype.step = function( dt, now ) {
+		dt = Math.min( 0.1, Math.max( 0, dt ) );
+		this.t = ( this.t + dt * rate( this.melt ) ) % PERIOD;
+		this.frame = ( this.frame + 1 ) % 100000;
+		var look = this.currentLook();
+		var x = this.swirl.start < 0 ? 1 : ( now - this.swirl.start ) / this.swirl.dur;
+		return {
+			T: this.t,
+			lab: look.lab,
+			soft: look.soft,
+			grain: look.grain * 2 * this.sprinkles,
+			move: look.move,
+			melt: this.melt,
+			pulse: this.pulse,
+			swirl: [ this.swirl.cx, this.swirl.cy, this.swirl.sign * SWIRL_TWIST * swirlEnvelope( x ) ],
+			seed: ( this.frame % 977 ) * 1.618
+		};
+	};
+
+	var api = { Engine: Engine, PERIOD: PERIOD, rate: rate, swirlEnvelope: swirlEnvelope };
+	root.SoftServeEngine = api;
+	if( typeof module !== 'undefined' && module.exports ) module.exports = api;
+})( typeof window !== 'undefined' ? window : globalThis );
+
+// Soft Serve - the WebGL2 wrapper around shader/core.glsl.
+// The plugin's wrapper is in plugin/src/SoftServe.cpp. Keep the two thin.
+(function( root ) {
+	'use strict';
+
+	var VERT = '#version 300 es\nin vec2 aPos;\nvoid main() { gl_Position = vec4( aPos, 0.0, 1.0 ); }\n';
+
+	// The site wrapper adds two test switches that stand in for the deck strip:
+	// hue rotate and colorize. They are rough copies of Resolume's effects, for
+	// checking that a flavour survives them - not a promise they match exactly.
+	function fragment( core ) {
+		return '#version 300 es\nprecision highp float;\nprecision highp int;\n' + core + '\n' +
+			'uniform float uHue;\nuniform vec4 uColorize;\nout vec4 fragColor;\n' +
+			'vec3 hueRotate( vec3 c, float a ) {\n' +
+			'  const mat3 toYIQ = mat3( 0.299, 0.596, 0.211, 0.587, -0.274, -0.523, 0.114, -0.322, 0.312 );\n' +
+			'  const mat3 toRGB = mat3( 1.0, 1.0, 1.0, 0.956, -0.272, -1.106, 0.621, -0.647, 1.703 );\n' +
+			'  vec3 y = toYIQ * c; float h = atan( y.z, y.y ) + a; float r = length( y.yz );\n' +
+			'  return clamp( toRGB * vec3( y.x, r * cos( h ), r * sin( h ) ), 0.0, 1.0 );\n}\n' +
+			'void main() {\n' +
+			'  vec3 c = softserve_colour( gl_FragCoord.xy );\n' +
+			'  c = softserve_finish( c, gl_FragCoord.xy );\n' +
+			'  if( uHue != 0.0 ) c = hueRotate( c, uHue * 6.28318530718 );\n' +
+			'  if( uColorize.w > 0.0 ) { float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = mix( c, uColorize.rgb * l * 1.6, uColorize.w ); }\n' +
+			'  fragColor = vec4( c, 1.0 );\n}\n';
+	}
+
+	function compile( gl, type, src ) {
+		var s = gl.createShader( type );
+		gl.shaderSource( s, src );
+		gl.compileShader( s );
+		if( !gl.getShaderParameter( s, gl.COMPILE_STATUS ) ) throw new Error( gl.getShaderInfoLog( s ) );
+		return s;
+	}
+
+	function Renderer( canvas, core ) {
+		var gl = canvas.getContext( 'webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true } );
+		if( !gl ) throw new Error( 'This browser has no WebGL2.' );
+		this.gl = gl;
+		var p = gl.createProgram();
+		gl.attachShader( p, compile( gl, gl.VERTEX_SHADER, VERT ) );
+		gl.attachShader( p, compile( gl, gl.FRAGMENT_SHADER, fragment( core ) ) );
+		gl.bindAttribLocation( p, 0, 'aPos' );
+		gl.linkProgram( p );
+		if( !gl.getProgramParameter( p, gl.LINK_STATUS ) ) throw new Error( gl.getProgramInfoLog( p ) );
+		this.program = p;
+		var buf = gl.createBuffer();
+		gl.bindBuffer( gl.ARRAY_BUFFER, buf );
+		gl.bufferData( gl.ARRAY_BUFFER, new Float32Array( [ -1, -1, 3, -1, -1, 3 ] ), gl.STATIC_DRAW );
+		gl.enableVertexAttribArray( 0 );
+		gl.vertexAttribPointer( 0, 2, gl.FLOAT, false, 0, 0 );
+		var names = [ 'uRes', 'uT', 'uLab', 'uSoft', 'uGrain', 'uMove', 'uMelt', 'uPulse', 'uSwirl', 'uSeed', 'uHue', 'uColorize' ];
+		this.loc = {};
+		for( var i = 0; i < names.length; i++ ) this.loc[ names[ i ] ] = gl.getUniformLocation( p, names[ i ] );
+		this.hue = 0;
+		this.colorize = [ 0, 0, 0, 0 ];
+	}
+	Renderer.prototype.draw = function( u, width, height ) {
+		var gl = this.gl, L = this.loc;
+		gl.viewport( 0, 0, width, height );
+		gl.useProgram( this.program );
+		var lab = new Float32Array( 18 );
+		for( var i = 0; i < 6; i++ ) { lab[ i * 3 ] = u.lab[ i ][ 0 ]; lab[ i * 3 + 1 ] = u.lab[ i ][ 1 ]; lab[ i * 3 + 2 ] = u.lab[ i ][ 2 ]; }
+		gl.uniform2f( L.uRes, width, height );
+		gl.uniform1f( L.uT, u.T );
+		gl.uniform3fv( L.uLab, lab );
+		gl.uniform1f( L.uSoft, u.soft );
+		gl.uniform1f( L.uGrain, u.grain );
+		gl.uniform1f( L.uMove, u.move );
+		gl.uniform1f( L.uMelt, u.melt );
+		gl.uniform1f( L.uPulse, u.pulse );
+		gl.uniform3f( L.uSwirl, u.swirl[ 0 ], u.swirl[ 1 ], u.swirl[ 2 ] );
+		gl.uniform1f( L.uSeed, u.seed );
+		gl.uniform1f( L.uHue, this.hue );
+		gl.uniform4f( L.uColorize, this.colorize[ 0 ], this.colorize[ 1 ], this.colorize[ 2 ], this.colorize[ 3 ] );
+		gl.drawArrays( gl.TRIANGLES, 0, 3 );
+	};
+
+	root.SoftServeGL = { Renderer: Renderer, fragment: fragment };
+})( typeof window !== 'undefined' ? window : globalThis );
+
+</script>
+<script>
+(function() {
+	'use strict';
+	var F = window.SoftServeFlavour, E = window.SoftServeEngine, G = window.SoftServeGL;
+	var $ = function( id ) { return document.getElementById( id ); };
+	var canvas = $( 'c' );
+	var renderer;
+	try { renderer = new G.Renderer( canvas, CORE ); }
+	catch( e ) { document.body.innerHTML = '<div class="err">Could not start the drawing code: ' + String( e.message ).replace( /</g, '&lt;' ) + '</div>'; return; }
+
+	var tub = F.parseTub( TUBS[ 0 ].text, TUBS[ 0 ].file );
+	var engine = new E.Engine( ( Math.random() * 4294967296 ) >>> 0 );
+	engine.setTub( tub.flavours );
+	var n = tub.flavours.length;
+
+	var params = new URLSearchParams( location.search );
+	var fourK = params.has( '4k' ), follow = false, bpm = 120, beatStart = performance.now() / 1000;
+	var frozen = params.has( 'freeze' );   // for screenshot sheets: time stands still
+
+	// A link: #softserve1 / ... loads that flavour on its own.
+	function fromHash() {
+		if( location.hash.length < 2 ) return;
+		var r = F.parse( 'https://x/' + location.hash );
+		if( r.ok ) engine.override = r.flavour;
+		else toast( 'That link has a broken flavour: ' + r.error );
+	}
+	fromHash();
+	window.addEventListener( 'hashchange', fromHash );
+
+	function toast( msg ) { var t = $( 'toast' ); t.textContent = msg; t.classList.add( 'show' ); clearTimeout( toast.h ); toast.h = setTimeout( function() { t.classList.remove( 'show' ); }, 1800 ); }
+	function copy( text ) {
+		var done = function() { toast( 'Copied' ); };
+		if( navigator.clipboard && navigator.clipboard.writeText ) navigator.clipboard.writeText( text ).then( done, function() { fallback( text ); done(); } );
+		else { fallback( text ); done(); }
+	}
+	function fallback( text ) { var a = document.createElement( 'textarea' ); a.value = text; document.body.appendChild( a ); a.select(); try { document.execCommand( 'copy' ); } catch( e ) {} a.remove(); }
+
+	function current() { return engine.override || tub.flavours[ F.nearest( tub.flavours, engine.knob ) ]; }
+	function between() {
+		if( engine.override ) return '';
+		var x = engine.knob * ( n - 1 ), i = Math.floor( x ), f = x - i;
+		if( f < 0.02 || f > 0.98 || i >= n - 1 ) return '';
+		return tub.flavours[ i ].name + ' / ' + tub.flavours[ i + 1 ].name;
+	}
+	function label() {
+		var f = current(), mix = between();
+		$( 'tub' ).textContent = engine.override ? 'From a link' : tub.name + ' - ' + ( F.nearest( tub.flavours, engine.knob ) + 1 ) + ' of ' + n;
+		$( 'name' ).textContent = mix || f.name;
+		$( 'code' ).textContent = F.write( f );
+		$( 'vflavour' ).textContent = engine.knob.toFixed( 2 );
+		$( 'vmelt' ).textContent = engine.melt.toFixed( 2 );
+		$( 'vsprinkles' ).textContent = engine.sprinkles.toFixed( 2 );
+		$( 'vpulse' ).textContent = engine.pulse.toFixed( 2 );
+		$( 'vhue' ).textContent = renderer.hue.toFixed( 2 );
+		$( 'vcolorize' ).textContent = renderer.colorize[ 3 ].toFixed( 2 );
+	}
+
+	function bind( id, set ) { var el = $( id ); el.addEventListener( 'input', function() { set( +el.value ); label(); } ); }
+	bind( 'flavour', function( v ) { engine.knob = v; engine.override = null; } );
+	bind( 'melt', function( v ) { engine.melt = v; } );
+	bind( 'sprinkles', function( v ) { engine.sprinkles = v; } );
+	bind( 'pulse', function( v ) { engine.pulse = v; } );
+	bind( 'hue', function( v ) { renderer.hue = v; } );
+	bind( 'colorize', function( v ) { renderer.colorize = [ 1.0, 0.55, 0.18, v ]; } );
+	function setKnob( v ) { engine.knob = Math.min( 1, Math.max( 0, v ) ); engine.override = null; $( 'flavour' ).value = engine.knob; label(); }
+	function setMelt( v ) { engine.melt = Math.min( 1, Math.max( 0, v ) ); $( 'melt' ).value = engine.melt; label(); }
+
+	$( 'swirl' ).onclick = function() { engine.startSwirl( performance.now() / 1000, follow ? bpm : 0 ); };
+	$( 'beat' ).onclick = function() { follow = !follow; this.classList.toggle( 'on', follow ); beatStart = performance.now() / 1000; engine.lastPhase = -1; };
+	$( 'copy' ).onclick = function() { copy( F.write( current() ) ); };
+	$( 'k4' ).onclick = function() { fourK = !fourK; this.classList.toggle( 'on', fourK ); resize(); };
+	$( 'showcodes' ).onclick = function() { $( 'codes' ).classList.toggle( 'open' ); };
+	tub.flavours.forEach( function( f ) {
+		var d = document.createElement( 'div' ); d.textContent = F.write( f ); d.title = 'Click to copy';
+		d.onclick = function() { copy( d.textContent ); };
+		$( 'codes' ).appendChild( d );
+	} );
+
+	var pHeld = false;
+	window.addEventListener( 'keydown', function( e ) {
+		if( e.target.tagName === 'INPUT' && e.key.indexOf( 'Arrow' ) === 0 ) return;
+		var step = 1 / ( n - 1 );
+		if( e.key === 'ArrowRight' ) setKnob( Math.round( engine.knob / step + 1 ) * step );
+		else if( e.key === 'ArrowLeft' ) setKnob( Math.round( engine.knob / step - 1 ) * step );
+		else if( e.key >= '1' && e.key <= '8' ) setKnob( ( +e.key - 1 ) * step );
+		else if( e.key === ']' ) setMelt( engine.melt + 0.05 );
+		else if( e.key === '[' ) setMelt( engine.melt - 0.05 );
+		else if( e.key === ' ' ) { e.preventDefault(); $( 'swirl' ).onclick(); }
+		else if( e.key === 'p' || e.key === 'P' ) pHeld = true;
+		else if( e.key === 'u' || e.key === 'U' ) document.body.classList.toggle( 'hidden' );
+	} );
+	window.addEventListener( 'keyup', function( e ) { if( e.key === 'p' || e.key === 'P' ) pHeld = false; } );
+
+	function resize() {
+		var dpr = Math.min( window.devicePixelRatio || 1, 2 );
+		canvas.width = fourK ? 3840 : Math.round( innerWidth * dpr );
+		canvas.height = fourK ? 2160 : Math.round( innerHeight * dpr );
+	}
+	window.addEventListener( 'resize', resize );
+	resize();
+
+	var last = performance.now() / 1000, frames = 0, fpsT = last, fps = 0, pulseSlider = 0;
+	function frame() {
+		var now = performance.now() / 1000, dt = now - last; last = now;
+		if( follow ) engine.followBeat( now, bpm, ( ( now - beatStart ) * bpm / 240 ) % 1 );
+		// Holding P is a hand on the Pulse knob: up fast, down slow.
+		pulseSlider = +$( 'pulse' ).value;
+		var target = pHeld ? 1 : pulseSlider;
+		engine.pulse += ( target - engine.pulse ) * ( target > engine.pulse ? 0.35 : 0.08 );
+		var u = engine.step( frozen ? 0 : dt, now );
+		renderer.draw( u, canvas.width, canvas.height );
+		frames++;
+		if( now - fpsT >= 1 ) {
+			fps = frames / ( now - fpsT ); frames = 0; fpsT = now;
+			$( 'stats' ).textContent = Math.round( fps ) + ' fps - ' + canvas.width + ' x ' + canvas.height;
+			window.__fps = fps;
+		}
+		requestAnimationFrame( frame );
+	}
+	label();
+	requestAnimationFrame( frame );
+
+	// For the screenshot sheet script.
+	window.__softserve = { engine: engine, renderer: renderer, tub: tub, setKnob: setKnob, label: label,
+		drawNow: function() { renderer.draw( engine.step( 0, performance.now() / 1000 ), canvas.width, canvas.height ); } };
+})();
+</script>
+</body>
+</html>

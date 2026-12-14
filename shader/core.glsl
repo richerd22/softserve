@@ -74,11 +74,11 @@ vec2 ss_centre( int i, float aspect, float reach )
 	float fi = float( i );
 	float kx = 37.0 + 17.0 * fi;
 	float ky = 29.0 + 13.0 * fi + 2.0 * mod( fi, 2.0 );
-	vec2 home = vec2( cos( fi * 1.0472 + 0.4 ), sin( fi * 1.0472 + 0.4 ) ) * vec2( 0.32 * aspect, 0.26 );
+	vec2 home = vec2( cos( fi * 1.0472 + 0.4 ), sin( fi * 1.0472 + 0.4 ) ) * vec2( 0.26 * aspect, 0.22 );
 	vec2 wander = vec2(
 		sin( ss_ph( kx, fi * 2.1 ) ) + 0.35 * sin( ss_ph( kx * 2.0 + 7.0, fi ) ),
 		sin( ss_ph( ky, fi * 1.3 + 0.7 ) ) + 0.35 * sin( ss_ph( ky * 2.0 + 5.0, fi * 0.5 ) ) );
-	return home * ( 1.0 - 0.45 * reach ) + wander * vec2( 0.30 * aspect, 0.24 ) * reach;
+	return home * ( 1.0 - 0.35 * reach ) + wander * vec2( 0.22 * aspect, 0.17 ) * reach;
 }
 
 // The picture before grain: sRGB, 0..1.
@@ -95,31 +95,35 @@ vec3 softserve_colour( vec2 fragCoord )
 	// Fold: two passes of a slow domain warp. This is what makes the fields
 	// drift and fold into each other instead of sliding around as discs.
 	float reach = mix( 0.25, 1.0, uMove );
-	float amp = ( 0.06 + 0.22 * uMove ) * ( 0.75 + 0.5 * uMelt );
+	float amp = ( 0.10 + 0.26 * uMove ) * ( 0.75 + 0.5 * uMelt );
 	vec2 q = p;
 	q += amp * vec2(
-		sin( dot( q, vec2( 2.3, 1.1 ) ) + ss_ph( 41.0, 0.0 ) ),
-		sin( dot( q, vec2( -1.3, 2.7 ) ) + ss_ph( 53.0, 1.7 ) ) );
-	q += amp * 0.6 * vec2(
-		sin( dot( q, vec2( -3.1, 2.2 ) ) + ss_ph( 67.0, 2.9 ) ),
-		sin( dot( q, vec2( 2.6, 3.4 ) ) + ss_ph( 79.0, 0.3 ) ) );
+		sin( dot( q, vec2( 4.3, 2.1 ) ) + ss_ph( 41.0, 0.0 ) ),
+		sin( dot( q, vec2( -2.4, 4.6 ) ) + ss_ph( 53.0, 1.7 ) ) );
+	q += amp * 0.7 * vec2(
+		sin( dot( q, vec2( -4.2, 2.9 ) ) + ss_ph( 67.0, 2.9 ) ),
+		sin( dot( q, vec2( 3.4, 4.6 ) ) + ss_ph( 79.0, 0.3 ) ) );
+	q += amp * 0.35 * vec2(
+		sin( dot( q, vec2( 6.3, -5.1 ) ) + ss_ph( 97.0, 4.1 ) ),
+		sin( dot( q, vec2( 5.7, 6.9 ) ) + ss_ph( 89.0, 2.2 ) ) );
 
 	// Six soft fields. Weights are a softmax of distance, so there is never an edge.
-	float s = mix( 0.13, 0.42, uSoft ) * ( 1.0 + 0.30 * uPulse );
-	float inv = 1.0 / ( s * s );
+	// Each colour gets its own size, so the fields are not all the same.
+	float s = mix( 0.15, 0.40, uSoft ) * ( 1.0 + 0.30 * uPulse );
 	float d2[ 6 ];
 	float dmin = 1e9;
 	for( int i = 0; i < 6; ++i )
 	{
 		vec2 d = q - ss_centre( i, aspect, reach );
-		d2[ i ] = dot( d, d );
+		float size = s * ( 0.75 + 0.5 * fract( float( i ) * 0.618034 + 0.3 ) );
+		d2[ i ] = dot( d, d ) / ( size * size );
 		dmin = min( dmin, d2[ i ] );
 	}
 	vec3 lab = vec3( 0.0 );
 	float wsum = 0.0;
 	for( int i = 0; i < 6; ++i )
 	{
-		float w = exp( -( d2[ i ] - dmin ) * inv );
+		float w = exp( -( d2[ i ] - dmin ) );
 		lab += w * uLab[ i ];
 		wsum += w;
 	}
