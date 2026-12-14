@@ -33,3 +33,71 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 **Cost**
 
 - Not known. Look at Settings > Usage.
+
+## M1 - browser prototype (Dec 14)
+
+**Built**
+
+- `shader/core.glsl` - the one shader, shared by the page and the plugin.
+- `site/js/engine.js`, `site/js/gl.js`, `proto/softserve-m1.html` - a full-screen player with the knobs, keys, the code, Copy, 4K, Follow 120 BPM, and two test switches (hue rotate, colorize) to see how it survives Resolume effects.
+- `tools/sheet.mjs` - contact sheets from headless Chromium.
+
+**Checked, and how**
+
+- `sheets/m1-blends.png`, `sheets/m1-motion.png` - looked at them; retuned the shader twice because the first look had 2-3 flat regions with straight seams.
+- Banding: `sheets/m1-banding-check.png` is a crop stretched to full contrast. Smooth dither, no steps.
+- Speed on this machine (software GL, no GPU, 4 CPUs): 12 fps at 1280x720, 5 at 1080p, 2 at 4K. That says nothing about a real GPU.
+
+**Not verified**
+
+- Safari. Only Chromium is here.
+- Whether it looks dope. That is stop B, and it is yours.
+
+## M2 - the flavour format (Dec 14)
+
+**Built**
+
+- `site/js/flavour.js` and `plugin/src/flavour.{h,cpp}` - the same reader and writer twice.
+- `flavour/tests.txt` (good, sloppy, links, broken - with the exact error text) and `flavour/blend-tests.txt`.
+- `flavours/01 Classics.txt` - 8 flavours.
+
+**Checked, and how**
+
+- Both readers pass the same files. Each side writes every flavour and the other side reads it back (`tools/test-all.sh`).
+
+## M3/M4 - the plugin (Dec 14)
+
+**Built**
+
+- `plugin/src/SoftServe.{h,cpp}`, `engine.{h,cpp}`, `store.{h,cpp}` - the FFGL source plugin. 34 parameters (see NOTES.md).
+- `build.sh` - Mac build, universal, ad-hoc signed unless SIGN_ID is set; `install`, `probe`, `linux` targets.
+- `probe/Probe.cpp` and `probe/PROBE.md` - 13 questions only Resolume can answer.
+- `tools/host/host.cpp` - a small FFGL host for Linux (EGL, no window) that loads the plugin through plugMain only and writes PNGs.
+- `tools/compare-plugin.mjs` - plugin frame vs browser frame.
+
+**Checked, and how**
+
+- The plugin loads and renders in `tools/host` (Mesa llvmpipe, GL 4.5 core).
+- Plugin vs page at the same frozen time, sprinkles off: mean difference 0.002-0.005 out of 255, never more than 2. They are the same picture.
+- Paste: a good code loads and the knob shows its name; a broken one logs the reason and changes nothing.
+- Keep this one: writes `My Flavours.txt`, 8 per file, then `My Flavours 2.txt`...; the Tub list refreshes with a value event. 40 keeps made 5 files, sorted in number order.
+- Make your own: the six pickers get value events and the knob reads "Your own".
+- Soak: 5000 frames following a 128 BPM beat with a bar every 20 frames - memory flat at 100 MB. Then 20000 frames with 40 keeps and pastes - flat within 1 MB.
+- The shader passes glslangValidator as GLSL 4.10 core and as GLSL ES 3.00.
+- clang with -Wall -Wextra: no warnings in our code.
+- Windows: every file compiles with MinGW, and a DLL links against FFGL's own static GLEW, exporting plugMain.
+
+**Not verified**
+
+- Anything on a Mac. build.sh has not been run - there is no Mac here. Waiting on the Mac folder.
+- Anything in Resolume. That is the probe, on the Mac.
+- The Windows DLL has never been loaded by anything.
+
+**Found and fixed**
+
+- My test host first showed memory growing 32 KB a frame. It was the host, not the plugin: it never waited for the GPU, so Mesa queued work forever. A real host presents each frame; the test host now calls glFinish.
+- "My Flavours.txt" sorted after "My Flavours 5.txt". Tub files now sort by name with numbers by value.
+
+**For stop B**
+
+- The edges between colour fields are softer than M1's first try but still fairly crisp - you can see a seam move across. Say if you want them softer.
