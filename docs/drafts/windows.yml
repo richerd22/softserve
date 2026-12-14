@@ -1,0 +1,37 @@
+# DRAFT - not active. Stop H: no workflow is added without the owner's yes.
+# To use it: move this file to .github/workflows/windows.yml.
+# It builds the Windows plugin on GitHub's Windows machines and keeps the result
+# as a downloadable artifact of the run. It publishes nothing and signs nothing.
+# Only GitHub's own actions are used. GLEW comes from the FFGL SDK at the pinned commit.
+name: Windows build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["plugin/**", "shader/**", "flavours/*.txt"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: FFGL's GLEW, at the commit in plugin/ffgl/PINNED.md
+        shell: bash
+        run: |
+          git init -q plugin/ffgl-src
+          cd plugin/ffgl-src
+          git remote add origin https://github.com/resolume/ffgl
+          git fetch -q --depth 1 origin 5b6e07840277df9ec35a228b9eb067636316350f
+          git checkout -q FETCH_HEAD
+          mkdir -p ../ffgl-deps && cp -r deps/glew-2.1.0 ../ffgl-deps/
+      - name: Build
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do set VS=%%i
+          call "%VS%\VC\Auxiliary\Build\vcvars64.bat"
+          plugin\build-win.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoftServe-windows-not-tested
+          path: build/Soft Serve

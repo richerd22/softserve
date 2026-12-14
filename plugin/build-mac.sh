@@ -2,6 +2,8 @@
 # Builds Soft Serve for the Mac (universal arm64 + x86_64). Needs only the Xcode command line tools.
 #
 #   plugin/build-mac.sh                  build/Soft Serve/            the plugin folder (bundle + Flavours)
+#                                        build/Soft Serve.app         the installer (carries the folder)
+#   plugin/build-mac.sh app              only re-assemble and re-sign the app from the existing plugin folder
 #   plugin/build-mac.sh install          also copy the plugin folder into Arena's Extra Effects (quit Resolume first)
 #   plugin/build-mac.sh install avenue   same, for Avenue
 #   plugin/build-mac.sh probe            build/probe/A and build/probe/B: the throwaway probe (see probe/PROBE.md)
@@ -78,7 +80,26 @@ build_plugin_folder() {
   echo "Built $OUT"
 }
 
+APPDIR="build/Soft Serve.app"
+build_app() {   # the installer, with the plugin folder inside it
+  rm -rf "$APPDIR"
+  mkdir -p "$APPDIR/Contents/MacOS" "$APPDIR/Contents/Resources"
+  clang -fobjc-arc -O2 -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -Wall -framework Cocoa \
+    -o "$APPDIR/Contents/MacOS/Soft Serve" installer/App.m
+  ICON=""
+  if [ -f installer/AppIcon.icns ]; then
+    cp installer/AppIcon.icns "$APPDIR/Contents/Resources/AppIcon.icns"
+    ICON="<key>CFBundleIconFile</key><string>AppIcon</string>"
+  fi
+  ditto "$OUT" "$APPDIR/Contents/Resources/Soft Serve"
+  plist "$APPDIR/Contents/Info.plist" "Soft Serve" fyi.cold.softserve.app APPL \
+        "$ICON<key>NSHighResolutionCapable</key><true/><key>NSDocumentsFolderUsageDescription</key><string>Soft Serve installs its plugin into the Resolume folder in Documents.</string>"
+  sign "$APPDIR"
+  echo "Built $APPDIR"
+}
+
 case "${1:-}" in
+  app) build_app ;;
   linux)
     mkdir -p build
     c++ -std=c++17 -O2 -fPIC -shared -Wall -Wno-unused-variable -Iplugin/ffgl -o build/SoftServe.so "${SRC[@]}" -lGLEW -lGL
@@ -100,6 +121,7 @@ case "${1:-}" in
     ;;
   ""|install)
     build_plugin_folder
+    build_app
     if [ "${1:-}" = "install" ]; then
       quit_first
       DEST="$(where "${2:-}")/Soft Serve"
@@ -108,5 +130,5 @@ case "${1:-}" in
       echo "Installed to $DEST"
     fi
     ;;
-  *) echo "usage: plugin/build-mac.sh [install [avenue] | probe [install [avenue]] | linux]"; exit 2 ;;
+  *) echo "usage: plugin/build-mac.sh [app | install [avenue] | probe [install [avenue]] | linux]"; exit 2 ;;
 esac
