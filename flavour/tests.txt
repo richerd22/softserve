@@ -1,0 +1,161 @@
+# Soft Serve - flavour code tests. Both readers must pass every case.
+#   JavaScript: node tools/test-flavour.mjs
+#   C++:        sh plugin/test.sh
+#
+# A case is an "in:" line followed by "ok:" (the code as it is written back)
+# or "err:" (the reason given). After "in:" exactly one space is skipped; the rest
+# of the line, spaces included, is the input. Lines starting with # are notes.
+# Every "ok:" line must also read back as itself on both sides.
+
+# ---- good ----
+in: softserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
+ok: softserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
+
+in: softserve1 / Six / 000000 111111 222222 333333 444444 555555 / soft 0 / grain 0 / move 0
+ok: softserve1 / Six / 000000 111111 222222 333333 444444 555555 / soft 0 / grain 0 / move 0
+
+in: softserve1 / Five / FFFFFF EEEEEE DDDDDD CCCCCC BBBBBB / soft 100 / grain 100 / move 100
+ok: softserve1 / Five / FFFFFF EEEEEE DDDDDD CCCCCC BBBBBB / soft 100 / grain 100 / move 100
+
+# missing settings take the defaults: soft 60, grain 15, move 35
+in: softserve1 / Plain / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+ok: softserve1 / Plain / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+in: softserve1 / Half / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / grain 40
+ok: softserve1 / Half / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 40 / move 35
+
+# settings in any order
+in: softserve1 / Mixed Up / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / move 10 / soft 20 / grain 30
+ok: softserve1 / Mixed Up / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 20 / grain 30 / move 10
+
+# several settings in one part
+in: softserve1 / One Part / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 5 grain 6 move 7
+ok: softserve1 / One Part / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 5 / grain 6 / move 7
+
+# a setting given twice: the last one counts
+in: softserve1 / Twice / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 10 / soft 90
+ok: softserve1 / Twice / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 90 / grain 15 / move 35
+
+# ---- sloppy but fine ----
+in: SOFTSERVE1 / Shout / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+ok: softserve1 / Shout / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+in: SoftServe1/No Spaces/0A1F5C 1E6BFF 8FD3FF F6F1E7/soft 60/grain 20/move 35
+ok: softserve1 / No Spaces / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
+
+in:    softserve1   /   Lots   Of   Space   /   0a1f5c    1e6bff 8fd3ff   f6f1e7   /   soft   60
+ok: softserve1 / Lots Of Space / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+in: softserve1 / Hashes / #0A1F5C #1e6bff #8FD3FF #f6f1e7
+ok: softserve1 / Hashes / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+in: softserve1 / Tabs	In	Name / 0A1F5C	1E6BFF 8FD3FF F6F1E7
+ok: softserve1 / Tabs In Name / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+in: softserve1 / Upper Words / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / SOFT 1 / Grain 2 / MoVe 3
+ok: softserve1 / Upper Words / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 1 / grain 2 / move 3
+
+in: softserve1 / Leading Zeros / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 007 / grain 0 / move 050
+ok: softserve1 / Leading Zeros / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 7 / grain 0 / move 50
+
+# empty parts after the colours are ignored
+in: softserve1 / Trailing / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 /  /
+ok: softserve1 / Trailing / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+# every allowed name character
+in: softserve1 / Rock & Roll - Mr. Pip's 2! / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+ok: softserve1 / Rock & Roll - Mr. Pip's 2! / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+# a name of exactly 32 characters
+in: softserve1 / ABCDEFGHIJKLMNOPQRSTUVWXYZ abcde / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+ok: softserve1 / ABCDEFGHIJKLMNOPQRSTUVWXYZ abcde / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+# ---- later versions add settings: unknown words are skipped ----
+in: softserve1 / Future / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / sparkle 80 / grain 20
+ok: softserve1 / Future / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
+
+in: softserve1 / Future Two / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / wobble 999 / spin -4
+ok: softserve1 / Future Two / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+# ---- links ----
+in: https://softserve.cold.fyi/#softserve1%20%2F%20Blue%20Raspberry%20%2F%200A1F5C%201E6BFF%208FD3FF%20F6F1E7%20%2F%20soft%2060%20%2F%20grain%2020%20%2F%20move%2035
+ok: softserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
+
+in: https://softserve.cold.fyi/#softserve1/Linky/0A1F5C+1E6BFF+8FD3FF+F6F1E7
+ok: softserve1 / Linky / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
+
+in: https://softserve.cold.fyi/
+err: link has no flavour in it
+
+# ---- broken ----
+in:
+err: empty
+
+in:
+err: empty
+
+in: hello
+err: does not start with softserve1
+
+in: softserve / Name / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+err: does not start with softserve1
+
+in: softserve2 / Name / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+err: made by a newer Soft Serve
+
+in: softserve1
+err: needs a name and colours
+
+in: softserve1 / Name
+err: needs a name and colours
+
+in: softserve1 /  / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+err: name is empty
+
+in: softserve1 / ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdef / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+err: name is longer than 32 characters
+
+in: softserve1 / Bad: Colon / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+err: name has a character that is not allowed
+
+in: softserve1 / Café / 0A1F5C 1E6BFF 8FD3FF F6F1E7
+err: name has a character that is not allowed
+
+in: softserve1 / Three / 0A1F5C 1E6BFF 8FD3FF
+err: needs at least 4 colours
+
+in: softserve1 / Seven / 000000 111111 222222 333333 444444 555555 666666
+err: has more than 6 colours
+
+in: softserve1 / Short / 0A1F5C 1E6BFF 8FD3F F6F1E7
+err: colour 3 is not six hex digits
+
+in: softserve1 / Not Hex / 0A1F5C 1E6BFF 8FD3FF G6F1E7
+err: colour 4 is not six hex digits
+
+in: softserve1 / Long / 0A1F5C0 1E6BFF 8FD3FF F6F1E7
+err: colour 1 is not six hex digits
+
+in: softserve1 / Double Hash / ##0A1F5C 1E6BFF 8FD3FF F6F1E7
+err: colour 1 is not six hex digits
+
+in: softserve1 / Commas / 0A1F5C,1E6BFF,8FD3FF,F6F1E7
+err: needs at least 4 colours
+
+in: softserve1 / Big / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 101
+err: soft is not a whole number from 0 to 100
+
+in: softserve1 / Negative / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / grain -1
+err: grain is not a whole number from 0 to 100
+
+in: softserve1 / Decimal / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / move 3.5
+err: move is not a whole number from 0 to 100
+
+in: softserve1 / Word / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft lots
+err: soft is not a whole number from 0 to 100
+
+in: softserve1 / Lonely / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft
+err: setting 1 needs a word and a number
+
+in: softserve1 / Lonely Two / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain
+err: setting 2 needs a word and a number
