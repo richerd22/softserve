@@ -28,4 +28,5 @@ if [ "$(uname)" = Linux ] && [ -f /usr/include/EGL/egl.h ] && [ -f /usr/include/
 else
 	echo "Plugin host check skipped (needs Linux with EGL and GLEW headers)."
 fi
+if node -e "require('playwright')" 2>/dev/null || [ -d /opt/pw-browsers ]; then node tools/check-site.mjs; fi
 echo "All checks passed."

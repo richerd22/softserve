@@ -121,3 +121,27 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 - Whether E5170F is the Alarm Box red.
 
 **Stop F** - yours: the numbers to kill. See CUT.md for the Guest tub question.
+
+## M5 - the site (Dec 14) - built, not hosted
+
+**Built**
+
+- `site/index.template.html` -> `site/index.html`, one self-contained file. The background is the real shader. Play it (tubs, knobs, Swirl, Follow 120 BPM), Make one (4-6 colours, name, soft/grain/move, Shake it, Copy code, Copy link, Download file, paste a code or link), Tubs (the built-in tubs, tap to play, Download tub), Get it (three steps), the promise.
+- A Content-Security-Policy in the page that forbids any outside load or connection.
+- `tools/check-site.mjs` - the checks below, plus screenshots in `sheets/site-*.png`.
+- `docs/drafts/pages.yml` - the hosting, copied from Safety Curtain. Not active.
+
+**Checked, and how** (headless Chromium, `node tools/check-site.mjs`)
+
+- A flavour made on an emulated iPhone 13 -> its link -> opened on a 1440x900 laptop: same flavour, same code.
+- Network log: each page load made exactly 1 request - the page file itself. Zero to any other site.
+- With localStorage, sessionStorage, indexedDB and cookies all made to throw: no errors. The page uses none of them.
+- A broken link says why and plays nothing new. The paste box loads a good code and explains a bad one.
+- Download tub gives a file the flavour reader loads.
+
+**Not verified**
+
+- Safari and a real phone. Only Chromium is here.
+- The poster type. It asks for Helvetica Neue Condensed Black, which is on Macs but not on this Linux box, so the screenshots show a fallback.
+
+**Stop E** - yours: hosting and the DNS record. Proposal: GitHub Pages like curtain.cold.fyi, with `docs/drafts/pages.yml` moved into `.github/workflows/`. Nothing is hosted.

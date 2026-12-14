@@ -1,0 +1,32 @@
+# DRAFT - not active. Rule 4: no workflow is added without the owner's yes (stop E).
+# To use it: move this file to .github/workflows/pages.yml, then in the repository's
+# Settings > Pages pick "GitHub Actions" as the source and add softserve.cold.fyi as the custom domain.
+# Copied from Safety Curtain's .github/workflows/pages.yml (how curtain.cold.fyi is hosted),
+# with only the paths changed. It publishes site/ on every push to main that touches it.
+name: Site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

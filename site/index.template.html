@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft Serve - a living gradient for Resolume</title>
+<meta name="description" content="A free Resolume source plugin. A living gradient you drop in a clip slot. Leave it, play it, share it.">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<style>
+:root {
+	--ink: #fff;
+	--dim: rgba(255,255,255,.66);
+	--faint: rgba(255,255,255,.4);
+	--glass: rgba(10,8,12,.5);
+	--line: rgba(255,255,255,.18);
+	--poster: "HelveticaNeue-CondensedBlack", "Helvetica Neue Condensed Black", "Arial Narrow Bold", Impact, Haettenschweiler, "Franklin Gothic Bold", sans-serif;
+	--text: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+	--gutter: clamp(18px, 4.5vw, 64px);
+}
+* { box-sizing: border-box; }
+html { background: #000; scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 17px/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .06em; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+canvas#c { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: -1; }
+.poster { font-family: var(--poster); font-weight: 900; text-transform: uppercase; line-height: .84; letter-spacing: -.005em; }
+.mono { font: 500 12px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.dim { color: var(--dim); }
+
+/* top strip */
+.strip { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--gutter); mix-blend-mode: difference; pointer-events: none; }
+.strip a { pointer-events: auto; text-decoration: none; }
+.strip a:hover { text-decoration: underline; }
+.strip .name { font: 900 20px/1 var(--poster); text-transform: uppercase; letter-spacing: .02em; }
+.strip nav { display: flex; gap: clamp(12px, 3vw, 32px); }
+@media (max-width: 640px) { .strip nav a.opt { display: none; } }
+
+/* hero */
+.hero { min-height: 100vh; min-height: 100svh; display: grid; align-content: end; padding: 90px var(--gutter) 28px; }
+.hero h1 { font-size: clamp(88px, 21vw, 340px); mix-blend-mode: difference; }
+.hero .sub { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; margin-top: 18px; }
+.hero .sub p { font-size: clamp(18px, 2.2vw, 26px); line-height: 1.25; max-width: 30ch; font-weight: 600; mix-blend-mode: difference; }
+@media (max-width: 640px) { .hero { padding-bottom: 104px; } .now .mono { display: none; } }
+
+/* now playing */
+.now { position: fixed; z-index: 15; right: var(--gutter); bottom: 22px; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 2 * var(--gutter));
+	padding: 8px 8px 8px 14px; background: var(--glass); backdrop-filter: blur(20px) saturate(1.3); -webkit-backdrop-filter: blur(20px) saturate(1.3); border: 1px solid var(--line); border-radius: 999px; }
+.now b { font: 700 14px/1 var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.now .mono { font-size: 10px; color: var(--dim); }
+
+/* buttons */
+button, .btn { font: 700 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #000; background: #fff; border: 1px solid #fff; border-radius: 999px; padding: 11px 16px; cursor: pointer; text-decoration: none; display: inline-block; white-space: nowrap; }
+button.ghost, .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+button.ghost:hover, .btn.ghost:hover { border-color: #fff; }
+button.small { padding: 8px 11px; font-size: 11px; }
+button.on { background: #fff; color: #000; }
+button:active, .btn:active { transform: translateY(1px); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* sections */
+section { padding: 0 var(--gutter); margin: 0 0 22vh; scroll-margin-top: 64px; }
+.card { background: var(--glass); backdrop-filter: blur(26px) saturate(1.25); -webkit-backdrop-filter: blur(26px) saturate(1.25); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 36px); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 30px; margin-bottom: 22px; }
+.head h2 { font-size: clamp(56px, 10vw, 150px); }
+.head p { max-width: 38ch; color: var(--dim); }
+label { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+label b { color: var(--ink); font-weight: 600; float: right; letter-spacing: 0; }
+input[type=range] { width: 100%; margin: 9px 0 0; accent-color: #fff; }
+.knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 24px; }
+.code { font: 12.5px/1.5 var(--mono); color: var(--dim); word-break: break-word; }
+
+/* play */
+.tubs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.big { font-size: clamp(40px, 6vw, 88px); line-height: .9; margin: 4px 0 12px; }
+.keys { font: 11px/1.8 var(--mono); color: var(--dim); }
+kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: var(--ink); }
+@media (hover: none) { .keys { display: none; } }
+
+/* make */
+.maker { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(18px, 3vw, 40px); }
+@media (max-width: 820px) { .maker { grid-template-columns: 1fr; } }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0 8px; }
+.sw { position: relative; aspect-ratio: 1 / 1.25; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; }
+.sw input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; opacity: 0; cursor: pointer; }
+.sw .hex { position: absolute; left: 6px; bottom: 5px; font: 600 10px var(--mono); mix-blend-mode: difference; pointer-events: none; }
+.sw.off { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.07) 6px 12px); }
+.sw.off .hex { display: none; }
+.sw button { position: absolute; top: 5px; right: 5px; padding: 2px 6px; font-size: 10px; border-radius: 6px; z-index: 2; }
+.sw.off button { inset: 0; width: 100%; height: 100%; top: 0; right: 0; background: transparent; color: var(--dim); border: 0; font-size: 22px; }
+input[type=text], textarea { width: 100%; font: 600 22px/1.2 var(--text); color: var(--ink); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin-top: 8px; }
+textarea { font: 13px/1.45 var(--mono); resize: vertical; min-height: 70px; }
+.err { color: #ffb3a8; font: 12px/1.4 var(--mono); min-height: 1.4em; margin-top: 6px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.tubcard h3 { font-size: 40px; }
+.tubcard .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.tubcard ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.tubcard li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 5px; border-radius: 10px; background: transparent; border: 1px solid transparent; color: var(--ink); text-transform: none; letter-spacing: 0; font: 600 14px/1.2 var(--text); text-align: left; }
+.tubcard li button:hover, .tubcard li button.playing { border-color: var(--line); background: rgba(255,255,255,.06); }
+.tubcard li i { flex: 0 0 76px; height: 30px; border-radius: 7px; }
+
+/* get it */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; counter-reset: s; }
+.steps div { counter-increment: s; }
+.steps div::before { content: counter(s); display: block; font: 900 84px/.85 var(--poster); margin-bottom: 8px; }
+.promise { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.promise div { font: 900 clamp(30px, 4vw, 52px)/.9 var(--poster); text-transform: uppercase; padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+.promise div small { display: block; font: 13px/1.4 var(--text); text-transform: none; color: var(--dim); margin-top: 10px; }
+footer { padding: 30px var(--gutter) 110px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+.toast { position: fixed; z-index: 30; left: 50%; top: 18px; transform: translateX(-50%); background: #fff; color: #000; font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+.nogl canvas#c { display: none; }
+.nogl body { background: linear-gradient(135deg, #003FBA, #34A1E5 50%, #F6EBD9); }
+noscript { display: block; padding: 0 var(--gutter); }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<div class="strip">
+	<a class="name" href="#top">Soft Serve</a>
+	<nav class="mono"><a href="#play">Play</a><a href="#make">Make</a><a class="opt" href="#tubs">Tubs</a><a href="#get">Get it</a></nav>
+</div>
+
+<header class="hero" id="top">
+	<h1 class="poster">Soft<br>Serve</h1>
+	<div class="sub">
+		<p>A living gradient for Resolume. Leave it, play it, share it. Free.</p>
+		<div class="row"><a class="btn" href="#get">Get the plugin</a><a class="btn ghost" href="#make">Make a flavour</a></div>
+	</div>
+</header>
+
+<noscript><div class="card">The flavours on this page need JavaScript. The plugin does not.</div></noscript>
+
+<section id="play">
+	<div class="head"><h2 class="poster">Play it</h2><p>The background is the plugin's own drawing code, running here. Turn the knobs. What you see is what Resolume draws.</p></div>
+	<div class="card">
+		<div class="tubs" id="tubbuttons" role="group" aria-label="Tub"></div>
+		<div class="mono dim" id="tubname"></div>
+		<div class="big poster" id="playname"></div>
+		<div class="knobs">
+			<div><label for="flavour">Flavour <b id="vflavour"></b></label><input id="flavour" type="range" min="0" max="1" step="0.001" value="0"></div>
+			<div><label for="melt">Melt <b id="vmelt"></b></label><input id="melt" type="range" min="0" max="1" step="0.001" value="0.25"></div>
+			<div><label for="sprinkles">Sprinkles <b id="vsprinkles"></b></label><input id="sprinkles" type="range" min="0" max="1" step="0.001" value="0.5"></div>
+			<div><label for="pulse">Pulse <b id="vpulse"></b></label><input id="pulse" type="range" min="0" max="1" step="0.001" value="0"></div>
+		</div>
+		<div class="row" style="margin-top:18px; justify-content: space-between">
+			<div class="row"><button id="swirl">Swirl</button><button class="ghost" id="beat">Follow 120 BPM</button></div>
+			<div class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> flavour &nbsp; <kbd>[</kbd><kbd>]</kbd> melt &nbsp; <kbd>space</kbd> swirl &nbsp; hold <kbd>P</kbd> pulse</div>
+		</div>
+	</div>
+</section>
+
+<section id="make">
+	<div class="head"><h2 class="poster">Make one</h2><p>Four to six colours, a name, three numbers. That line of text is the whole flavour. Paste it into the plugin, or send the link.</p></div>
+	<div class="card maker">
+		<div>
+			<label for="mname">Name</label>
+			<input type="text" id="mname" maxlength="32" spellcheck="false" autocomplete="off">
+			<div class="err" id="nameerr"></div>
+			<label>Colours - tap one to change it</label>
+			<div class="swatches" id="swatches"></div>
+			<div class="knobs" style="margin-top:16px">
+				<div><label for="msoft">Soft <b id="vsoft"></b></label><input id="msoft" type="range" min="0" max="100" step="1" value="60"></div>
+				<div><label for="mgrain">Grain <b id="vgrain"></b></label><input id="mgrain" type="range" min="0" max="100" step="1" value="15"></div>
+				<div><label for="mmove">Move <b id="vmove"></b></label><input id="mmove" type="range" min="0" max="100" step="1" value="35"></div>
+			</div>
+		</div>
+		<div>
+			<label>The code</label>
+			<p class="code" id="mcode" style="margin:10px 0 14px; font-size: 14px; color: #fff"></p>
+			<div class="row">
+				<button id="mcopy">Copy code</button>
+				<button class="ghost" id="mlink">Copy link</button>
+				<button class="ghost" id="mfile">Download file</button>
+				<button class="ghost" id="mrandom">Shake it</button>
+			</div>
+			<label for="paste" style="margin-top:26px">Got a code or a link? Paste it</label>
+			<textarea id="paste" spellcheck="false" placeholder="softserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35"></textarea>
+			<div class="err" id="pasteerr"></div>
+		</div>
+	</div>
+</section>
+
+<section id="tubs">
+	<div class="head"><h2 class="poster">Tubs</h2><p>Eight flavours to a tub - one row of pads. Tap a flavour to play it. Download a tub and drop the file in the plugin's Flavours folder.</p></div>
+	<div class="gallery" id="gallery"></div>
+	<p class="dim" style="margin-top:18px">Made a good one? Send the code in a <a href="https://github.com/richerd22/softserve/issues/new?title=Flavour">GitHub issue</a>. The good ones go in a tub.</p>
+</section>
+
+<section id="get">
+	<div class="head"><h2 class="poster">Get it</h2><p>Mac, Apple silicon and Intel. Resolume Arena or Avenue. Windows is not built yet.</p></div>
+	<div class="card">
+		<div class="steps">
+			<div><b>Download</b><p class="dim">The installer from the <a href="https://github.com/richerd22/softserve/releases/latest">latest release</a>. Version 1.0 is not out yet - the link works once it is.</p></div>
+			<div><b>Open it, press Install</b><p class="dim">It puts Soft Serve in Resolume's Extra Effects folder, in Documents. Quit Resolume first.</p></div>
+			<div><b>Drop it in a clip</b><p class="dim">Sources - Soft Serve. Map Flavour and Melt to two knobs and you have an instrument.</p></div>
+		</div>
+	</div>
+	<div class="promise" style="margin-top:14px">
+		<div>No account<small>Nothing to sign up for.</small></div>
+		<div>No licence key<small>It is free. All of it.</small></div>
+		<div>No analytics<small>Not in the plugin. Not on this page.</small></div>
+		<div>No network<small>The plugin never goes online. This page loads nothing from anywhere else and stores nothing.</small></div>
+	</div>
+</section>
+
+<footer class="mono dim">
+	<span>Soft Serve - Third Polar Arch</span>
+	<span><a href="https://github.com/richerd22/softserve">Source</a> - MIT licence - made with the FFGL SDK</span>
+</footer>
+
+<div class="now" id="now"><div><b id="nowname"></b><div class="mono">Now playing</div></div><button class="small" id="nowcopy">Copy code</button><button class="small ghost" id="nowlink">Link</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var CORE = /*@CORE@*/;
+var TUBS = /*@TUBS@*/;
+</script>
+<script>
+/*@JS@*/
+</script>
+<script>
+(function() {
+	'use strict';
+	var F = window.SoftServeFlavour, E = window.SoftServeEngine, G = window.SoftServeGL;
+	var $ = function( id ) { return document.getElementById( id ); };
+	var canvas = $( 'c' );
+
+	// ---- the tubs ----
+	var tubs = TUBS.map( function( t ) { return F.parseTub( t.text, t.file ); } );
+	var tubIndex = 0;
+
+	// ---- the engine and the drawing ----
+	var engine = new E.Engine( ( Math.random() * 4294967296 ) >>> 0 );
+	engine.setTub( tubs[ 0 ].flavours );
+	var renderer = null;
+	try { renderer = new G.Renderer( canvas, CORE ); }
+	catch( e ) { document.documentElement.className += ' nogl'; }
+
+	var reduce = window.matchMedia && matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	if( reduce ) { engine.melt = 0.05; $( 'melt' ).value = 0.05; }
+
+	// The gradient has no detail to lose, so the page draws it at part size and lets
+	// the browser scale it up. Keeps laptops cool.
+	function resize() {
+		var s = Math.min( window.devicePixelRatio || 1, 1.5 ) * 0.6;
+		canvas.width = Math.max( 2, Math.round( innerWidth * s ) );
+		canvas.height = Math.max( 2, Math.round( innerHeight * s ) );
+	}
+	resize();
+	window.addEventListener( 'resize', resize );
+
+	// ---- what is playing ----
+	// mode 'tub': the knob moves through the tub. mode 'one': a single flavour (made, pasted, linked or tapped).
+	var mode = 'tub';
+	function current() {
+		if( mode === 'one' ) return engine.override;
+		return tubs[ tubIndex ].flavours[ F.nearest( tubs[ tubIndex ].flavours, engine.knob ) ];
+	}
+	function playingName() {
+		if( mode === 'one' ) return engine.override.name;
+		var fl = tubs[ tubIndex ].flavours, n = fl.length, x = engine.knob * ( n - 1 ), i = Math.floor( x ), f = x - i;
+		if( n > 1 && f > 0.02 && f < 0.98 && i < n - 1 ) return fl[ i ].name + ' / ' + fl[ i + 1 ].name;
+		return current().name;
+	}
+	function playOne( flavour, fromMaker ) {
+		mode = 'one';
+		engine.override = flavour;
+		if( !fromMaker ) setMaker( flavour );
+		label();
+	}
+	function playTub( i, knob ) {
+		mode = 'tub';
+		tubIndex = i;
+		engine.override = null;
+		engine.setTub( tubs[ i ].flavours );
+		if( knob !== undefined ) { engine.knob = knob; $( 'flavour' ).value = knob; }
+		label();
+	}
+
+	function link( f ) {
+		// Spaces around slashes do not matter, and + reads as a space: a short, readable link.
+		return location.href.split( '#' )[ 0 ] + '#' + F.write( f ).replace( / \/ /g, '/' ).replace( / /g, '+' );
+	}
+
+	// ---- labels ----
+	var tubButtons = [];
+	function label() {
+		var name = playingName();
+		$( 'nowname' ).textContent = name;
+		$( 'playname' ).textContent = name;
+		$( 'tubname' ).textContent = mode === 'one' ? 'One flavour - pick a tub to go back' : tubs[ tubIndex ].name;
+		tubButtons.forEach( function( b, i ) { b.className = 'small' + ( mode === 'tub' && i === tubIndex ? '' : ' ghost' ); } );
+		$( 'vflavour' ).textContent = engine.knob.toFixed( 2 );
+		$( 'vmelt' ).textContent = engine.melt.toFixed( 2 );
+		$( 'vsprinkles' ).textContent = engine.sprinkles.toFixed( 2 );
+		$( 'vpulse' ).textContent = ( +$( 'pulse' ).value ).toFixed( 2 );
+		var playing = current();
+		document.querySelectorAll( '.tubcard li button' ).forEach( function( b ) {
+			b.classList.toggle( 'playing', !!playing && b.dataset.code === F.write( playing ) );
+		} );
+	}
+
+	// ---- play controls ----
+	tubs.forEach( function( t, i ) {
+		var b = document.createElement( 'button' );
+		b.textContent = t.name;
+		b.addEventListener( 'click', function() { playTub( i ); } );
+		$( 'tubbuttons' ).appendChild( b );
+		tubButtons.push( b );
+	} );
+	function bind( id, set ) { var el = $( id ); el.addEventListener( 'input', function() { set( +el.value ); label(); } ); }
+	bind( 'flavour', function( v ) { if( mode === 'one' ) playTub( tubIndex ); engine.knob = v; } );
+	bind( 'melt', function( v ) { engine.melt = v; } );
+	bind( 'sprinkles', function( v ) { engine.sprinkles = v; } );
+	bind( 'pulse', function() {} );
+	var follow = false, bpm = 120, beatStart = 0, pHeld = false;
+	function swirl() { engine.startSwirl( performance.now() / 1000, follow ? bpm : 0 ); }
+	$( 'swirl' ).addEventListener( 'click', swirl );
+	$( 'beat' ).addEventListener( 'click', function() {
+		follow = !follow; beatStart = performance.now() / 1000;
+		$( 'beat' ).className = follow ? 'on' : 'ghost';
+	} );
+	document.addEventListener( 'keydown', function( e ) {
+		var t = e.target.tagName;
+		if( t === 'INPUT' && e.target.type !== 'range' || t === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey ) return;
+		var n = tubs[ tubIndex ].flavours.length;
+		if( e.key === 'ArrowRight' || e.key === 'ArrowLeft' ) {
+			var k = mode === 'one' ? 0 : Math.round( engine.knob * ( n - 1 ) ) + ( e.key === 'ArrowRight' ? 1 : -1 );
+			playTub( tubIndex, Math.max( 0, Math.min( n - 1, k ) ) / Math.max( 1, n - 1 ) );
+			e.preventDefault();
+		} else if( e.key === '[' || e.key === ']' ) {
+			engine.melt = Math.max( 0, Math.min( 1, engine.melt + ( e.key === ']' ? 0.05 : -0.05 ) ) );
+			$( 'melt' ).value = engine.melt; label();
+		} else if( e.key === ' ' && t !== 'BUTTON' ) { swirl(); e.preventDefault(); }
+		else if( e.key === 'p' || e.key === 'P' ) pHeld = true;
+	} );
+	document.addEventListener( 'keyup', function( e ) { if( e.key === 'p' || e.key === 'P' ) pHeld = false; } );
+
+	// ---- toast and copy ----
+	function toast( msg ) { var t = $( 'toast' ); t.textContent = msg; t.classList.add( 'show' ); clearTimeout( toast.h ); toast.h = setTimeout( function() { t.classList.remove( 'show' ); }, 1600 ); }
+	function fallback( text ) { var a = document.createElement( 'textarea' ); a.value = text; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild( a ); a.select(); var ok = false; try { ok = document.execCommand( 'copy' ); } catch( e ) {} a.remove(); return ok; }
+	function copy( text, what ) {
+		var done = function() { toast( what + ' copied' ); };
+		var fail = function() { if( fallback( text ) ) done(); else window.prompt( 'Copy this:', text ); };
+		if( navigator.clipboard && navigator.clipboard.writeText ) navigator.clipboard.writeText( text ).then( done, fail );
+		else fail();
+	}
+	function download( name, text ) {
+		var a = document.createElement( 'a' );
+		a.href = URL.createObjectURL( new Blob( [ text ], { type: 'text/plain' } ) );
+		a.download = name.replace( /[\\/:*?"<>|]/g, '' ) + '.txt';
+		document.body.appendChild( a ); a.click(); a.remove();
+		setTimeout( function() { URL.revokeObjectURL( a.href ); }, 2000 );
+	}
+	$( 'nowcopy' ).addEventListener( 'click', function() { copy( F.write( current() ), 'Code' ); } );
+	$( 'nowlink' ).addEventListener( 'click', function() { copy( link( current() ), 'Link' ); } );
+
+	// ---- the maker ----
+	var made = { name: 'My Flavour', colours: [ '0A1F5C', '1E6BFF', '8FD3FF', 'F6F1E7' ], soft: 60, grain: 15, move: 35 };
+	function drawSwatches() {
+		var box = $( 'swatches' );
+		box.innerHTML = '';
+		for( var i = 0; i < 6; i++ ) ( function( i ) {
+			var d = document.createElement( 'div' );
+			if( i < made.colours.length ) {
+				var hex = made.colours[ i ];
+				d.className = 'sw';
+				d.style.background = '#' + hex;
+				d.innerHTML = '<input type="color" aria-label="Colour ' + ( i + 1 ) + '"><span class="hex">' + hex + '</span>' +
+					( made.colours.length > 4 ? '<button class="small ghost" aria-label="Remove colour ' + ( i + 1 ) + '">&times;</button>' : '' );
+				var input = d.querySelector( 'input' );
+				input.value = '#' + hex.toLowerCase();
+				input.addEventListener( 'input', function() {
+					made.colours[ i ] = input.value.slice( 1 ).toUpperCase();
+					d.style.background = input.value;
+					d.querySelector( '.hex' ).textContent = made.colours[ i ];
+					makerChanged();
+				} );
+				var x = d.querySelector( 'button' );
+				if( x ) x.addEventListener( 'click', function() { made.colours.splice( i, 1 ); drawSwatches(); makerChanged(); } );
+			} else if( i === made.colours.length ) {
+				d.className = 'sw off';
+				d.innerHTML = '<button aria-label="Add a colour">+</button>';
+				d.querySelector( 'button' ).addEventListener( 'click', function() {
+					made.colours.push( made.colours[ made.colours.length - 1 ] );
+					drawSwatches(); makerChanged();
+				} );
+			} else d.className = 'sw off';
+			box.appendChild( d );
+		} )( i );
+	}
+	function makerCode() { return F.write( made ); }
+	function makerChanged() {
+		// The writer and the reader agree: check what we made by reading it back.
+		var r = F.parse( makerCode() );
+		$( 'nameerr' ).textContent = r.ok ? '' : 'That name ' + r.error.replace( /^name /, '' );
+		$( 'mcode' ).textContent = makerCode();
+		$( 'vsoft' ).textContent = made.soft; $( 'vgrain' ).textContent = made.grain; $( 'vmove' ).textContent = made.move;
+		if( r.ok ) playOne( r.flavour, true );
+	}
+	function setMaker( f ) {
+		made = { name: f.name, colours: f.colours.slice(), soft: f.soft, grain: f.grain, move: f.move };
+		$( 'mname' ).value = f.name;
+		$( 'msoft' ).value = f.soft; $( 'mgrain' ).value = f.grain; $( 'mmove' ).value = f.move;
+		drawSwatches();
+		$( 'mcode' ).textContent = makerCode();
+		$( 'nameerr' ).textContent = '';
+		$( 'vsoft' ).textContent = made.soft; $( 'vgrain' ).textContent = made.grain; $( 'vmove' ).textContent = made.move;
+	}
+	$( 'mname' ).addEventListener( 'input', function() { made.name = $( 'mname' ).value.replace( /\//g, '' ).trim() || ''; makerChanged(); } );
+	[ 'soft', 'grain', 'move' ].forEach( function( k ) {
+		$( 'm' + k ).addEventListener( 'input', function() { made[ k ] = +$( 'm' + k ).value; makerChanged(); } );
+	} );
+	function makerOk() {
+		var r = F.parse( makerCode() );
+		if( !r.ok ) { toast( 'Fix the name first' ); $( 'mname' ).focus(); }
+		return r.ok;
+	}
+	$( 'mcopy' ).addEventListener( 'click', function() { if( makerOk() ) copy( makerCode(), 'Code' ); } );
+	$( 'mlink' ).addEventListener( 'click', function() { if( makerOk() ) copy( link( made ), 'Link' ); } );
+	$( 'mfile' ).addEventListener( 'click', function() { if( makerOk() ) download( made.name, '# ' + made.name + '\n' + makerCode() + '\n' ); } );
+	// Shake it: new colours in OKLab, spread in lightness so it never turns to mud.
+	$( 'mrandom' ).addEventListener( 'click', function() {
+		var n = 4 + Math.floor( Math.random() * 3 ), h0 = Math.random() * 6.283, spread = 0.4 + Math.random() * 1.8, cols = [];
+		for( var i = 0; i < n; i++ ) {
+			var L = 0.25 + 0.7 * ( ( i * 0.618 + Math.random() * 0.2 ) % 1 ), C = 0.04 + Math.random() * 0.13, h = h0 + ( i / n - 0.5 ) * spread;
+			cols.push( F.labToHex( [ L, C * Math.cos( h ), C * Math.sin( h ) ] ) );
+		}
+		made.colours = cols;
+		drawSwatches(); makerChanged();
+	} );
+	$( 'paste' ).addEventListener( 'input', function() {
+		var v = $( 'paste' ).value.trim();
+		if( !v ) { $( 'pasteerr' ).textContent = ''; return; }
+		var r = F.parse( v.indexOf( '://' ) >= 0 || v.charAt( 0 ) !== '#' ? v : 'https://x/' + v );
+		if( r.ok ) { $( 'pasteerr' ).textContent = ''; playOne( r.flavour ); toast( 'Loaded ' + r.flavour.name ); }
+		else $( 'pasteerr' ).textContent = 'Did not load - ' + r.error;
+	} );
+
+	// ---- the gallery ----
+	function swatchCss( f ) {
+		return 'linear-gradient(90deg, ' + f.colours.map( function( c, i ) { return '#' + c + ' ' + Math.round( i / ( f.colours.length - 1 ) * 100 ) + '%'; } ).join( ', ' ) + ')';
+	}
+	tubs.forEach( function( t, ti ) {
+		var card = document.createElement( 'div' );
+		card.className = 'card tubcard';
+		card.innerHTML = '<div class="meta"><h3 class="poster"></h3><button class="small ghost">Download tub</button></div><ol></ol>';
+		card.querySelector( 'h3' ).textContent = t.name;
+		card.querySelector( '.meta button' ).addEventListener( 'click', function() { download( t.name, F.writeTub( t ) ); } );
+		t.flavours.forEach( function( f, fi ) {
+			var li = document.createElement( 'li' ), b = document.createElement( 'button' ), i = document.createElement( 'i' );
+			i.style.background = swatchCss( f );
+			b.appendChild( i );
+			b.appendChild( document.createTextNode( f.name ) );
+			b.dataset.code = F.write( f );
+			b.addEventListener( 'click', function() { playTub( ti, t.flavours.length > 1 ? fi / ( t.flavours.length - 1 ) : 0 ); } );
+			li.appendChild( b );
+			card.querySelector( 'ol' ).appendChild( li );
+		} );
+		$( 'gallery' ).appendChild( card );
+	} );
+
+	// ---- links: #softserve1/... plays that flavour ----
+	function fromHash() {
+		if( location.hash.length < 2 || location.hash.indexOf( 'softserve' ) < 0 ) return;
+		var r = F.parse( 'https://x/' + location.hash );
+		if( r.ok ) { playOne( r.flavour ); toast( 'Playing ' + r.flavour.name ); }
+		else toast( 'That link has a broken flavour - ' + r.error );
+	}
+	setMaker( made );
+	fromHash();
+	window.addEventListener( 'hashchange', fromHash );
+	label();
+
+	// ---- the loop ----
+	var last = performance.now() / 1000;
+	function frame() {
+		var now = performance.now() / 1000, dt = Math.min( 0.1, now - last ); last = now;
+		if( follow ) engine.followBeat( now, bpm, ( ( now - beatStart ) * bpm / 240 ) % 1 );
+		var target = pHeld ? 1 : +$( 'pulse' ).value;
+		engine.pulse += ( target - engine.pulse ) * ( target > engine.pulse ? 0.35 : 0.08 );
+		var u = engine.step( dt, now );
+		if( renderer ) renderer.draw( u, canvas.width, canvas.height );
+		requestAnimationFrame( frame );
+	}
+	requestAnimationFrame( frame );
+
+	window.__softserve = { engine: engine, tubs: tubs, link: link, playOne: playOne, current: current };
+})();
+</script>
+</body>
+</html>
