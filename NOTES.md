@@ -26,7 +26,7 @@ Source short names used below:
 | So, on this machine | Possible: the browser prototype, the site, the flavour reader in C++ and JavaScript with tests, contact sheets. Not possible: compiling the Mac bundle, signing, notarizing, anything inside Resolume | Follows from the row above |
 | Lifetime | The machine is temporary. Work that is not pushed is lost when the session ends | The builder's environment notes |
 
-**Warning - the repository is public.** `richerd22/softserve` was created Dec 14, 2026 08:09 UTC with visibility `public` (RUN: `gh api repos/richerd22/softserve`). PLAN says the repo is private until stop G, and rule 4 says nothing is made public without a stop. So nothing has been pushed. This file exists only in the builder's working folder until stop A is answered.
+**The repository is public, and that is approved.** `richerd22/softserve` was created Dec 14, 2026 08:09 UTC with visibility `public` (RUN: `gh api repos/richerd22/softserve`). PLAN said private until stop G. At stop A (Dec 14) the owner answered: name `softserve` yes, public is fine. Source: owner's reply at stop A.
 
 **Who the builder is.** PLAN was written for "Duet". The kickoff was pasted into a Claude Code cloud session, so that is what is running. What that means for the Duet credit is not verified - PLAN says the credit does not cover "Claude Code sessions that Duet starts", and this session was not started by Duet. Check Settings > Usage.
 

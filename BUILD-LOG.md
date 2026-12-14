@@ -24,9 +24,11 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 - Whether this session is paid for by the Duet credit.
 - Trademark registers for the name.
 
-**Not done on purpose**
+**Stop A - answered Dec 14**
 
-- Nothing was pushed. The repository is public, and the plan says nothing goes public without a stop.
+- Name: `softserve`, yes.
+- The repository is public, and the owner said that is fine. Pushed after that answer.
+- On Juicebar's account and licence check: "free plugin so haha. we'll see." Left open for M9.
 
 **Cost**
 
