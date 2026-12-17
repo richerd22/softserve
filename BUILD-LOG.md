@@ -254,3 +254,18 @@ The probe loaded and logged through Resolume, which confirms the export fix abov
 **Not verified yet**
 
 - One hour with Follow the beat on, memory flat (running now).
+
+## Dec 17 - 1.0 released (stop G)
+
+- One hour, Follow the beat on, 3840 x 2160, Sprinkles 1.0: Arena's memory footprint 1,331 MB at the start, 1,307 - 1,323 MB throughout, 1,309 MB at the end. Flat. No plugin errors in Arena's log.
+- 3840 x 2160: 59.7 - 60.4 fps, GPU 25 - 29% (M5 Pro).
+- `tools/release.sh` with the owner's Developer ID (team 6GCWN8E5NQ) and the `safety-curtain` notary profile: both submissions Accepted and stapled. A quarantined copy of each zip passes `spctl` as "Notarized Developer ID"; the downloaded app's `--status` reads the install.
+- Found on the way: the Mac zips lacked FFGL's BSD notice (the Windows build had it). Now `FFGL license.md` is in the plugin folder on both.
+- Published https://github.com/richerd22/softserve/releases/tag/v1.0.0 with SoftServe.zip, SoftServe-folder.zip and SoftServe-windows-not-tested.zip (from the passing Windows run on 2e165c6, minus .exp/.lib). The `releases/latest/download/SoftServe.zip` link serves the notarized file byte for byte.
+
+**Still open**
+
+- Stop D: the owner plays it on the APC (copy of RLATH RIG, knobs 2 and 4; never the Bijou preset).
+- The site: Pages source and custom domain are the owner's clicks; CNAME is done.
+- The Flavor knob's text after a paste (see above).
+- Avenue and Windows: not tested.
