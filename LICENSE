@@ -23,5 +23,5 @@ SOFTWARE.
 ---
 
 plugin/ffgl/ is a copy of the FFGL SDK by Resolume and the FreeFrame project.
-It keeps its own licence (BSD 3-clause), in plugin/ffgl/LICENSE.md, and that
-licence's notice must stay with any copy of Soft Serve that includes it.
+It keeps its own license (BSD 3-clause), in plugin/ffgl/LICENSE.md, and that
+license's notice must stay with any copy of Soft Serve that includes it.

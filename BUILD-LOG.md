@@ -271,3 +271,14 @@ The probe loaded and logged through Resolume, which confirms the export fix abov
 - Avenue and Windows: not tested.
 
 - Dec 17: the site is live at https://softserve.cold.fyi (Pages from Actions, HTTPS enforced). The first deploy failed on a GitHub race - the artifact was uploaded but not yet visible to deploy-pages 0.4 s later; a re-run passed.
+
+## Dec 17 - 1.0.1: a DMG, an icon, uninstall steps
+
+The owner found a zip landing in Downloads confusing. Standing rule from here: Mac releases are a drag-to-Applications DMG.
+
+- `tools/make-dmg.sh`: Soft Serve.app, an arrow, and an Applications shortcut on a drawn background (`tools/dmg-background.swift`), laid out by Finder. `tools/release.sh` signs, notarizes and staples the DMG as a third submission. The app zip is gone; `SoftServe-folder.zip` stays for installing by hand.
+- `installer/AppIcon.icns`, drawn by `tools/app-icon.swift`: a soft swirl in Strawberry, Vanilla Bean and Blue Raspberry.
+- Install, Update and Uninstall steps in README; install and uninstall on the site.
+- licence -> license where it was still British.
+- Fixed a misleading unbraced `if` in `SetFloatParameter` (PT_MAKE) from the knob-text change; the compiler flagged it.
+- Checked: all three submissions Accepted and stapled; a quarantined copy of the DMG and the app inside it pass `spctl` as "Notarized Developer ID"; the DMG window was looked at.

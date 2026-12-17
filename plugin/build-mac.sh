@@ -16,7 +16,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION=1.0.0
+VERSION=1.0.1
 OUT="build/Soft Serve"
 B="$OUT/SoftServe.bundle"
 SRC=(plugin/sdk.cpp plugin/src/flavor.cpp plugin/src/engine.cpp plugin/src/store.cpp plugin/src/SoftServe.cpp)

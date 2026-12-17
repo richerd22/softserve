@@ -20,4 +20,4 @@ Two free plugins for the list, both open source, Mac (Apple silicon and Intel):
 **Safety Curtain** - keeps your desktop black while Resolume runs, through quits and crashes.
 https://curtain.cold.fyi - Mac only
 
-No account, no licence key, no analytics.
+No account, no license key, no analytics.

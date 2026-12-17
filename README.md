@@ -14,11 +14,24 @@ Soft color that drifts and folds into itself, with no hard edges and no loop you
 
 ## Install
 
-1. Download `SoftServe.zip` from the [latest release](https://github.com/richerd22/softserve/releases/latest), unzip it, and open **Soft Serve**.
-2. Quit Resolume, then click **Install**. macOS asks once for access to Documents.
-3. Open Resolume. **Soft Serve** is under Sources.
+1. Download **SoftServe.dmg** from the [latest release](https://github.com/richerd22/softserve/releases/latest) and open it.
+2. Drag **Soft Serve** onto **Applications**.
+3. Quit Resolume. Open Soft Serve from Applications and click **Install**. macOS asks once for access to Documents.
+4. Open Resolume. **Soft Serve** is under Sources.
 
-The same app updates and uninstalls it. To install by hand, copy the `Soft Serve` folder from `SoftServe-folder.zip` into `~/Documents/Resolume Arena/Extra Effects/` (or Resolume Avenue).
+To install by hand instead, copy the `Soft Serve` folder from `SoftServe-folder.zip` into `~/Documents/Resolume Arena/Extra Effects/` (or Resolume Avenue).
+
+## Update
+
+Download the new DMG, drag Soft Serve onto Applications again (replace it), quit Resolume, open it and click **Install**. Your own flavors are never touched.
+
+## Uninstall
+
+1. Quit Resolume.
+2. Open Soft Serve from Applications and click **Uninstall...**. It moves the plugin to the Trash, so your own flavors can still be fished out of it.
+3. Drag Soft Serve from Applications to the Trash.
+
+By hand: delete `~/Documents/Resolume Arena/Extra Effects/Soft Serve` (and the same under Resolume Avenue), then the app. Your kept flavors live in that folder's `Flavors` folder - copy it somewhere first if you want them.
 
 ## The knobs
 
@@ -51,7 +64,7 @@ Make flavors in the browser at [softserve.cold.fyi](https://softserve.cold.fyi).
 
 ## The promise
 
-No account. No licence key. No analytics. The plugin never goes online. The site loads nothing from anywhere else and stores nothing.
+No account. No license key. No analytics. The plugin never goes online. The site loads nothing from anywhere else and stores nothing.
 
 ## Building it
 
@@ -74,8 +87,8 @@ How it fits together:
 - `probe/` - a throwaway plugin that asks Resolume the questions the plugin depends on.
 - `tools/host/` - a small FFGL host for Linux, so the plugin can be tested without Resolume.
 
-## Licence
+## License
 
-MIT, see [LICENSE](LICENSE). The FFGL SDK in `plugin/ffgl` keeps its own BSD licence.
+MIT, see [LICENSE](LICENSE). The FFGL SDK in `plugin/ffgl` keeps its own BSD license.
 
 Third Polar Arch.

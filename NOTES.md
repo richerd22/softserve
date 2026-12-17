@@ -107,11 +107,11 @@ Source short names used below:
 - Bundle identifiers follow `fyi.cold.ffgl.SafetyCurtain`. Source: SC `build.sh`. Proposal: `fyi.cold.ffgl.SoftServe`.
 - A hazard SC hit: Resolume loads a plugin library, asks what it is, and unloads it again. Work queued from the plugin crashed Resolume until the image was pinned. Source: SC `docs/how-it-works.md`. Soft Serve should queue nothing outside the host's calls.
 
-### Licences
+### Licenses
 
 - FFGL SDK: BSD 3-clause, "Copyright 2023 FreeFrame". Source and binary redistribution must keep the copyright notice, the conditions and the disclaimer; binary form must reproduce them in the documentation or other materials. Source: SDK `LICENSE.md`; `FFGL.h` lines 15-38.
 - Safety Curtain: MIT, "Copyright (c) 2026 Third Polar Arch". Source: SC `LICENSE`.
-- PLAN M7 asks for the same licence as SC with the SDK's notice kept. MIT plus a bundled BSD 3-clause notice is the result. Source: PLAN.
+- PLAN M7 asks for the same license as SC with the SDK's notice kept. MIT plus a bundled BSD 3-clause notice is the result. Source: PLAN.
 
 ## 3. How curtain.cold.fyi is hosted (needed at M5)
 
@@ -138,7 +138,7 @@ Source short names used below:
 - How it takes outside plugins, in its own words: "I have my own plugin. Can I put it in your store? Yes you can. Please contact us, send us a demo and we'll schedule a call to get to know each other better." Contact: contact@get-juicebar.com. Source: JB `/faq`, `/contact`.
 - "Each and every plugin is checked by us ... We check and screen every developer." Source: JB `/faq`.
 - It lists free plugins: 9 on the free page on Dec 14, six of them by Haute, plus ioGenerative and Dan Chelger. Source: JB `/free`.
-- **Conflict with the promise:** plugins from Juicebar are installed by the Juicebar app, need a signed-in account, and "are secured by a license check and thus need Juicebar with a valid account to work properly". Source: JB `/faq`. Soft Serve promises no account and no licence key (PLAN). Whether a free plugin on Juicebar can skip that check is not verified - it is the first question for the M9 note.
+- **Conflict with the promise:** plugins from Juicebar are installed by the Juicebar app, need a signed-in account, and "are secured by a license check and thus need Juicebar with a valid account to work properly". Source: JB `/faq`. Soft Serve promises no account and no license key (PLAN). Whether a free plugin on Juicebar can skip that check is not verified - it is the first question for the M9 note.
 - Juicebar supports Resolume Avenue and Arena. Source: JB `/faq`.
 - Resolume's blog post about Juicebar says nothing about submissions - it is three sentences and a link. Source: resolume.com/blog/19494.
 - The plugin list: the blog post LIST says "This list contains all the FFGL effects for Resolume we know about at the moment. Most of them are free, some are premium", grouped by Resolume version, each entry a name and a link, some marked Mac only or Windows only. Several entries are GitHub repositories. Source: LIST.

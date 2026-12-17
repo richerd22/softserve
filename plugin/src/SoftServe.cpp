@@ -292,8 +292,10 @@ FFResult SoftServe::SetFloatParameter( unsigned int index, float value )
 	case PT_FOLLOW: follow = value > 0.5f; return FF_SUCCESS;
 	case PT_MAKE:
 		if( ( value > 0.5f ) != make )
+		{
 			MakeYourOwn( value > 0.5f );
 			RaiseParamEvent( PT_FLAVOR, FF_EVENT_FLAG_VALUE );// the knob text changed; Resolume re-reads it only on a value event
+		}
 		return FF_SUCCESS;
 	default:
 		if( index >= PT_COLOR_FIRST && index < PT_COUNT )
