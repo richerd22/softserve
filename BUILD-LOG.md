@@ -229,3 +229,28 @@ The probe loaded and logged through Resolume, which confirms the export fix abov
 **Not verified**
 
 - Soft Serve itself has not been opened in Resolume yet (step 4 next). It is installed in Arena's Extra Effects; the probe folder is removed.
+
+## Dec 17 - Soft Serve in Resolume Arena 7.29.0 (step 4 of HANDOFF-MAC)
+
+**Checked with the owner, in Arena**
+
+- Soft Serve shows under Sources, plays on a layer, 60 fps at 1920 x 1080.
+- Tub list: all 12 tubs, plus **My Flavors** after a Keep. The knob shows flavor names.
+- Paste flavor: a code loads (log `loaded Electric Lime`, the output changes). A broken code changes nothing and logs why (`needs at least 4 colors`). No crash.
+- Keep this one wrote `Flavors/My Flavors.txt` ("Kept 1"); after quitting and reopening Resolume it is on the Tub list and loads.
+- Make your own: the six pickers appear showing the colors on screen (the row-6 fix works).
+- 3480 x 2160 (the owner typed 3480, not 3840) with Sprinkles at 1.0 and Melt at 0.54: 59.9 - 60.1 fps, GPU 32%. Apple M5 Pro.
+
+**Changed**
+
+- The knob shows the nearer flavor name; "A / B" was cut off in Resolume's slider.
+- flavour -> flavor and colour -> color everywhere (owner's call, before 1.0): the UI, the Flavors folder, file names, site, docs. Past BUILD-LOG entries are left as they were written. The rename broke the C++ blend tests silently (a hard-coded length of "flavour "), which dropped 2 checks; fixed and back to 113.
+- The knob's text is asked to refresh (value event) after a paste, tub change or Make your own.
+
+**Known quirk - next round**
+
+- After a paste, Resolume still shows the old name on the Flavor knob until the knob is touched: it seems to re-read a slider's text only when its value changes. The look itself changes. Possible fix: nudge the value by a hair; not done, it could fight a MIDI mapping.
+
+**Not verified yet**
+
+- One hour with Follow the beat on, memory flat (running now).

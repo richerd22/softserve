@@ -1,5 +1,5 @@
-# Soft Serve - flavour code tests. Both readers must pass every case.
-#   JavaScript: node tools/test-flavour.mjs
+# Soft Serve - flavor code tests. Both readers must pass every case.
+#   JavaScript: node tools/test-flavor.mjs
 #   C++:        sh plugin/test.sh
 #
 # A case is an "in:" line followed by "ok:" (the code as it is written back)
@@ -58,7 +58,7 @@ ok: softserve1 / Upper Words / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 1 / grain 2 / 
 in: softserve1 / Leading Zeros / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 007 / grain 0 / move 050
 ok: softserve1 / Leading Zeros / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 7 / grain 0 / move 50
 
-# empty parts after the colours are ignored
+# empty parts after the colors are ignored
 in: softserve1 / Trailing / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 /  /
 ok: softserve1 / Trailing / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
 
@@ -85,7 +85,7 @@ in: https://softserve.cold.fyi/#softserve1/Linky/0A1F5C+1E6BFF+8FD3FF+F6F1E7
 ok: softserve1 / Linky / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 15 / move 35
 
 in: https://softserve.cold.fyi/
-err: link has no flavour in it
+err: link has no flavor in it
 
 # ---- broken ----
 in:
@@ -104,10 +104,10 @@ in: softserve2 / Name / 0A1F5C 1E6BFF 8FD3FF F6F1E7
 err: made by a newer Soft Serve
 
 in: softserve1
-err: needs a name and colours
+err: needs a name and colors
 
 in: softserve1 / Name
-err: needs a name and colours
+err: needs a name and colors
 
 in: softserve1 /  / 0A1F5C 1E6BFF 8FD3FF F6F1E7
 err: name is empty
@@ -122,25 +122,25 @@ in: softserve1 / Café / 0A1F5C 1E6BFF 8FD3FF F6F1E7
 err: name has a character that is not allowed
 
 in: softserve1 / Three / 0A1F5C 1E6BFF 8FD3FF
-err: needs at least 4 colours
+err: needs at least 4 colors
 
 in: softserve1 / Seven / 000000 111111 222222 333333 444444 555555 666666
-err: has more than 6 colours
+err: has more than 6 colors
 
 in: softserve1 / Short / 0A1F5C 1E6BFF 8FD3F F6F1E7
-err: colour 3 is not six hex digits
+err: color 3 is not six hex digits
 
 in: softserve1 / Not Hex / 0A1F5C 1E6BFF 8FD3FF G6F1E7
-err: colour 4 is not six hex digits
+err: color 4 is not six hex digits
 
 in: softserve1 / Long / 0A1F5C0 1E6BFF 8FD3FF F6F1E7
-err: colour 1 is not six hex digits
+err: color 1 is not six hex digits
 
 in: softserve1 / Double Hash / ##0A1F5C 1E6BFF 8FD3FF F6F1E7
-err: colour 1 is not six hex digits
+err: color 1 is not six hex digits
 
 in: softserve1 / Commas / 0A1F5C,1E6BFF,8FD3FF,F6F1E7
-err: needs at least 4 colours
+err: needs at least 4 colors
 
 in: softserve1 / Big / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 101
 err: soft is not a whole number from 0 to 100

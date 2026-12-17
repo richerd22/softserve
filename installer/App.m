@@ -2,7 +2,7 @@
 //
 // The plugin folder ("Soft Serve", exactly what goes in Extra Effects) is carried
 // inside this app at Contents/Resources/Soft Serve. Installing copies it into every
-// Resolume folder found in Documents. Your own flavour files are never overwritten.
+// Resolume folder found in Documents. Your own flavor files are never overwritten.
 //
 // Every button also works from a terminal:
 //   "Soft Serve.app/Contents/MacOS/Soft Serve" --install | --uninstall | --status
@@ -42,10 +42,10 @@ static NSString *InstalledVersion(NSString *host) {
     NSString *plist = [InstallDir(host) stringByAppendingPathComponent:@"SoftServe.bundle/Contents/Info.plist"];
     return [NSDictionary dictionaryWithContentsOfFile:plist][@"CFBundleShortVersionString"];
 }
-static NSUInteger OwnFlavourFiles(void) {
+static NSUInteger OwnFlavorFiles(void) {
     NSUInteger n = 0;
     for (NSString *h in InstalledHosts()) {
-        NSString *dir = [InstallDir(h) stringByAppendingPathComponent:@"Flavours"];
+        NSString *dir = [InstallDir(h) stringByAppendingPathComponent:@"Flavors"];
         for (NSString *f in [NSFileManager.defaultManager contentsOfDirectoryAtPath:dir error:NULL])
             if ([f.pathExtension.lowercaseString isEqualToString:@"txt"]) n++;
     }
@@ -75,10 +75,10 @@ static NSString *Install(void) {
     for (NSString *host in hosts) {
         NSString *dest = InstallDir(host);
         NSError *err = nil;
-        if (![fm createDirectoryAtPath:[dest stringByAppendingPathComponent:@"Flavours"] withIntermediateDirectories:YES attributes:nil error:&err])
+        if (![fm createDirectoryAtPath:[dest stringByAppendingPathComponent:@"Flavors"] withIntermediateDirectories:YES attributes:nil error:&err])
             return kNoAccess;
         for (NSString *item in [fm contentsOfDirectoryAtPath:Payload() error:NULL]) {
-            if ([item isEqualToString:@"Flavours"]) continue;        // yours - never replaced
+            if ([item isEqualToString:@"Flavors"]) continue;        // yours - never replaced
             NSString *to = [dest stringByAppendingPathComponent:item];
             [fm removeItemAtPath:to error:NULL];
             if (![fm copyItemAtPath:[Payload() stringByAppendingPathComponent:item] toPath:to error:&err]) return kNoAccess;
@@ -94,7 +94,7 @@ static NSString *Uninstall(void) {
         NSString *dir = InstallDir(host);
         if (!Exists(dir)) continue;
         NSURL *url = [NSURL fileURLWithPath:dir];
-        if (![fm trashItemAtURL:url resultingItemURL:NULL error:NULL]) return kNoAccess;   // the Trash, so flavours can be fished out
+        if (![fm trashItemAtURL:url resultingItemURL:NULL error:NULL]) return kNoAccess;   // the Trash, so flavors can be fished out
     }
     return nil;
 }
@@ -109,10 +109,10 @@ static NSString *StatusText(void) {
         [lines addObject:v ? [NSString stringWithFormat:@"%@: installed (version %@)", name, v]
                            : [NSString stringWithFormat:@"%@: not installed", name]];
     }
-    NSUInteger own = OwnFlavourFiles();
+    NSUInteger own = OwnFlavorFiles();
     if (InstalledHosts().count)
-        [lines addObject:own ? [NSString stringWithFormat:@"Your Flavours folder has %lu tub file%@.", (unsigned long)own, own == 1 ? @"" : @"s"]
-                             : @"Your Flavours folder is empty. Keep this one fills it."];
+        [lines addObject:own ? [NSString stringWithFormat:@"Your Flavors folder has %lu tub file%@.", (unsigned long)own, own == 1 ? @"" : @"s"]
+                             : @"Your Flavors folder is empty. Keep this one fills it."];
     return [lines componentsJoinedByString:@"\n"];
 }
 
@@ -121,7 +121,7 @@ static NSString *StatusText(void) {
 @interface AppDelegate : NSObject <NSApplicationDelegate, NSWindowDelegate>
 @property NSWindow *window;
 @property NSTextField *status;
-@property NSButton *installButton, *uninstallButton, *flavoursButton;
+@property NSButton *installButton, *uninstallButton, *flavorsButton;
 @end
 
 @implementation AppDelegate
@@ -165,11 +165,11 @@ static NSString *StatusText(void) {
 
     self.installButton = [self button:@"Install" action:@selector(install:)];
     self.installButton.keyEquivalent = @"\r";
-    self.flavoursButton = [self button:@"Flavours Folder" action:@selector(openFlavours:)];
-    NSButton *site = [self button:@"Make Flavours" action:@selector(openSite:)];
+    self.flavorsButton = [self button:@"Flavors Folder" action:@selector(openFlavors:)];
+    NSButton *site = [self button:@"Make Flavors" action:@selector(openSite:)];
     self.uninstallButton = [self button:@"Uninstall..." action:@selector(uninstall:)];
 
-    NSStackView *pair = [self row:@[self.flavoursButton, site]];
+    NSStackView *pair = [self row:@[self.flavorsButton, site]];
     NSStackView *stack = [NSStackView stackViewWithViews:@[
         icon, title, tag, self.status, self.installButton, pair, self.uninstallButton ]];
     stack.orientation = NSUserInterfaceLayoutOrientationVertical;
@@ -208,7 +208,7 @@ static NSString *StatusText(void) {
     self.status.stringValue = StatusText();
     self.installButton.title = !any ? @"Install" : (current ? @"Reinstall" : [NSString stringWithFormat:@"Update to %@", PayloadVersion()]);
     self.uninstallButton.enabled = any;
-    self.flavoursButton.enabled = any;
+    self.flavorsButton.enabled = any;
 }
 
 - (void)say:(NSString *)message detail:(NSString *)detail {
@@ -225,14 +225,14 @@ static NSString *StatusText(void) {
 
 - (void)install:(id)sender {
     [self finish:Install() done:@"Installed"
-          detail:@"Open Resolume. Soft Serve is under Sources. Drop it in a clip and turn the Flavour knob."];
+          detail:@"Open Resolume. Soft Serve is under Sources. Drop it in a clip and turn the Flavor knob."];
 }
 - (void)uninstall:(id)sender {
     NSAlert *a = [NSAlert new];
     a.messageText = @"Uninstall Soft Serve?";
-    NSUInteger own = OwnFlavourFiles();
+    NSUInteger own = OwnFlavorFiles();
     a.informativeText = own
-        ? @"The plugin folder goes to the Trash, and your own flavour files with it. They stay in the Trash until you empty it."
+        ? @"The plugin folder goes to the Trash, and your own flavor files with it. They stay in the Trash until you empty it."
         : @"The plugin folder goes to the Trash.";
     [a addButtonWithTitle:@"Uninstall"];
     [a addButtonWithTitle:@"Cancel"];
@@ -243,10 +243,10 @@ static NSString *StatusText(void) {
         });
     }];
 }
-- (void)openFlavours:(id)sender {
+- (void)openFlavors:(id)sender {
     NSString *host = InstalledHosts().firstObject;
     if (!host) return;
-    NSString *dir = [InstallDir(host) stringByAppendingPathComponent:@"Flavours"];
+    NSString *dir = [InstallDir(host) stringByAppendingPathComponent:@"Flavors"];
     [NSFileManager.defaultManager createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:NULL];
     [NSWorkspace.sharedWorkspace openURL:[NSURL fileURLWithPath:dir]];
 }

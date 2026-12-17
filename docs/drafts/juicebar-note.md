@@ -16,7 +16,7 @@ Hi Juicebar,
 
 I make Resolume plugins under Third Polar Arch. Two are out, both free and open source:
 
-- **Soft Serve** - a living gradient source. Leave it and it drifts; put Flavour and Melt on two knobs and it is an instrument. Every look is a one-line code people can share. [link]
+- **Soft Serve** - a living gradient source. Leave it and it drifts; put Flavor and Melt on two knobs and it is an instrument. Every look is a one-line code people can share. [link]
 - **Safety Curtain** - keeps the desktop black while Resolume runs, through quits and crashes. [curtain.cold.fyi]
 
 Your FAQ says to send a demo, so here they are. One question before anything else: both plugins promise no account and no licence key. Can a free plugin be listed on Juicebar without the licence check? If it can't, no hard feelings - I'd rather know up front.

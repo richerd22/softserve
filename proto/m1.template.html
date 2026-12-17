@@ -68,7 +68,7 @@ kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding:
 		</div>
 		<div>
 			<div class="knobs">
-				<div><label>Flavour <b id="vflavour"></b></label><input id="flavour" type="range" min="0" max="1" step="0.001" value="0"></div>
+				<div><label>Flavor <b id="vflavor"></b></label><input id="flavor" type="range" min="0" max="1" step="0.001" value="0"></div>
 				<div><label>Melt <b id="vmelt"></b></label><input id="melt" type="range" min="0" max="1" step="0.001" value="0.25"></div>
 				<div><label>Sprinkles <b id="vsprinkles"></b></label><input id="sprinkles" type="range" min="0" max="1" step="0.001" value="0.5"></div>
 				<div><label>Pulse <b id="vpulse"></b></label><input id="pulse" type="range" min="0" max="1" step="0.001" value="0"></div>
@@ -77,7 +77,7 @@ kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding:
 			</div>
 			<div class="row" style="margin-top:14px; justify-content: space-between">
 				<div class="row"><button id="swirl">Swirl</button><button class="ghost" id="beat">Follow 120 BPM</button></div>
-				<div class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> flavour &nbsp; <kbd>1</kbd>-<kbd>8</kbd> jump &nbsp; <kbd>[</kbd><kbd>]</kbd> melt &nbsp; <kbd>space</kbd> swirl &nbsp; hold <kbd>P</kbd> pulse &nbsp; <kbd>U</kbd> hide all</div>
+				<div class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> flavor &nbsp; <kbd>1</kbd>-<kbd>8</kbd> jump &nbsp; <kbd>[</kbd><kbd>]</kbd> melt &nbsp; <kbd>space</kbd> swirl &nbsp; hold <kbd>P</kbd> pulse &nbsp; <kbd>U</kbd> hide all</div>
 			</div>
 		</div>
 	</div>
@@ -93,7 +93,7 @@ var TUBS = /*@TUBS@*/;
 <script>
 (function() {
 	'use strict';
-	var F = window.SoftServeFlavour, E = window.SoftServeEngine, G = window.SoftServeGL;
+	var F = window.SoftServeFlavor, E = window.SoftServeEngine, G = window.SoftServeGL;
 	var $ = function( id ) { return document.getElementById( id ); };
 	var canvas = $( 'c' );
 	var renderer;
@@ -102,19 +102,19 @@ var TUBS = /*@TUBS@*/;
 
 	var tub = F.parseTub( TUBS[ 0 ].text, TUBS[ 0 ].file );
 	var engine = new E.Engine( ( Math.random() * 4294967296 ) >>> 0 );
-	engine.setTub( tub.flavours );
-	var n = tub.flavours.length;
+	engine.setTub( tub.flavors );
+	var n = tub.flavors.length;
 
 	var params = new URLSearchParams( location.search );
 	var fourK = params.has( '4k' ), follow = false, bpm = 120, beatStart = performance.now() / 1000;
 	var frozen = params.has( 'freeze' );   // for screenshot sheets: time stands still
 
-	// A link: #softserve1 / ... loads that flavour on its own.
+	// A link: #softserve1 / ... loads that flavor on its own.
 	function fromHash() {
 		if( location.hash.length < 2 ) return;
 		var r = F.parse( 'https://x/' + location.hash );
-		if( r.ok ) engine.override = r.flavour;
-		else toast( 'That link has a broken flavour: ' + r.error );
+		if( r.ok ) engine.override = r.flavor;
+		else toast( 'That link has a broken flavor: ' + r.error );
 	}
 	fromHash();
 	window.addEventListener( 'hashchange', fromHash );
@@ -127,19 +127,19 @@ var TUBS = /*@TUBS@*/;
 	}
 	function fallback( text ) { var a = document.createElement( 'textarea' ); a.value = text; document.body.appendChild( a ); a.select(); try { document.execCommand( 'copy' ); } catch( e ) {} a.remove(); }
 
-	function current() { return engine.override || tub.flavours[ F.nearest( tub.flavours, engine.knob ) ]; }
+	function current() { return engine.override || tub.flavors[ F.nearest( tub.flavors, engine.knob ) ]; }
 	function between() {
 		if( engine.override ) return '';
 		var x = engine.knob * ( n - 1 ), i = Math.floor( x ), f = x - i;
 		if( f < 0.02 || f > 0.98 || i >= n - 1 ) return '';
-		return tub.flavours[ i ].name + ' / ' + tub.flavours[ i + 1 ].name;
+		return tub.flavors[ i ].name + ' / ' + tub.flavors[ i + 1 ].name;
 	}
 	function label() {
 		var f = current(), mix = between();
-		$( 'tub' ).textContent = engine.override ? 'From a link' : tub.name + ' - ' + ( F.nearest( tub.flavours, engine.knob ) + 1 ) + ' of ' + n;
+		$( 'tub' ).textContent = engine.override ? 'From a link' : tub.name + ' - ' + ( F.nearest( tub.flavors, engine.knob ) + 1 ) + ' of ' + n;
 		$( 'name' ).textContent = mix || f.name;
 		$( 'code' ).textContent = F.write( f );
-		$( 'vflavour' ).textContent = engine.knob.toFixed( 2 );
+		$( 'vflavor' ).textContent = engine.knob.toFixed( 2 );
 		$( 'vmelt' ).textContent = engine.melt.toFixed( 2 );
 		$( 'vsprinkles' ).textContent = engine.sprinkles.toFixed( 2 );
 		$( 'vpulse' ).textContent = engine.pulse.toFixed( 2 );
@@ -148,13 +148,13 @@ var TUBS = /*@TUBS@*/;
 	}
 
 	function bind( id, set ) { var el = $( id ); el.addEventListener( 'input', function() { set( +el.value ); label(); } ); }
-	bind( 'flavour', function( v ) { engine.knob = v; engine.override = null; } );
+	bind( 'flavor', function( v ) { engine.knob = v; engine.override = null; } );
 	bind( 'melt', function( v ) { engine.melt = v; } );
 	bind( 'sprinkles', function( v ) { engine.sprinkles = v; } );
 	bind( 'pulse', function( v ) { engine.pulse = v; } );
 	bind( 'hue', function( v ) { renderer.hue = v; } );
 	bind( 'colorize', function( v ) { renderer.colorize = [ 1.0, 0.55, 0.18, v ]; } );
-	function setKnob( v ) { engine.knob = Math.min( 1, Math.max( 0, v ) ); engine.override = null; $( 'flavour' ).value = engine.knob; label(); }
+	function setKnob( v ) { engine.knob = Math.min( 1, Math.max( 0, v ) ); engine.override = null; $( 'flavor' ).value = engine.knob; label(); }
 	function setMelt( v ) { engine.melt = Math.min( 1, Math.max( 0, v ) ); $( 'melt' ).value = engine.melt; label(); }
 
 	$( 'swirl' ).onclick = function() { engine.startSwirl( performance.now() / 1000, follow ? bpm : 0 ); };
@@ -162,7 +162,7 @@ var TUBS = /*@TUBS@*/;
 	$( 'copy' ).onclick = function() { copy( F.write( current() ) ); };
 	$( 'k4' ).onclick = function() { fourK = !fourK; this.classList.toggle( 'on', fourK ); resize(); };
 	$( 'showcodes' ).onclick = function() { $( 'codes' ).classList.toggle( 'open' ); };
-	tub.flavours.forEach( function( f ) {
+	tub.flavors.forEach( function( f ) {
 		var d = document.createElement( 'div' ); d.textContent = F.write( f ); d.title = 'Click to copy';
 		d.onclick = function() { copy( d.textContent ); };
 		$( 'codes' ).appendChild( d );

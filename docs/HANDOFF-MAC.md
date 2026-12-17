@@ -8,7 +8,7 @@ Read `BUILD-LOG.md` for what was checked and how. The plan is the Notion page
 
 ## What the owner has already said yes to (Dec 17)
 
-- The look, the site, the flavour cut (96 in 12 tubs, made by the builder - see `flavours/candidates/CUT.md`).
+- The look, the site, the flavor cut (96 in 12 tubs, made by the builder - see `flavors/candidates/CUT.md`).
 - Hosting the site on GitHub Pages at softserve.cold.fyi (stop E). The workflow is in `.github/workflows/pages.yml`.
 - The Windows build workflow (stop H). Nobody tests on Windows yet; maybe the Bijou PC after a run, nothing on the owner's own machines. The download must say "built, not tested on Windows".
 - "Let's just get it done and live" - release and go live once it works in Resolume.
@@ -33,12 +33,12 @@ installed, that check is skipped by `plugin/build-mac.sh`; do not install it wit
 4. **Plugin in Resolume.** `plugin/build-mac.sh install`. Check the M3/M4 "done when":
    - Soft Serve shows under Sources; a clip plays on a layer.
    - Frame rate at 3840 x 2160 with Sprinkles up, written in BUILD-LOG.md (target 60).
-   - A code copied from the site, pasted into Paste flavour, looks the same.
-   - Keep this one makes a file in `Extra Effects/Soft Serve/Flavours/` that loads after restarting Resolume.
+   - A code copied from the site, pasted into Paste flavor, looks the same.
+   - Keep this one makes a file in `Extra Effects/Soft Serve/Flavors/` that loads after restarting Resolume.
    - A broken code changes nothing and crashes nothing (the log says why).
    - One hour with Follow the beat on: memory flat (Activity Monitor, Arena's memory).
-   - All 12 tubs and 96 flavours are on the Tub list and the knob.
-5. **Stop D - the owner plays it.** First run the RLATH RIG backup, then add Flavour and
+   - All 12 tubs and 96 flavors are on the Tub list and the knob.
+5. **Stop D - the owner plays it.** First run the RLATH RIG backup, then add Flavor and
    Melt to device knobs 2 and 4 in a **copy** of RLATH RIG. Never touch the Bijou preset.
    The owner plays for five minutes on the APC and picks the Swirl button.
 6. **Release (stop G, already a yes).**
@@ -48,7 +48,7 @@ installed, that check is skipped by `plugin/build-mac.sh`; do not install it wit
    `build/SoftServe-folder.zip`. The README and the site link to
    `releases/latest`. After that, take the "1.0 is not out yet" lines out of
    `site/index.template.html` and `README.md`, run `node tools/build.mjs`, commit, push.
-   From here the flavour format and the parameter order never break.
+   From here the flavor format and the parameter order never break.
 7. **Icon.** `installer/AppIcon.icns` does not exist; the app has the default icon until
    someone makes one. Optional for 1.0.
 
@@ -73,5 +73,5 @@ check it is under Sources and renders. Write what happened in BUILD-LOG.md.
 
 ## Checks that run anywhere
 
-`sh tools/test-all.sh` - flavour tests on both sides, the cross-check, and on Linux the
+`sh tools/test-all.sh` - flavor tests on both sides, the cross-check, and on Linux the
 plugin in a test host and the site checks. Run it after any change.

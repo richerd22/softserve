@@ -1,4 +1,4 @@
-#include "flavour.h"
+#include "flavor.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -132,7 +132,7 @@ ParseResult Parse( const std::string& input )
 	{
 		size_t hash = s.find( '#' );
 		if( hash == std::string::npos )
-			return Fail( "link has no flavour in it" );
+			return Fail( "link has no flavor in it" );
 		s = Trim( PercentDecode( s.substr( hash + 1 ) ) );
 	}
 	if( s.empty() )
@@ -154,9 +154,9 @@ ParseResult Parse( const std::string& input )
 	if( head != "softserve1" )
 		return Fail( "made by a newer Soft Serve" );
 	if( parts.size() < 3 )
-		return Fail( "needs a name and colours" );
+		return Fail( "needs a name and colors" );
 
-	Flavour f;
+	Flavor f;
 	std::vector< std::string > nameWords = Words( parts[ 1 ] );
 	for( size_t i = 0; i < nameWords.size(); ++i )
 		f.name += ( i ? " " : "" ) + nameWords[ i ];
@@ -170,9 +170,9 @@ ParseResult Parse( const std::string& input )
 
 	std::vector< std::string > cols = Words( parts[ 2 ] );
 	if( cols.size() < 4 )
-		return Fail( "needs at least 4 colours" );
+		return Fail( "needs at least 4 colors" );
 	if( cols.size() > 6 )
-		return Fail( "has more than 6 colours" );
+		return Fail( "has more than 6 colors" );
 	for( size_t i = 0; i < cols.size(); ++i )
 	{
 		std::string c = cols[ i ];
@@ -182,11 +182,11 @@ ParseResult Parse( const std::string& input )
 		for( char ch : c )
 			ok = ok && IsHex( ch );
 		if( !ok )
-			return Fail( "colour " + std::to_string( i + 1 ) + " is not six hex digits" );
+			return Fail( "color " + std::to_string( i + 1 ) + " is not six hex digits" );
 		for( char& ch : c )
 			if( ch >= 'a' && ch <= 'f' )
 				ch = char( ch - 'a' + 'A' );
-		f.colours.push_back( c );
+		f.colors.push_back( c );
 	}
 
 	for( size_t p = 3; p < parts.size(); ++p )
@@ -213,15 +213,15 @@ ParseResult Parse( const std::string& input )
 	}
 	ParseResult r;
 	r.ok      = true;
-	r.flavour = f;
+	r.flavor = f;
 	return r;
 }
 
-std::string Write( const Flavour& f )
+std::string Write( const Flavor& f )
 {
 	std::string cols;
-	for( size_t i = 0; i < f.colours.size(); ++i )
-		cols += ( i ? " " : "" ) + f.colours[ i ];
+	for( size_t i = 0; i < f.colors.size(); ++i )
+		cols += ( i ? " " : "" ) + f.colors[ i ];
 	return "softserve1 / " + f.name + " / " + cols + " / soft " + std::to_string( f.soft ) +
 		   " / grain " + std::to_string( f.grain ) + " / move " + std::to_string( f.move );
 }
@@ -248,7 +248,7 @@ Tub ParseTub( const std::string& text, const std::string& fallbackName )
 		}
 		if( line[ 0 ] == '#' )
 		{
-			if( tub.name.empty() && tub.flavours.empty() )
+			if( tub.name.empty() && tub.flavors.empty() )
 				tub.name = Trim( line.substr( 1 ) );
 		}
 		else
@@ -256,10 +256,10 @@ Tub ParseTub( const std::string& text, const std::string& fallbackName )
 			ParseResult r = Parse( line );
 			if( !r.ok )
 				tub.problems.push_back( "line " + std::to_string( lineNo ) + ": " + r.error );
-			else if( tub.flavours.size() >= 8 )
-				tub.problems.push_back( "line " + std::to_string( lineNo ) + ": a tub holds 8 flavours" );
+			else if( tub.flavors.size() >= 8 )
+				tub.problems.push_back( "line " + std::to_string( lineNo ) + ": a tub holds 8 flavors" );
 			else
-				tub.flavours.push_back( r.flavour );
+				tub.flavors.push_back( r.flavor );
 		}
 		if( end >= text.size() )
 			break;
@@ -272,7 +272,7 @@ Tub ParseTub( const std::string& text, const std::string& fallbackName )
 std::string WriteTub( const Tub& tub )
 {
 	std::string out = "# " + tub.name + "\n";
-	for( const Flavour& f : tub.flavours )
+	for( const Flavor& f : tub.flavors )
 		out += Write( f ) + "\n";
 	return out;
 }
@@ -330,11 +330,11 @@ Lab MixLab( const Lab& x, const Lab& y, double t )
 	return o;
 }
 
-Look LookOf( const Flavour& f )
+Look LookOf( const Flavor& f )
 {
 	Look look;
 	for( int i = 0; i < 6; ++i )
-		look.lab[ i ] = HexToLab( f.colours.empty() ? std::string( "000000" ) : f.colours[ i % f.colours.size() ] );
+		look.lab[ i ] = HexToLab( f.colors.empty() ? std::string( "000000" ) : f.colors[ i % f.colors.size() ] );
 	look.soft  = f.soft / 100.0;
 	look.grain = f.grain / 100.0;
 	look.move  = f.move / 100.0;
@@ -352,24 +352,24 @@ Look Blend( const Look& a, const Look& b, double t )
 	return o;
 }
 
-Look LookAt( const std::vector< Flavour >& flavours, double knob )
+Look LookAt( const std::vector< Flavor >& flavors, double knob )
 {
-	size_t n = flavours.size();
+	size_t n = flavors.size();
 	if( n == 0 )
 		return Look();
 	if( n == 1 )
-		return LookOf( flavours[ 0 ] );
+		return LookOf( flavors[ 0 ] );
 	double x = std::min( 1.0, std::max( 0.0, knob ) ) * double( n - 1 );
 	size_t i = std::min( n - 2, size_t( std::floor( x ) ) );
 	double t = x - double( i );
 	t        = t * t * ( 3.0 - 2.0 * t );
-	return Blend( LookOf( flavours[ i ] ), LookOf( flavours[ i + 1 ] ), t );
+	return Blend( LookOf( flavors[ i ] ), LookOf( flavors[ i + 1 ] ), t );
 }
 
-int Nearest( const std::vector< Flavour >& flavours, double knob )
+int Nearest( const std::vector< Flavor >& flavors, double knob )
 {
-	if( flavours.empty() )
+	if( flavors.empty() )
 		return -1;
-	return int( std::floor( std::min( 1.0, std::max( 0.0, knob ) ) * double( flavours.size() - 1 ) + 0.5 ) );
+	return int( std::floor( std::min( 1.0, std::max( 0.0, knob ) ) * double( flavors.size() - 1 ) + 0.5 ) );
 }
 }// namespace ss

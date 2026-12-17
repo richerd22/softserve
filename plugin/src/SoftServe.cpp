@@ -1,6 +1,6 @@
 // Soft Serve - the FFGL source plugin.
 // Everything about the look is in shader/core.glsl (shared with the site).
-// Everything about the flavour format is in flavour.cpp (shared tests with the site).
+// Everything about the flavor format is in flavor.cpp (shared tests with the site).
 // This file wires those to Resolume's knobs.
 #include "SoftServe.h"
 #include "../generated/core_glsl.h"
@@ -45,7 +45,7 @@ out vec4 fragColor;
 void main()
 {
 	vec2 fc = uv * uRes;
-	vec3 c = softserve_colour( fc );
+	vec3 c = softserve_color( fc );
 	fragColor = vec4( softserve_finish( c, fc ), 1.0 );
 }
 )";
@@ -54,7 +54,7 @@ void main()
 
 static const char* const kUniforms[ 11 ] = { "uRes", "uT", "uLab", "uSoft", "uGrain", "uMove", "uMelt", "uPulse", "uSwirl", "uSeed", nullptr };
 
-// ---- colour helpers for the pickers ----
+// ---- color helpers for the pickers ----
 static void RgbToHsv( const double rgb[ 3 ], float& h, float& s, float& v )
 {
 	double mx = std::max( rgb[ 0 ], std::max( rgb[ 1 ], rgb[ 2 ] ) );
@@ -111,7 +111,7 @@ SoftServe::SoftServe() :
 	for( int i = 0; i < 11; ++i )
 		loc[ i ] = -1;
 
-	// Default pickers: the first built-in flavour.
+	// Default pickers: the first built-in flavor.
 	for( int i = 0; i < 6; ++i )
 		hsb[ i ][ 0 ] = 0.0f, hsb[ i ][ 1 ] = 0.0f, hsb[ i ][ 2 ] = 1.0f, hsb[ i ][ 3 ] = 1.0f;
 
@@ -119,9 +119,9 @@ SoftServe::SoftServe() :
 	tubs = ss::LoadTubs( log );
 	for( const std::string& l : log )
 		Log( l );
-	if( !tubs.empty() && !tubs[ 0 ].tub.flavours.empty() )
+	if( !tubs.empty() && !tubs[ 0 ].tub.flavors.empty() )
 	{
-		ss::Look first = ss::LookOf( tubs[ 0 ].tub.flavours[ 0 ] );
+		ss::Look first = ss::LookOf( tubs[ 0 ].tub.flavors[ 0 ] );
 		for( int i = 0; i < 6; ++i )
 		{
 			double rgb[ 3 ];
@@ -130,7 +130,7 @@ SoftServe::SoftServe() :
 		}
 	}
 
-	SetParamInfof( PT_FLAVOUR, "Flavour", FF_TYPE_STANDARD );
+	SetParamInfof( PT_FLAVOR, "Flavor", FF_TYPE_STANDARD );
 	SetParamInfof( PT_MELT, "Melt", FF_TYPE_STANDARD );
 	SetParamInfof( PT_SWIRL, "Swirl", FF_TYPE_EVENT );
 	SetParamInfof( PT_SPRINKLES, "Sprinkles", FF_TYPE_STANDARD );
@@ -141,12 +141,12 @@ SoftServe::SoftServe() :
 	for( size_t i = 0; i < tubs.size(); ++i )
 		SetParamElementInfo( PT_TUB, unsigned( i ), tubs[ i ].tub.name.c_str(), float( i ) );
 	SetParamInfo( PT_FOLLOW, "Follow the beat", FF_TYPE_BOOLEAN, false );
-	SetParamInfo( PT_PASTE, "Paste flavour", FF_TYPE_TEXT, "" );
+	SetParamInfo( PT_PASTE, "Paste flavor", FF_TYPE_TEXT, "" );
 	SetParamInfof( PT_KEEP, "Keep this one", FF_TYPE_EVENT );
 	SetParamInfo( PT_MAKE, "Make your own", FF_TYPE_BOOLEAN, false );
 	for( int i = 0; i < 6; ++i )
 	{
-		std::string n = "Colour " + std::to_string( i + 1 );
+		std::string n = "Color " + std::to_string( i + 1 );
 		SetParamInfof( HueID( i ) + 0, n.c_str(), FF_TYPE_HUE );
 		SetParamInfof( HueID( i ) + 1, ( n + " Sat" ).c_str(), FF_TYPE_SATURATION );
 		SetParamInfof( HueID( i ) + 2, ( n + " Bri" ).c_str(), FF_TYPE_BRIGHTNESS );
@@ -199,12 +199,12 @@ FFResult SoftServe::DeInitGL()
 	return FF_SUCCESS;
 }
 
-const std::vector< ss::Flavour >& SoftServe::TubFlavours() const
+const std::vector< ss::Flavor >& SoftServe::TubFlavors() const
 {
-	static const std::vector< ss::Flavour > none;
+	static const std::vector< ss::Flavor > none;
 	if( tubs.empty() )
 		return none;
-	return tubs[ std::min( size_t( tubIndex ), tubs.size() - 1 ) ].tub.flavours;
+	return tubs[ std::min( size_t( tubIndex ), tubs.size() - 1 ) ].tub.flavors;
 }
 
 ss::Look SoftServe::CurrentLook() const
@@ -225,7 +225,7 @@ ss::Look SoftServe::CurrentLook() const
 	}
 	if( hasOverride )
 		return ss::LookOf( override_ );
-	return ss::LookAt( TubFlavours(), knob );
+	return ss::LookAt( TubFlavors(), knob );
 }
 
 FFResult SoftServe::ProcessOpenGL( ProcessOpenGLStruct* )
@@ -267,7 +267,7 @@ FFResult SoftServe::SetFloatParameter( unsigned int index, float value )
 {
 	switch( index )
 	{
-	case PT_FLAVOUR:
+	case PT_FLAVOR:
 		knob = value;
 		// Turning the knob after a paste goes back to the tub.
 		if( hasOverride && std::fabs( knob - knobAtPaste ) > 0.01f )
@@ -287,16 +287,18 @@ FFResult SoftServe::SetFloatParameter( unsigned int index, float value )
 	case PT_TUB:
 		tubIndex = std::max( 0, std::min( int( std::lround( value ) ), int( tubs.size() ) - 1 ) );
 		hasOverride = false;
+		RaiseParamEvent( PT_FLAVOR, FF_EVENT_FLAG_VALUE );// the knob text changed; Resolume re-reads it only on a value event
 		return FF_SUCCESS;
 	case PT_FOLLOW: follow = value > 0.5f; return FF_SUCCESS;
 	case PT_MAKE:
 		if( ( value > 0.5f ) != make )
 			MakeYourOwn( value > 0.5f );
+			RaiseParamEvent( PT_FLAVOR, FF_EVENT_FLAG_VALUE );// the knob text changed; Resolume re-reads it only on a value event
 		return FF_SUCCESS;
 	default:
-		if( index >= PT_COLOUR_FIRST && index < PT_COUNT )
+		if( index >= PT_COLOR_FIRST && index < PT_COUNT )
 		{
-			unsigned k = index - PT_COLOUR_FIRST;
+			unsigned k = index - PT_COLOR_FIRST;
 			hsb[ k / 4 ][ k % 4 ] = value;
 			return FF_SUCCESS;
 		}
@@ -308,7 +310,7 @@ float SoftServe::GetFloatParameter( unsigned int index )
 {
 	switch( index )
 	{
-	case PT_FLAVOUR: return knob;
+	case PT_FLAVOR: return knob;
 	case PT_MELT: return melt;
 	case PT_SPRINKLES: return sprinkles;
 	case PT_PULSE: return pulse;
@@ -318,9 +320,9 @@ float SoftServe::GetFloatParameter( unsigned int index )
 	case PT_SWIRL:
 	case PT_KEEP: return 0.0f;
 	default:
-		if( index >= PT_COLOUR_FIRST && index < PT_COUNT )
+		if( index >= PT_COLOR_FIRST && index < PT_COUNT )
 		{
-			unsigned k = index - PT_COLOUR_FIRST;
+			unsigned k = index - PT_COLOR_FIRST;
 			return hsb[ k / 4 ][ k % 4 ];
 		}
 		return 0.0f;
@@ -347,11 +349,11 @@ char* SoftServe::GetTextParameter( unsigned int index )
 
 char* SoftServe::GetParameterDisplay( unsigned int index )
 {
-	if( index != PT_FLAVOUR )
+	if( index != PT_FLAVOR )
 		return CFFGLPlugin::GetParameterDisplay( index );
-	// The knob shows the flavour it is on, or the two it is between.
+	// The knob shows the flavor it is on, or the nearer of the two it is between.
 	std::string text;
-	const std::vector< ss::Flavour >& fl = TubFlavours();
+	const std::vector< ss::Flavor >& fl = TubFlavors();
 	if( make )
 		text = "Your own";
 	else if( hasOverride )
@@ -361,12 +363,8 @@ char* SoftServe::GetParameterDisplay( unsigned int index )
 		double x = std::min( 1.0, std::max( 0.0, double( knob ) ) ) * double( fl.size() - 1 );
 		size_t i = std::min( fl.size() - 1, size_t( std::floor( x ) ) );
 		double f = x - double( i );
-		if( fl.size() == 1 || f < 0.02 || i + 1 >= fl.size() )
-			text = fl[ i ].name;
-		else if( f > 0.98 )
-			text = fl[ i + 1 ].name;
-		else
-			text = fl[ i ].name + " / " + fl[ i + 1 ].name;
+		// The nearer one: "A / B" did not fit in Resolume's slider (Arena 7.29).
+		text = ( f < 0.5 || i + 1 >= fl.size() ) ? fl[ i ].name : fl[ i + 1 ].name;
 	}
 	std::strncpy( display, text.c_str(), sizeof( display ) - 1 );
 	display[ sizeof( display ) - 1 ] = 0;
@@ -379,25 +377,27 @@ void SoftServe::Paste( const std::string& text )
 	if( text.find_first_not_of( " \t\r\n" ) == std::string::npos )
 	{
 		hasOverride = false;
+		RaiseParamEvent( PT_FLAVOR, FF_EVENT_FLAG_VALUE );// the knob text changed; Resolume re-reads it only on a value event
 		return;
 	}
 	ss::ParseResult r = ss::Parse( text );
 	if( !r.ok )
 	{
-		Log( "that flavour code did not load - " + r.error );// nothing changes on screen
+		Log( "that flavor code did not load - " + r.error );// nothing changes on screen
 		return;
 	}
-	override_   = r.flavour;
+	override_   = r.flavor;
 	hasOverride = true;
 	knobAtPaste = knob;
-	Log( "loaded " + r.flavour.name );
+	Log( "loaded " + r.flavor.name );
+	RaiseParamEvent( PT_FLAVOR, FF_EVENT_FLAG_VALUE );// the knob text changed; Resolume re-reads it only on a value event
 }
 
 void SoftServe::Keep()
 {
-	ss::Flavour f;
+	ss::Flavor f;
 	ss::Look look = CurrentLook();
-	const std::vector< ss::Flavour >& fl = TubFlavours();
+	const std::vector< ss::Flavor >& fl = TubFlavors();
 	bool exact    = false;
 	if( !make && hasOverride )
 		f = override_, exact = true;
@@ -410,16 +410,16 @@ void SoftServe::Keep()
 	}
 	if( !exact )
 	{
-		f.colours.clear();
+		f.colors.clear();
 		for( int i = 0; i < 6; ++i )
-			f.colours.push_back( ss::LabToHex( look.lab[ i ] ) );
+			f.colors.push_back( ss::LabToHex( look.lab[ i ] ) );
 		f.soft  = int( std::lround( look.soft * 100.0 ) );
 		f.grain = int( std::lround( look.grain * 100.0 ) );
 		f.move  = int( std::lround( look.move * 100.0 ) );
 	}
 	f.name = ss::NextKeptName();
 	std::string error;
-	std::string file = ss::KeepFlavour( f, error );
+	std::string file = ss::KeepFlavor( f, error );
 	if( file.empty() )
 	{
 		Log( "Keep this one could not save - " + error + ". The code is: " + ss::Write( f ) );

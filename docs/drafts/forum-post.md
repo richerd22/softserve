@@ -14,7 +14,7 @@ Fill in: the version line once it is tested in Resolume, the links once live.
 
 Two free plugins for the list, both open source, Mac (Apple silicon and Intel):
 
-**Soft Serve** - source. A living gradient: soft colour that drifts and folds, Flavour and Melt knobs, Swirl button, follows the beat. Flavours are one-line codes you can share.
+**Soft Serve** - source. A living gradient: soft color that drifts and folds, Flavor and Melt knobs, Swirl button, follows the beat. Flavors are one-line codes you can share.
 [link] - Resolume [version] - Mac only for now
 
 **Safety Curtain** - keeps your desktop black while Resolume runs, through quits and crashes.

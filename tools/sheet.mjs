@@ -2,7 +2,7 @@
 //   node tools/sheet.mjs m1                     sheets/m1-blends.png: the 8 Classics and the 7 halfway blends
 //   node tools/sheet.mjs tubs [file ...]        sheets/<tub>.png per tub: plain, hue rotated, colorized
 //   node tools/sheet.mjs candidates             sheets/candidates/*.png: the M6 drafts, numbered, plus all.png
-//   node tools/sheet.mjs frames                 sheets/m1-motion.png: one flavour over two minutes
+//   node tools/sheet.mjs frames                 sheets/m1-motion.png: one flavor over two minutes
 // Options: --t=<motion time>  --w=<tile width>
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire( import.meta.url );
 const { chromium } = require( 'playwright' );
 const root = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..' );
-const F = require( path.join( root, 'site/js/flavour.js' ) );
+const F = require( path.join( root, 'site/js/flavor.js' ) );
 const args = process.argv.slice( 2 );
 const opt = ( k, d ) => { const a = args.find( x => x.startsWith( `--${k}=` ) ); return a ? a.split( '=' )[ 1 ] : d; };
 const mode = args[ 0 ] || 'm1';
@@ -30,7 +30,7 @@ await page.evaluate( () => document.body.classList.add( 'hidden' ) );
 // tiles: [{ label, sub, setup: {knob|code, hue, colorize, t} }]
 async function sheet( title, tiles, cols, file ) {
 	const png = await page.evaluate( async ( { title, tiles, cols, W, H } ) => {
-		const S = window.__softserve, F = window.SoftServeFlavour;
+		const S = window.__softserve, F = window.SoftServeFlavor;
 		const gl = document.getElementById( 'c' );
 		gl.width = W; gl.height = H;
 		const pad = 10, head = 56, cap = 34;
@@ -44,7 +44,7 @@ async function sheet( title, tiles, cols, file ) {
 		c.fillText( title, pad, 34 );
 		tiles.forEach( ( t, i ) => {
 			const e = S.engine;
-			e.override = t.code ? F.parse( t.code ).flavour : null;
+			e.override = t.code ? F.parse( t.code ).flavor : null;
 			if( t.knob !== undefined ) e.knob = t.knob;
 			e.t = t.t; e.melt = 0.25; e.sprinkles = 0.5; e.pulse = 0;
 			S.renderer.hue = t.hue || 0;
@@ -64,29 +64,29 @@ async function sheet( title, tiles, cols, file ) {
 	console.log( 'wrote', path.relative( root, file ) );
 }
 
-const classics = F.parseTub( fs.readFileSync( path.join( root, 'flavours/01 Classics.txt' ), 'utf8' ) );
+const classics = F.parseTub( fs.readFileSync( path.join( root, 'flavors/01 Classics.txt' ), 'utf8' ) );
 
 if( mode === 'm1' ) {
-	const n = classics.flavours.length, tiles = [];
+	const n = classics.flavors.length, tiles = [];
 	for( let i = 0; i < n; i++ ) {
-		tiles.push( { label: `${i + 1}  ${classics.flavours[ i ].name}`, sub: `Flavour ${( i / ( n - 1 ) ).toFixed( 3 )}`, knob: i / ( n - 1 ), t: T } );
-		if( i < n - 1 ) tiles.push( { label: `${classics.flavours[ i ].name} / ${classics.flavours[ i + 1 ].name}`, sub: `halfway - Flavour ${( ( i + 0.5 ) / ( n - 1 ) ).toFixed( 3 )}`, knob: ( i + 0.5 ) / ( n - 1 ), t: T } );
+		tiles.push( { label: `${i + 1}  ${classics.flavors[ i ].name}`, sub: `Flavor ${( i / ( n - 1 ) ).toFixed( 3 )}`, knob: i / ( n - 1 ), t: T } );
+		if( i < n - 1 ) tiles.push( { label: `${classics.flavors[ i ].name} / ${classics.flavors[ i + 1 ].name}`, sub: `halfway - Flavor ${( ( i + 0.5 ) / ( n - 1 ) ).toFixed( 3 )}`, knob: ( i + 0.5 ) / ( n - 1 ), t: T } );
 	}
-	await sheet( 'Soft Serve - Classics: 8 flavours and the 7 halfway blends (read left to right)', tiles, 5, path.join( root, 'sheets/m1-blends.png' ) );
+	await sheet( 'Soft Serve - Classics: 8 flavors and the 7 halfway blends (read left to right)', tiles, 5, path.join( root, 'sheets/m1-blends.png' ) );
 } else if( mode === 'frames' ) {
-	const code = F.write( classics.flavours[ +opt( 'flavour', 4 ) ] );
+	const code = F.write( classics.flavors[ +opt( 'flavor', 4 ) ] );
 	const tiles = [];
 	for( let k = 0; k < 10; k++ ) tiles.push( { label: `${k * 12} s`, sub: 'Melt 0.25', code, t: T + k * 12 * 0.39 } );
-	await sheet( 'Soft Serve - one flavour, every 12 seconds at the default Melt', tiles, 5, path.join( root, 'sheets/m1-motion.png' ) );
+	await sheet( 'Soft Serve - one flavor, every 12 seconds at the default Melt', tiles, 5, path.join( root, 'sheets/m1-motion.png' ) );
 } else if( mode === 'tubs' ) {
-	const dir = path.join( root, opt( 'dir', 'flavours' ) );
+	const dir = path.join( root, opt( 'dir', 'flavors' ) );
 	const files = args.slice( 1 ).filter( a => !a.startsWith( '--' ) );
 	const list = files.length ? files : fs.readdirSync( dir ).filter( f => f.endsWith( '.txt' ) ).sort();
 	const outDir = path.join( root, opt( 'out', 'sheets' ) );
 	for( const f of list ) {
 		const tub = F.parseTub( fs.readFileSync( path.join( dir, f ), 'utf8' ), f.replace( /\.txt$/, '' ) );
 		const tiles = [];
-		for( const fl of tub.flavours ) {
+		for( const fl of tub.flavors ) {
 			const code = F.write( fl ), num = ( fl.number ? fl.number + '  ' : '' );
 			tiles.push( { label: num + fl.name, sub: 'plain', code, t: T } );
 			tiles.push( { label: num + fl.name, sub: 'hue rotate 0.33', code, t: T, hue: 0.33 } );
@@ -96,7 +96,7 @@ if( mode === 'm1' ) {
 	}
 }
 else if( mode === 'candidates' ) {
-	const dir = path.join( root, 'flavours/candidates' ), outDir = path.join( root, 'sheets/candidates' );
+	const dir = path.join( root, 'flavors/candidates' ), outDir = path.join( root, 'sheets/candidates' );
 	const all = [];
 	for( const f of fs.readdirSync( dir ).filter( f => f.endsWith( '.txt' ) ).sort() ) {
 		const tubName = f.replace( /^\d+ /, '' ).replace( /\.txt$/, '' ), tiles = [];
@@ -105,7 +105,7 @@ else if( mode === 'candidates' ) {
 			if( !m ) continue;
 			const r = F.parse( m[ 2 ] );
 			if( !r.ok ) throw new Error( line + ': ' + r.error );
-			const label = `${m[ 1 ]}  ${r.flavour.name}`, code = m[ 2 ];
+			const label = `${m[ 1 ]}  ${r.flavor.name}`, code = m[ 2 ];
 			tiles.push( { label, sub: 'plain', code, t: T } );
 			tiles.push( { label, sub: 'hue rotate 0.33', code, t: T, hue: 0.33 } );
 			tiles.push( { label, sub: 'colorize amber', code, t: T, colorize: 1 } );

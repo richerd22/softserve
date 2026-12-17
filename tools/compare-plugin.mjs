@@ -1,4 +1,4 @@
-// Plugin vs browser: the same flavour at the same frozen time must give the
+// Plugin vs browser: the same flavor at the same frozen time must give the
 // same picture. Renders the plugin through tools/host (Linux, Mesa) and the
 // page through headless Chromium, then compares pixel by pixel.
 //

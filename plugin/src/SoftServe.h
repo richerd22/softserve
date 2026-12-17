@@ -4,13 +4,13 @@
 #include <string>
 #include <vector>
 #include "engine.h"
-#include "flavour.h"
+#include "flavor.h"
 #include "store.h"
 
 // Parameter order is part of the contract (frozen at release). Only ever add at the end.
 enum ParamID : FFUInt32
 {
-	PT_FLAVOUR = 0,
+	PT_FLAVOR = 0,
 	PT_MELT,
 	PT_SWIRL,
 	PT_SPRINKLES,
@@ -20,8 +20,8 @@ enum ParamID : FFUInt32
 	PT_PASTE,
 	PT_KEEP,
 	PT_MAKE,
-	PT_COLOUR_FIRST,// then 6 colours x (hue, saturation, brightness, alpha)
-	PT_COUNT = PT_COLOUR_FIRST + 6 * 4
+	PT_COLOR_FIRST,// then 6 colors x (hue, saturation, brightness, alpha)
+	PT_COUNT = PT_COLOR_FIRST + 6 * 4
 };
 
 class SoftServe : public CFFGLPlugin
@@ -41,10 +41,10 @@ public:
 	void SetBeatInfo( float bpm, float barPhase ) override;
 
 private:
-	static FFUInt32 HueID( int colour ) { return PT_COLOUR_FIRST + colour * 4; }
+	static FFUInt32 HueID( int color ) { return PT_COLOR_FIRST + color * 4; }
 	double Now() const;
 	ss::Look CurrentLook() const;
-	const std::vector< ss::Flavour >& TubFlavours() const;
+	const std::vector< ss::Flavor >& TubFlavors() const;
 	void Paste( const std::string& text );
 	void Keep();
 	void MakeYourOwn( bool on );
@@ -61,7 +61,7 @@ private:
 
 	std::string pasteText;
 	bool hasOverride = false;
-	ss::Flavour override_;
+	ss::Flavor override_;
 	float knobAtPaste = 0.0f;
 
 	float hsb[ 6 ][ 4 ];// hue, saturation, brightness, alpha (alpha is not used)

@@ -7,7 +7,7 @@
 
 	// The site wrapper adds two test switches that stand in for the deck strip:
 	// hue rotate and colorize. They are rough copies of Resolume's effects, for
-	// checking that a flavour survives them - not a promise they match exactly.
+	// checking that a flavor survives them - not a promise they match exactly.
 	function fragment( core ) {
 		return '#version 300 es\nprecision highp float;\nprecision highp int;\n' + core + '\n' +
 			'uniform float uHue;\nuniform vec4 uColorize;\nout vec4 fragColor;\n' +
@@ -17,7 +17,7 @@
 			'  vec3 y = toYIQ * c; float h = atan( y.z, y.y ) + a; float r = length( y.yz );\n' +
 			'  return clamp( toRGB * vec3( y.x, r * cos( h ), r * sin( h ) ), 0.0, 1.0 );\n}\n' +
 			'void main() {\n' +
-			'  vec3 c = softserve_colour( gl_FragCoord.xy );\n' +
+			'  vec3 c = softserve_color( gl_FragCoord.xy );\n' +
 			'  c = softserve_finish( c, gl_FragCoord.xy );\n' +
 			'  if( uHue != 0.0 ) c = hueRotate( c, uHue * 6.28318530718 );\n' +
 			'  if( uColorize.w > 0.0 ) { float l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) ); c = mix( c, uColorize.rgb * l * 1.6, uColorize.w ); }\n' +

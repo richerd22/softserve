@@ -1,6 +1,6 @@
 #include <cctype>
 #include "store.h"
-#include "../generated/builtin_flavours.h"
+#include "../generated/builtin_flavors.h"
 #include <algorithm>
 #include <cstdlib>
 #include <filesystem>
@@ -23,7 +23,7 @@ namespace ss
 {
 namespace
 {
-const char* const kMine = "My Flavours";
+const char* const kMine = "My Flavors";
 
 fs::path ModulePath()
 {
@@ -70,20 +70,20 @@ std::string MineTubName( int n )
 }
 }// namespace
 
-std::string FlavoursFolder()
+std::string FlavorsFolder()
 {
-	if( const char* env = std::getenv( "SOFTSERVE_FLAVOURS" ) )// for tests
+	if( const char* env = std::getenv( "SOFTSERVE_FLAVORS" ) )// for tests
 		return env;
 	fs::path bin = ModulePath();
 	if( bin.empty() )
 		return std::string();
 	std::error_code ec;
-	// An existing Flavours folder within four levels up wins.
+	// An existing Flavors folder within four levels up wins.
 	fs::path dir = bin.parent_path();
 	for( int i = 0; i < 4 && !dir.empty(); ++i, dir = dir.parent_path() )
 	{
-		if( fs::is_directory( dir / "Flavours", ec ) )
-			return ( dir / "Flavours" ).u8string();
+		if( fs::is_directory( dir / "Flavors", ec ) )
+			return ( dir / "Flavors" ).u8string();
 		if( dir == dir.parent_path() )
 			break;
 	}
@@ -97,11 +97,11 @@ std::string FlavoursFolder()
 			break;
 		}
 	}
-	return ( base / "Flavours" ).u8string();
+	return ( base / "Flavors" ).u8string();
 }
 
 // File order: by name without ".txt", numbers by value, so
-// "My Flavours" < "My Flavours 2" < "My Flavours 10".
+// "My Flavors" < "My Flavors 2" < "My Flavors 10".
 static bool NaturalLess( const std::string& a, const std::string& b )
 {
 	size_t i = 0, j = 0;
@@ -143,7 +143,7 @@ std::vector< TubEntry > LoadTubs( std::vector< std::string >& log )
 		tubs.push_back( e );
 	}
 
-	std::string folder = FlavoursFolder();
+	std::string folder = FlavorsFolder();
 	std::error_code ec;
 	if( folder.empty() || !fs::is_directory( fs::u8path( folder ), ec ) )
 		return tubs;
@@ -178,9 +178,9 @@ std::vector< TubEntry > LoadTubs( std::vector< std::string >& log )
 		e.file = p.u8string();
 		for( const std::string& problem : e.tub.problems )
 			log.push_back( p.filename().u8string() + " " + problem );
-		if( e.tub.flavours.empty() )
+		if( e.tub.flavors.empty() )
 		{
-			log.push_back( p.filename().u8string() + ": no flavours in it - left out" );
+			log.push_back( p.filename().u8string() + ": no flavors in it - left out" );
 			continue;
 		}
 		tubs.push_back( e );
@@ -191,13 +191,13 @@ std::vector< TubEntry > LoadTubs( std::vector< std::string >& log )
 std::string NextKeptName()
 {
 	std::set< std::string > used;
-	std::string folder = FlavoursFolder();
+	std::string folder = FlavorsFolder();
 	for( int n = 1; n < 1000 && !folder.empty(); ++n )
 	{
 		std::string text;
 		if( !ReadSmallFile( fs::u8path( folder ) / MineFileName( n ), text ) )
 			break;
-		for( const Flavour& f : ParseTub( text, "" ).flavours )
+		for( const Flavor& f : ParseTub( text, "" ).flavors )
 			used.insert( f.name );
 	}
 	for( int i = 1;; ++i )
@@ -208,9 +208,9 @@ std::string NextKeptName()
 	}
 }
 
-std::string KeepFlavour( const Flavour& f, std::string& error )
+std::string KeepFlavor( const Flavor& f, std::string& error )
 {
-	std::string folder = FlavoursFolder();
+	std::string folder = FlavorsFolder();
 	if( folder.empty() )
 	{
 		error = "cannot tell where the plugin is installed";
@@ -220,7 +220,7 @@ std::string KeepFlavour( const Flavour& f, std::string& error )
 	fs::create_directories( fs::u8path( folder ), ec );
 	if( ec )
 	{
-		error = "cannot make the Flavours folder: " + ec.message();
+		error = "cannot make the Flavors folder: " + ec.message();
 		return std::string();
 	}
 	for( int n = 1; n < 1000; ++n )
@@ -230,7 +230,7 @@ std::string KeepFlavour( const Flavour& f, std::string& error )
 		bool exists = fs::exists( p, ec );
 		if( exists && !ReadSmallFile( p, text ) )
 			continue;
-		if( exists && ParseTub( text, "" ).flavours.size() >= 8 )
+		if( exists && ParseTub( text, "" ).flavors.size() >= 8 )
 			continue;
 		std::ofstream out( p, std::ios::binary | std::ios::app );
 		if( !out )
@@ -251,7 +251,7 @@ std::string KeepFlavour( const Flavour& f, std::string& error )
 		}
 		return p.u8string();
 	}
-	error = "too many My Flavours files";
+	error = "too many My Flavors files";
 	return std::string();
 }
 }// namespace ss

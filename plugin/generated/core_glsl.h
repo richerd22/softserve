@@ -19,8 +19,8 @@ uniform vec2  uRes;      // output size in pixels
 uniform float uT;        // motion time, 0 .. SS_PERIOD, wrapped by the CPU
 uniform vec3  uLab[6];   // palette, OKLab (L, a, b)
 uniform float uSoft;     // 0..1  how hazy the blend is
-uniform float uGrain;    // 0..2  grain amount (flavour grain x Sprinkles)
-uniform float uMove;     // 0..1  how far the colour wanders
+uniform float uGrain;    // 0..2  grain amount (flavor grain x Sprinkles)
+uniform float uMove;     // 0..1  how far the color wanders
 uniform float uMelt;     // 0..1  Melt knob (speed is already in uT)
 uniform float uPulse;    // 0..1  Pulse knob
 uniform vec3  uSwirl;    // x, y: centre in 0..1 of the frame; z: twist in radians
@@ -71,7 +71,7 @@ vec3 ss_linear_to_srgb( vec3 c )
 	return mix( lo, hi, step( vec3( 0.0031308 ), c ) );
 }
 
-// Where colour i sits at the current time. Six slow orbits, each from two
+// Where color i sits at the current time. Six slow orbits, each from two
 // sines on different whole-number frequencies, so the paths never line up.
 vec2 ss_centre( int i, float aspect, float reach )
 {
@@ -86,7 +86,7 @@ vec2 ss_centre( int i, float aspect, float reach )
 }
 
 // The picture before grain: sRGB, 0..1.
-vec3 softserve_colour( vec2 fragCoord )
+vec3 softserve_color( vec2 fragCoord )
 {
 	float aspect = uRes.x / uRes.y;
 	vec2 p = ( fragCoord - 0.5 * uRes ) / uRes.y;   // height is -0.5 .. 0.5, round blobs at any aspect
@@ -112,7 +112,7 @@ vec3 softserve_colour( vec2 fragCoord )
 		sin( dot( q, vec2( 5.7, 6.9 ) ) + ss_ph( 89.0, 2.2 ) ) );
 
 	// Six soft fields. Weights are a softmax of distance, so there is never an edge.
-	// Each colour gets its own size, so the fields are not all the same.
+	// Each color gets its own size, so the fields are not all the same.
 	float s = mix( 0.15, 0.40, uSoft ) * ( 1.0 + 0.30 * uPulse );
 	float d2[ 6 ];
 	float dmin = 1e9;
@@ -147,7 +147,7 @@ vec3 softserve_colour( vec2 fragCoord )
 	return ss_linear_to_srgb( ss_oklab_to_linear( lab ) );
 }
 
-// Grain, then a little dither that stays on even at grain 0 so dark flavours
+// Grain, then a little dither that stays on even at grain 0 so dark flavors
 // do not band on 8-bit outputs.
 vec3 softserve_finish( vec3 rgb, vec2 fragCoord )
 {

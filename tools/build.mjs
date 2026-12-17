@@ -2,8 +2,8 @@
 //   proto/softserve-m1.html            the M1 page, one self-contained file
 //   site/index.html                    the site, one self-contained file (once site/index.template.html exists)
 //   plugin/generated/core_glsl.h       shader/core.glsl as a C++ string
-//   plugin/generated/builtin_flavours.h  the tubs compiled into the plugin
-// Run after changing shader/core.glsl, site/js/*.js, flavours/ or a template:
+//   plugin/generated/builtin_flavors.h  the tubs compiled into the plugin
+// Run after changing shader/core.glsl, site/js/*.js, flavors/ or a template:
 //   node tools/build.mjs           build
 //   node tools/build.mjs --check   fail if any built file is out of date (used by the tests)
 import fs from 'node:fs';
@@ -26,12 +26,12 @@ function out( rel, text ) {
 }
 
 const core = read( 'shader/core.glsl' );
-// Built-in tubs: the files in flavours/ whose names start with a number, in order.
-const tubFiles = fs.readdirSync( path.join( root, 'flavours' ) ).filter( f => /^\d+ .*\.txt$/.test( f ) ).sort();
-const tubs = tubFiles.map( f => ( { file: f.replace( /^\d+ /, '' ).replace( /\.txt$/, '' ), text: read( 'flavours/' + f ) } ) );
-const BUILTIN_TUBS = 12;  // how many tubs the plugin carries: all 96 flavours, so a clean install has every one
+// Built-in tubs: the files in flavors/ whose names start with a number, in order.
+const tubFiles = fs.readdirSync( path.join( root, 'flavors' ) ).filter( f => /^\d+ .*\.txt$/.test( f ) ).sort();
+const tubs = tubFiles.map( f => ( { file: f.replace( /^\d+ /, '' ).replace( /\.txt$/, '' ), text: read( 'flavors/' + f ) } ) );
+const BUILTIN_TUBS = 12;  // how many tubs the plugin carries: all 96 flavors, so a clean install has every one
 
-const js = [ 'site/js/flavour.js', 'site/js/engine.js', 'site/js/gl.js' ].map( read ).join( '\n' );
+const js = [ 'site/js/flavor.js', 'site/js/engine.js', 'site/js/gl.js' ].map( read ).join( '\n' );
 const safe = s => s.replace( /<\/script/gi, '<\\/script' ).replace( /<!--/g, '<\\!--' );
 
 function page( template, extra = {} ) {
@@ -54,7 +54,7 @@ function cppString( name, text ) {
 }
 const banner = '// Made by tools/build.mjs - do not edit. Change the source and run: node tools/build.mjs\n#pragma once\n\n';
 out( 'plugin/generated/core_glsl.h', banner + cppString( 'kCoreGlsl', core ) );
-out( 'plugin/generated/builtin_flavours.h', banner +
+out( 'plugin/generated/builtin_flavors.h', banner +
 	`// ${tubs.slice( 0, BUILTIN_TUBS ).map( t => t.file ).join( ', ' )}\n` +
 	'struct BuiltinTub { const char* file; const char* text; };\n' +
 	`static const BuiltinTub kBuiltinTubs[] = {\n` +

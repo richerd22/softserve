@@ -1,8 +1,8 @@
-// Soft Serve - flavour codes, OKLab, blending. JavaScript side.
-// The C++ side is plugin/src/flavour.cpp. Both must pass flavour/tests.txt and
-// flavour/blend-tests.txt. Change one, change the other.
+// Soft Serve - flavor codes, OKLab, blending. JavaScript side.
+// The C++ side is plugin/src/flavor.cpp. Both must pass flavor/tests.txt and
+// flavor/blend-tests.txt. Change one, change the other.
 //
-// A flavour code is one line:
+// A flavor code is one line:
 //   softserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
 (function( root ) {
 	'use strict';
@@ -53,14 +53,14 @@
 		try { return decodeURIComponent( escape( str ) ); } catch( e ) { return str; }
 	}
 
-	// Read one code. Never throws. Returns { ok:true, flavour } or { ok:false, error }.
+	// Read one code. Never throws. Returns { ok:true, flavor } or { ok:false, error }.
 	function parse( input ) {
 		if( typeof input !== 'string' ) return fail( 'not text' );
 		var s = trim( input );
 		// A pasted link: everything after the first # is the code.
 		if( s.indexOf( '://' ) !== -1 ) {
 			var hash = s.indexOf( '#' );
-			if( hash === -1 ) return fail( 'link has no flavour in it' );
+			if( hash === -1 ) return fail( 'link has no flavor in it' );
 			s = trim( percentDecode( s.slice( hash + 1 ) ) );
 		}
 		if( s === '' ) return fail( 'empty' );
@@ -70,7 +70,7 @@
 		var head = parts[ 0 ].toLowerCase();
 		if( !/^softserve[0-9]+$/.test( head ) ) return fail( 'does not start with softserve1' );
 		if( head !== 'softserve1' ) return fail( 'made by a newer Soft Serve' );
-		if( parts.length < 3 ) return fail( 'needs a name and colours' );
+		if( parts.length < 3 ) return fail( 'needs a name and colors' );
 
 		var name = words( parts[ 1 ] ).join( ' ' );
 		if( name === '' ) return fail( 'name is empty' );
@@ -78,17 +78,17 @@
 		if( name.length > 32 ) return fail( 'name is longer than 32 characters' );
 
 		var cols = words( parts[ 2 ] );
-		if( cols.length < 4 ) return fail( 'needs at least 4 colours' );
-		if( cols.length > 6 ) return fail( 'has more than 6 colours' );
-		var colours = [];
+		if( cols.length < 4 ) return fail( 'needs at least 4 colors' );
+		if( cols.length > 6 ) return fail( 'has more than 6 colors' );
+		var colors = [];
 		for( var i = 0; i < cols.length; i++ ) {
 			var c = cols[ i ];
 			if( c[ 0 ] === '#' ) c = c.slice( 1 );
-			if( !HEX_OK.test( c ) ) return fail( 'colour ' + ( i + 1 ) + ' is not six hex digits' );
-			colours.push( c.toUpperCase() );
+			if( !HEX_OK.test( c ) ) return fail( 'color ' + ( i + 1 ) + ' is not six hex digits' );
+			colors.push( c.toUpperCase() );
 		}
 
-		var f = { name: name, colours: colours, soft: DEFAULTS.soft, grain: DEFAULTS.grain, move: DEFAULTS.move };
+		var f = { name: name, colors: colors, soft: DEFAULTS.soft, grain: DEFAULTS.grain, move: DEFAULTS.move };
 		for( var p = 3; p < parts.length; p++ ) {
 			var w = words( parts[ p ] );
 			if( w.length === 0 ) continue;
@@ -102,40 +102,40 @@
 				f[ key ] = parseInt( num, 10 );
 			}
 		}
-		return { ok: true, flavour: f };
+		return { ok: true, flavor: f };
 	}
 
 	function write( f ) {
-		return 'softserve1 / ' + f.name + ' / ' + f.colours.join( ' ' ) +
+		return 'softserve1 / ' + f.name + ' / ' + f.colors.join( ' ' ) +
 			' / soft ' + f.soft + ' / grain ' + f.grain + ' / move ' + f.move;
 	}
 
-	// A tub file: up to 8 flavour lines. Lines starting with # are notes; the first
+	// A tub file: up to 8 flavor lines. Lines starting with # are notes; the first
 	// note names the tub. Bad lines are reported and skipped.
 	function parseTub( text, fallbackName ) {
 		var lines = String( text ).split( /\r\n|\r|\n/ );
-		var tub = { name: '', flavours: [], problems: [] };
+		var tub = { name: '', flavors: [], problems: [] };
 		for( var i = 0; i < lines.length; i++ ) {
 			var line = trim( lines[ i ] );
 			if( line === '' ) continue;
 			if( line[ 0 ] === '#' ) {
-				if( tub.name === '' && tub.flavours.length === 0 ) tub.name = trim( line.slice( 1 ) );
+				if( tub.name === '' && tub.flavors.length === 0 ) tub.name = trim( line.slice( 1 ) );
 				continue;
 			}
 			var r = parse( line );
 			if( !r.ok ) { tub.problems.push( 'line ' + ( i + 1 ) + ': ' + r.error ); continue; }
-			if( tub.flavours.length >= 8 ) { tub.problems.push( 'line ' + ( i + 1 ) + ': a tub holds 8 flavours' ); continue; }
-			tub.flavours.push( r.flavour );
+			if( tub.flavors.length >= 8 ) { tub.problems.push( 'line ' + ( i + 1 ) + ': a tub holds 8 flavors' ); continue; }
+			tub.flavors.push( r.flavor );
 		}
 		if( tub.name === '' ) tub.name = fallbackName || 'Tub';
 		return tub;
 	}
 
 	function writeTub( tub ) {
-		return '# ' + tub.name + '\n' + tub.flavours.map( write ).join( '\n' ) + '\n';
+		return '# ' + tub.name + '\n' + tub.flavors.map( write ).join( '\n' ) + '\n';
 	}
 
-	// ---- colour ----
+	// ---- color ----
 
 	function hexToSrgb( hex ) {
 		var n = parseInt( hex, 16 );
@@ -173,15 +173,15 @@
 	}
 	function mixLab( a, b, t ) { return [ a[ 0 ] + ( b[ 0 ] - a[ 0 ] ) * t, a[ 1 ] + ( b[ 1 ] - a[ 1 ] ) * t, a[ 2 ] + ( b[ 2 ] - a[ 2 ] ) * t ]; }
 
-	// The six colour slots the shader draws. A flavour with fewer colours repeats
-	// from the start: 4 colours -> 1 2 3 4 1 2.
+	// The six color slots the shader draws. A flavor with fewer colors repeats
+	// from the start: 4 colors -> 1 2 3 4 1 2.
 	function slots( f ) {
 		var out = [];
-		for( var i = 0; i < 6; i++ ) out.push( hexToLab( f.colours[ i % f.colours.length ] ) );
+		for( var i = 0; i < 6; i++ ) out.push( hexToLab( f.colors[ i % f.colors.length ] ) );
 		return out;
 	}
 
-	// What the shader gets: 6 OKLab colours and the three settings as 0..1.
+	// What the shader gets: 6 OKLab colors and the three settings as 0..1.
 	function look( f ) {
 		return { lab: slots( f ), soft: f.soft / 100, grain: f.grain / 100, move: f.move / 100 };
 	}
@@ -194,20 +194,20 @@
 			grain: a.grain + ( b.grain - a.grain ) * t,
 			move: a.move + ( b.move - a.move ) * t };
 	}
-	// Flavour knob 0..1 across a tub. Each flavour sits at an exact step; between
-	// steps the blend is eased so the knob lingers a little on each flavour.
-	function lookAt( flavours, knob ) {
-		var n = flavours.length;
+	// Flavor knob 0..1 across a tub. Each flavor sits at an exact step; between
+	// steps the blend is eased so the knob lingers a little on each flavor.
+	function lookAt( flavors, knob ) {
+		var n = flavors.length;
 		if( n === 0 ) return null;
-		if( n === 1 ) return look( flavours[ 0 ] );
+		if( n === 1 ) return look( flavors[ 0 ] );
 		var x = Math.min( 1, Math.max( 0, knob ) ) * ( n - 1 );
 		var i = Math.min( n - 2, Math.floor( x ) );
 		var t = x - i;
 		t = t * t * ( 3 - 2 * t );
-		return blendLooks( look( flavours[ i ] ), look( flavours[ i + 1 ] ), t );
+		return blendLooks( look( flavors[ i ] ), look( flavors[ i + 1 ] ), t );
 	}
-	function nearest( flavours, knob ) {
-		var n = flavours.length;
+	function nearest( flavors, knob ) {
+		var n = flavors.length;
 		if( n === 0 ) return -1;
 		return Math.round( Math.min( 1, Math.max( 0, knob ) ) * ( n - 1 ) );
 	}
@@ -217,6 +217,6 @@
 		hexToLab: hexToLab, labToHex: labToHex, mixLab: mixLab,
 		look: look, blendLooks: blendLooks, lookAt: lookAt, nearest: nearest, percentDecode: percentDecode
 	};
-	root.SoftServeFlavour = api;
+	root.SoftServeFlavor = api;
 	if( typeof module !== 'undefined' && module.exports ) module.exports = api;
 })( typeof window !== 'undefined' ? window : globalThis );

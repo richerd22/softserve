@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Writes flavours/candidates/*.txt - the M6 draft flavours for the cut at stop F.
-# One line per candidate: "NNN softserve1 / Name / colours / soft N / grain N / move N".
+# Writes flavors/candidates/*.txt - the M6 draft flavors for the cut at stop F.
+# One line per candidate: "NNN softserve1 / Name / colors / soft N / grain N / move N".
 # Numbers run 001.. across all tubs so the cut can be answered with numbers.
 # Edit the lists here, run it, then: node tools/sheet.mjs candidates
 import os
@@ -163,8 +163,8 @@ TUBS = [
   ("Night Falls", "05050F 14143A 2A1F5A 5A3A7A 0A0A1F", 60, 25, 35),
  ]),
  ("TPA", [
-  # Brand colours from the TPA brand page: 003FBA (background), 34A1E5 (icon), FFFFFF (font),
-  # E5170F (hard stop signal red). Every other colour here is a mix or tint of those, made for the blend.
+  # Brand colors from the TPA brand page: 003FBA (background), 34A1E5 (icon), FFFFFF (font),
+  # E5170F (hard stop signal red). Every other color here is a mix or tint of those, made for the blend.
   ("Brand Blue", "003FBA 34A1E5 FFFFFF 002A80", 60, 20, 35),
   ("Alarm Box", "E5170F 8A0D08 FF6A5C FFFFFF", 50, 20, 45),
   ("Hard Stop", "E5170F 003FBA FFFFFF 0A0A0A", 40, 20, 55),
@@ -178,7 +178,7 @@ TUBS = [
  ]),
 ]
 
-root = os.path.join( os.path.dirname( os.path.abspath( __file__ ) ), '..', 'flavours', 'candidates' )
+root = os.path.join( os.path.dirname( os.path.abspath( __file__ ) ), '..', 'flavors', 'candidates' )
 os.makedirs( root, exist_ok=True )
 for f in os.listdir( root ):
 	if f.endswith( '.txt' ):

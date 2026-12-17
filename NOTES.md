@@ -23,7 +23,7 @@ Source short names used below:
 | Push | Allowed by the API permissions and a dry-run push was accepted. No real push has been made - see the warning below | RUN: `git push --dry-run` |
 | Other repositories | Read-only clones of public repos work (SDK, WIKI, SC). No API or write access outside `richerd22/softserve` | RUN: clones succeeded; `gh api repos/richerd22/soft-serve` was refused as out of scope |
 | The machine | Linux only - Ubuntu 24.04, x86_64. Has clang, gcc, cmake, node 22, python 3, headless Chromium. No macOS, no `xcrun`, no `codesign` | RUN: `uname -a`, `which` |
-| So, on this machine | Possible: the browser prototype, the site, the flavour reader in C++ and JavaScript with tests, contact sheets. Not possible: compiling the Mac bundle, signing, notarizing, anything inside Resolume | Follows from the row above |
+| So, on this machine | Possible: the browser prototype, the site, the flavor reader in C++ and JavaScript with tests, contact sheets. Not possible: compiling the Mac bundle, signing, notarizing, anything inside Resolume | Follows from the row above |
 | Lifetime | The machine is temporary. Work that is not pushed is lost when the session ends | The builder's environment notes |
 
 **The repository is public, and that is approved.** `richerd22/softserve` was created Dec 14, 2026 08:09 UTC with visibility `public` (RUN: `gh api repos/richerd22/softserve`). PLAN said private until stop G. At stop A (Dec 14) the owner answered: name `softserve` yes, public is fine. Source: owner's reply at stop A.
@@ -57,14 +57,14 @@ Source short names used below:
 
 - "FFGL requires us to leave the context in a default state on return." Source: SDK `FFGLGradients.cpp` comments; the SDK supplies scoped bindings for this in `source/lib/ffglex/`.
 
-### How colour pickers are declared - differs from PLAN
+### How color pickers are declared - differs from PLAN
 
-- There is no single "colour" parameter kind. A colour is several float parameters in a row: `FF_TYPE_RED`, `FF_TYPE_GREEN`, `FF_TYPE_BLUE` (+ optional `FF_TYPE_ALPHA`), or `FF_TYPE_HUE`, `FF_TYPE_SATURATION`, `FF_TYPE_BRIGHTNESS` (+ optional `FF_TYPE_ALPHA`). Source: SDK `FFGL.h` lines 421-435; SDK `FFGLGradients.cpp` and `FFGLEvents.cpp`.
-- For an HSB colour the host treats the group as one picker handled through the hue parameter's id: visibility, display name and value events raised on the hue id affect the whole picker. RGB parameters are each on their own id. Source: SDK `FFGLEvents.cpp`, comments in `Randomize()`.
-- **Difference from PLAN (SDK wins, rule 1):** PLAN's contract 2 lists parameters 11-16 as six colours. In the format that is 18 float parameters (6 x 3), so the plugin has 28 parameters, not 16. The order still freezes at stop G; the numbering in PLAN needs updating.
-- **Decided in M4:** the pickers are HSB plus alpha, like the SDK examples, so each colour is 4 parameters and the plugin has 34: 0 Flavour, 1 Melt, 2 Swirl, 3 Sprinkles, 4 Pulse, 5 Tub, 6 Follow the beat, 7 Paste flavour, 8 Keep this one, 9 Make your own, 10-33 Colour 1-6 (hue, Sat, Bri, Alpha). Alpha is read but not used yet. Probe row 8 decides whether it stays (if not, 28). The order freezes at stop G.
+- There is no single "color" parameter kind. A color is several float parameters in a row: `FF_TYPE_RED`, `FF_TYPE_GREEN`, `FF_TYPE_BLUE` (+ optional `FF_TYPE_ALPHA`), or `FF_TYPE_HUE`, `FF_TYPE_SATURATION`, `FF_TYPE_BRIGHTNESS` (+ optional `FF_TYPE_ALPHA`). Source: SDK `FFGL.h` lines 421-435; SDK `FFGLGradients.cpp` and `FFGLEvents.cpp`.
+- For an HSB color the host treats the group as one picker handled through the hue parameter's id: visibility, display name and value events raised on the hue id affect the whole picker. RGB parameters are each on their own id. Source: SDK `FFGLEvents.cpp`, comments in `Randomize()`.
+- **Difference from PLAN (SDK wins, rule 1):** PLAN's contract 2 lists parameters 11-16 as six colors. In the format that is 18 float parameters (6 x 3), so the plugin has 28 parameters, not 16. The order still freezes at stop G; the numbering in PLAN needs updating.
+- **Decided in M4:** the pickers are HSB plus alpha, like the SDK examples, so each color is 4 parameters and the plugin has 34: 0 Flavor, 1 Melt, 2 Swirl, 3 Sprinkles, 4 Pulse, 5 Tub, 6 Follow the beat, 7 Paste flavor, 8 Keep this one, 9 Make your own, 10-33 Color 1-6 (hue, Sat, Bri, Alpha). Alpha is read but not used yet. Probe row 8 decides whether it stays (if not, 28). The order freezes at stop G.
 - Proposal: use HSB triplets, because one id then hides, renames and moves a whole picker. To be confirmed by the probe.
-- Not verified: how Resolume 7.29 draws either group (one picker or three sliders). That is probe row "does a colour group show as a picker".
+- Not verified: how Resolume 7.29 draws either group (one picker or three sliders). That is probe row "does a color group show as a picker".
 
 ### Other parameter facts the plan leans on
 
@@ -72,7 +72,7 @@ Source short names used below:
 - The parameter name is the identity used when a composition is saved; the display name is only what is shown. Source: SDK `README.md`. This is why names and order freeze at stop G.
 - A plugin can change a shown name while running: `SetParamDisplayName( id, name, true )`. Source: SDK `FFGLPluginManager.h`; `FFGLEvents.cpp`.
 - A plugin can hide a parameter: `SetParamVisibility( id, visible, true )`. Note the example has these calls commented out. Source: SDK `FFGLEvents.cpp`.
-- A plugin can change its own values and tell the host: `RaiseParamEvent( id, FF_EVENT_FLAG_VALUE )`, including text and colours. Source: SDK `FFGLEvents.cpp`.
+- A plugin can change its own values and tell the host: `RaiseParamEvent( id, FF_EVENT_FLAG_VALUE )`, including text and colors. Source: SDK `FFGLEvents.cpp`.
 - A plugin can replace a dropdown's list while running: `SetParamElements( id, names, values, true )`, event flag `FF_EVENT_FLAG_ELEMENTS`. Source: SDK `FFGLPluginManager.h` line 349; `FFGL.h` line 449.
 - Text parameters arrive as a C string through `SetTextParameter`. Source: SDK `FFGL.cpp` lines 670-683.
 - The host gives BPM and bar phase (`SetBeatInfo( bpm, barPhase )`), a clock (`SetTime`, needs `SetTimeSupported( true )`), its name and version (`SetHostInfo`), and FFT data through a buffer parameter with usage `FF_USAGE_FFT`. Source: SDK `FFGL.h`; `source/lib/ffgl/FFGLPluginSDK.h`.
@@ -93,7 +93,7 @@ Source short names used below:
 - SDK: copy the bundle to `~/Documents/Resolume/Extra Effects`. Source: SDK `README.md`, Mac quickstart.
 - Safety Curtain, which is installed and working on Arena 7.29: `~/Documents/Resolume Arena/Extra Effects/Safety Curtain/` and the same under `Resolume Avenue`. Its installer looks for both host folders. Source: SC `build.sh` (install step), `src/App.m` lines 21-34, `docs/user-guide.md`.
 - These two disagree on the folder name. SC is the one tested on 7.29, so use SC's path.
-- So the Flavours folder (proposal): `~/Documents/Resolume Arena/Extra Effects/Soft Serve/Flavours/`, bundle beside it as `Soft Serve/SoftServe.bundle`. A bundle inside a subfolder of Extra Effects does load - SC does exactly that. Source: SC `build.sh`.
+- So the Flavors folder (proposal): `~/Documents/Resolume Arena/Extra Effects/Soft Serve/Flavors/`, bundle beside it as `Soft Serve/SoftServe.bundle`. A bundle inside a subfolder of Extra Effects does load - SC does exactly that. Source: SC `build.sh`.
 - Resolume loads plugins at launch; restart after every install. Source: SC `docs/developing.md`.
 - Not verified: whether the plugin may write a file there. SC only reads there, and its installer needs the Documents permission prompt. Source: SC `docs/how-it-works.md`, `build.sh` (NSDocumentsFolderUsageDescription). That is a probe row.
 
@@ -146,7 +146,7 @@ Source short names used below:
 
 ## 6. Other things PLAN says that the sources change or sharpen
 
-- PLAN: "Parameter kinds: slider, switch, button, dropdown, text, file, whole number, colour." The header has no single colour kind - see section 2. Source: SDK `FFGL.h`.
+- PLAN: "Parameter kinds: slider, switch, button, dropdown, text, file, whole number, color." The header has no single color kind - see section 2. Source: SDK `FFGL.h`.
 - PLAN: "The format added changing display names in version 2.3." Confirmed in the header comment; the README puts the host requirement at Resolume 7.4.0. Source: SDK `FFGL.h` lines 91-93, `README.md`.
 - PLAN says the Mac build must be clang only with no cmake. The SDK ships an Xcode project and CMake files, neither needed - the library is plain C++ files. Source: SDK `build/osx`, `CMakeLists.txt`, `source/lib`.
 - PLAN's repository layout calls the folder `soft-serve`. The repository that exists is `softserve`. Source: PLAN; RUN.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds Soft Serve for the Mac (universal arm64 + x86_64). Needs only the Xcode command line tools.
 #
-#   plugin/build-mac.sh                  build/Soft Serve/            the plugin folder (bundle + Flavours)
+#   plugin/build-mac.sh                  build/Soft Serve/            the plugin folder (bundle + Flavors)
 #                                        build/Soft Serve.app         the installer (carries the folder)
 #   plugin/build-mac.sh app              only re-assemble and re-sign the app from the existing plugin folder
 #   plugin/build-mac.sh install          also copy the plugin folder into Arena's Extra Effects (quit Resolume first)
@@ -19,7 +19,7 @@ cd "$(dirname "$0")/.."
 VERSION=1.0.0
 OUT="build/Soft Serve"
 B="$OUT/SoftServe.bundle"
-SRC=(plugin/sdk.cpp plugin/src/flavour.cpp plugin/src/engine.cpp plugin/src/store.cpp plugin/src/SoftServe.cpp)
+SRC=(plugin/sdk.cpp plugin/src/flavor.cpp plugin/src/engine.cpp plugin/src/store.cpp plugin/src/SoftServe.cpp)
 
 CXXFLAGS=(-std=c++17 -O2 -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -Iplugin/ffgl
           -DGL_SILENCE_DEPRECATION -Wall -Wno-unused-variable -Wno-deprecated-declarations)
@@ -80,7 +80,7 @@ build_plugin_folder() {
   check_generated
   rm -rf "$OUT"
   bundle "$B" SoftServe fyi.cold.ffgl.SoftServe "${SRC[@]}"
-  mkdir -p "$OUT/Flavours"
+  mkdir -p "$OUT/Flavors"
   echo "Built $OUT"
 }
 
@@ -132,7 +132,7 @@ case "${1:-}" in
       quit_first
       DEST="$(where "${2:-}")/Soft Serve"
       mkdir -p "$DEST"
-      ditto "$OUT" "$DEST"     # replaces the program, leaves your own flavour files alone
+      ditto "$OUT" "$DEST"     # replaces the program, leaves your own flavor files alone
       echo "Installed to $DEST"
     fi
     ;;

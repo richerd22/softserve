@@ -4,7 +4,7 @@
 //   - Swirl twists from a random point and settles in one bar (1.5 s with no BPM).
 //   - Follow the beat swirls when a new bar starts.
 #pragma once
-#include "flavour.h"
+#include "flavor.h"
 #include <cstdint>
 
 namespace ss

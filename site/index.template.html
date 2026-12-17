@@ -132,11 +132,11 @@ noscript { display: block; padding: 0 var(--gutter); }
 	<h1 class="poster">Soft<br>Serve</h1>
 	<div class="sub">
 		<p>A living gradient for Resolume. Leave it, play it, share it. Free.</p>
-		<div class="row"><a class="btn" href="#get">Get the plugin</a><a class="btn ghost" href="#make">Make a flavour</a></div>
+		<div class="row"><a class="btn" href="#get">Get the plugin</a><a class="btn ghost" href="#make">Make a flavor</a></div>
 	</div>
 </header>
 
-<noscript><div class="card">The flavours on this page need JavaScript. The plugin does not.</div></noscript>
+<noscript><div class="card">The flavors on this page need JavaScript. The plugin does not.</div></noscript>
 
 <section id="play">
 	<div class="head"><h2 class="poster">Play it</h2><p>The background is the plugin's own drawing code, running here. Turn the knobs. What you see is what Resolume draws.</p></div>
@@ -145,26 +145,26 @@ noscript { display: block; padding: 0 var(--gutter); }
 		<div class="mono dim" id="tubname"></div>
 		<div class="big poster" id="playname"></div>
 		<div class="knobs">
-			<div><label for="flavour">Flavour <b id="vflavour"></b></label><input id="flavour" type="range" min="0" max="1" step="0.001" value="0"></div>
+			<div><label for="flavor">Flavor <b id="vflavor"></b></label><input id="flavor" type="range" min="0" max="1" step="0.001" value="0"></div>
 			<div><label for="melt">Melt <b id="vmelt"></b></label><input id="melt" type="range" min="0" max="1" step="0.001" value="0.25"></div>
 			<div><label for="sprinkles">Sprinkles <b id="vsprinkles"></b></label><input id="sprinkles" type="range" min="0" max="1" step="0.001" value="0.5"></div>
 			<div><label for="pulse">Pulse <b id="vpulse"></b></label><input id="pulse" type="range" min="0" max="1" step="0.001" value="0"></div>
 		</div>
 		<div class="row" style="margin-top:18px; justify-content: space-between">
 			<div class="row"><button id="swirl">Swirl</button><button class="ghost" id="beat">Follow 120 BPM</button></div>
-			<div class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> flavour &nbsp; <kbd>[</kbd><kbd>]</kbd> melt &nbsp; <kbd>space</kbd> swirl &nbsp; hold <kbd>P</kbd> pulse</div>
+			<div class="keys"><kbd>&larr;</kbd><kbd>&rarr;</kbd> flavor &nbsp; <kbd>[</kbd><kbd>]</kbd> melt &nbsp; <kbd>space</kbd> swirl &nbsp; hold <kbd>P</kbd> pulse</div>
 		</div>
 	</div>
 </section>
 
 <section id="make">
-	<div class="head"><h2 class="poster">Make one</h2><p>Four to six colours, a name, three numbers. That line of text is the whole flavour. Paste it into the plugin, or send the link.</p></div>
+	<div class="head"><h2 class="poster">Make one</h2><p>Four to six colors, a name, three numbers. That line of text is the whole flavor. Paste it into the plugin, or send the link.</p></div>
 	<div class="card maker">
 		<div>
 			<label for="mname">Name</label>
 			<input type="text" id="mname" maxlength="32" spellcheck="false" autocomplete="off">
 			<div class="err" id="nameerr"></div>
-			<label>Colours - tap one to change it</label>
+			<label>Colors - tap one to change it</label>
 			<div class="swatches" id="swatches"></div>
 			<div class="knobs" style="margin-top:16px">
 				<div><label for="msoft">Soft <b id="vsoft"></b></label><input id="msoft" type="range" min="0" max="100" step="1" value="60"></div>
@@ -189,9 +189,9 @@ noscript { display: block; padding: 0 var(--gutter); }
 </section>
 
 <section id="tubs">
-	<div class="head"><h2 class="poster">Tubs</h2><p>Eight flavours to a tub - one row of pads. Tap a flavour to play it. Download a tub and drop the file in the plugin's Flavours folder.</p></div>
+	<div class="head"><h2 class="poster">Tubs</h2><p>Eight flavors to a tub - one row of pads. Tap a flavor to play it. Download a tub and drop the file in the plugin's Flavors folder.</p></div>
 	<div class="gallery" id="gallery"></div>
-	<p class="dim" style="margin-top:18px">Made a good one? Send the code in a <a href="https://github.com/richerd22/softserve/issues/new?title=Flavour">GitHub issue</a>. The good ones go in a tub.</p>
+	<p class="dim" style="margin-top:18px">Made a good one? Send the code in a <a href="https://github.com/richerd22/softserve/issues/new?title=Flavor">GitHub issue</a>. The good ones go in a tub.</p>
 </section>
 
 <section id="get">
@@ -200,7 +200,7 @@ noscript { display: block; padding: 0 var(--gutter); }
 		<div class="steps">
 			<div><b>Download</b><p class="dim">The installer from the <a href="https://github.com/richerd22/softserve/releases/latest">latest release</a>. Version 1.0 is not out yet - the link works once it is.</p></div>
 			<div><b>Open it, press Install</b><p class="dim">It puts Soft Serve in Resolume's Extra Effects folder, in Documents. Quit Resolume first.</p></div>
-			<div><b>Drop it in a clip</b><p class="dim">Sources - Soft Serve. Map Flavour and Melt to two knobs and you have an instrument.</p></div>
+			<div><b>Drop it in a clip</b><p class="dim">Sources - Soft Serve. Map Flavor and Melt to two knobs and you have an instrument.</p></div>
 		</div>
 	</div>
 	<div class="promise" style="margin-top:14px">
@@ -229,7 +229,7 @@ var TUBS = /*@TUBS@*/;
 <script>
 (function() {
 	'use strict';
-	var F = window.SoftServeFlavour, E = window.SoftServeEngine, G = window.SoftServeGL;
+	var F = window.SoftServeFlavor, E = window.SoftServeEngine, G = window.SoftServeGL;
 	var $ = function( id ) { return document.getElementById( id ); };
 	var canvas = $( 'c' );
 
@@ -239,7 +239,7 @@ var TUBS = /*@TUBS@*/;
 
 	// ---- the engine and the drawing ----
 	var engine = new E.Engine( ( Math.random() * 4294967296 ) >>> 0 );
-	engine.setTub( tubs[ 0 ].flavours );
+	engine.setTub( tubs[ 0 ].flavors );
 	var renderer = null;
 	try { renderer = new G.Renderer( canvas, CORE ); }
 	catch( e ) { document.documentElement.className += ' nogl'; }
@@ -258,30 +258,30 @@ var TUBS = /*@TUBS@*/;
 	window.addEventListener( 'resize', resize );
 
 	// ---- what is playing ----
-	// mode 'tub': the knob moves through the tub. mode 'one': a single flavour (made, pasted, linked or tapped).
+	// mode 'tub': the knob moves through the tub. mode 'one': a single flavor (made, pasted, linked or tapped).
 	var mode = 'tub';
 	function current() {
 		if( mode === 'one' ) return engine.override;
-		return tubs[ tubIndex ].flavours[ F.nearest( tubs[ tubIndex ].flavours, engine.knob ) ];
+		return tubs[ tubIndex ].flavors[ F.nearest( tubs[ tubIndex ].flavors, engine.knob ) ];
 	}
 	function playingName() {
 		if( mode === 'one' ) return engine.override.name;
-		var fl = tubs[ tubIndex ].flavours, n = fl.length, x = engine.knob * ( n - 1 ), i = Math.floor( x ), f = x - i;
+		var fl = tubs[ tubIndex ].flavors, n = fl.length, x = engine.knob * ( n - 1 ), i = Math.floor( x ), f = x - i;
 		if( n > 1 && f > 0.02 && f < 0.98 && i < n - 1 ) return fl[ i ].name + ' / ' + fl[ i + 1 ].name;
 		return current().name;
 	}
-	function playOne( flavour, fromMaker ) {
+	function playOne( flavor, fromMaker ) {
 		mode = 'one';
-		engine.override = flavour;
-		if( !fromMaker ) setMaker( flavour );
+		engine.override = flavor;
+		if( !fromMaker ) setMaker( flavor );
 		label();
 	}
 	function playTub( i, knob ) {
 		mode = 'tub';
 		tubIndex = i;
 		engine.override = null;
-		engine.setTub( tubs[ i ].flavours );
-		if( knob !== undefined ) { engine.knob = knob; $( 'flavour' ).value = knob; }
+		engine.setTub( tubs[ i ].flavors );
+		if( knob !== undefined ) { engine.knob = knob; $( 'flavor' ).value = knob; }
 		label();
 	}
 
@@ -296,9 +296,9 @@ var TUBS = /*@TUBS@*/;
 		var name = playingName();
 		$( 'nowname' ).textContent = name;
 		$( 'playname' ).textContent = name;
-		$( 'tubname' ).textContent = mode === 'one' ? 'One flavour - pick a tub to go back' : tubs[ tubIndex ].name;
+		$( 'tubname' ).textContent = mode === 'one' ? 'One flavor - pick a tub to go back' : tubs[ tubIndex ].name;
 		tubButtons.forEach( function( b, i ) { b.className = 'small' + ( mode === 'tub' && i === tubIndex ? '' : ' ghost' ); } );
-		$( 'vflavour' ).textContent = engine.knob.toFixed( 2 );
+		$( 'vflavor' ).textContent = engine.knob.toFixed( 2 );
 		$( 'vmelt' ).textContent = engine.melt.toFixed( 2 );
 		$( 'vsprinkles' ).textContent = engine.sprinkles.toFixed( 2 );
 		$( 'vpulse' ).textContent = ( +$( 'pulse' ).value ).toFixed( 2 );
@@ -317,7 +317,7 @@ var TUBS = /*@TUBS@*/;
 		tubButtons.push( b );
 	} );
 	function bind( id, set ) { var el = $( id ); el.addEventListener( 'input', function() { set( +el.value ); label(); } ); }
-	bind( 'flavour', function( v ) { if( mode === 'one' ) playTub( tubIndex ); engine.knob = v; } );
+	bind( 'flavor', function( v ) { if( mode === 'one' ) playTub( tubIndex ); engine.knob = v; } );
 	bind( 'melt', function( v ) { engine.melt = v; } );
 	bind( 'sprinkles', function( v ) { engine.sprinkles = v; } );
 	bind( 'pulse', function() {} );
@@ -331,7 +331,7 @@ var TUBS = /*@TUBS@*/;
 	document.addEventListener( 'keydown', function( e ) {
 		var t = e.target.tagName;
 		if( t === 'INPUT' && e.target.type !== 'range' || t === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey ) return;
-		var n = tubs[ tubIndex ].flavours.length;
+		var n = tubs[ tubIndex ].flavors.length;
 		if( e.key === 'ArrowRight' || e.key === 'ArrowLeft' ) {
 			var k = mode === 'one' ? 0 : Math.round( engine.knob * ( n - 1 ) ) + ( e.key === 'ArrowRight' ? 1 : -1 );
 			playTub( tubIndex, Math.max( 0, Math.min( n - 1, k ) ) / Math.max( 1, n - 1 ) );
@@ -364,33 +364,33 @@ var TUBS = /*@TUBS@*/;
 	$( 'nowlink' ).addEventListener( 'click', function() { copy( link( current() ), 'Link' ); } );
 
 	// ---- the maker ----
-	var made = { name: 'My Flavour', colours: [ '0A1F5C', '1E6BFF', '8FD3FF', 'F6F1E7' ], soft: 60, grain: 15, move: 35 };
+	var made = { name: 'My Flavor', colors: [ '0A1F5C', '1E6BFF', '8FD3FF', 'F6F1E7' ], soft: 60, grain: 15, move: 35 };
 	function drawSwatches() {
 		var box = $( 'swatches' );
 		box.innerHTML = '';
 		for( var i = 0; i < 6; i++ ) ( function( i ) {
 			var d = document.createElement( 'div' );
-			if( i < made.colours.length ) {
-				var hex = made.colours[ i ];
+			if( i < made.colors.length ) {
+				var hex = made.colors[ i ];
 				d.className = 'sw';
 				d.style.background = '#' + hex;
-				d.innerHTML = '<input type="color" aria-label="Colour ' + ( i + 1 ) + '"><span class="hex">' + hex + '</span>' +
-					( made.colours.length > 4 ? '<button class="small ghost" aria-label="Remove colour ' + ( i + 1 ) + '">&times;</button>' : '' );
+				d.innerHTML = '<input type="color" aria-label="Color ' + ( i + 1 ) + '"><span class="hex">' + hex + '</span>' +
+					( made.colors.length > 4 ? '<button class="small ghost" aria-label="Remove color ' + ( i + 1 ) + '">&times;</button>' : '' );
 				var input = d.querySelector( 'input' );
 				input.value = '#' + hex.toLowerCase();
 				input.addEventListener( 'input', function() {
-					made.colours[ i ] = input.value.slice( 1 ).toUpperCase();
+					made.colors[ i ] = input.value.slice( 1 ).toUpperCase();
 					d.style.background = input.value;
-					d.querySelector( '.hex' ).textContent = made.colours[ i ];
+					d.querySelector( '.hex' ).textContent = made.colors[ i ];
 					makerChanged();
 				} );
 				var x = d.querySelector( 'button' );
-				if( x ) x.addEventListener( 'click', function() { made.colours.splice( i, 1 ); drawSwatches(); makerChanged(); } );
-			} else if( i === made.colours.length ) {
+				if( x ) x.addEventListener( 'click', function() { made.colors.splice( i, 1 ); drawSwatches(); makerChanged(); } );
+			} else if( i === made.colors.length ) {
 				d.className = 'sw off';
-				d.innerHTML = '<button aria-label="Add a colour">+</button>';
+				d.innerHTML = '<button aria-label="Add a color">+</button>';
 				d.querySelector( 'button' ).addEventListener( 'click', function() {
-					made.colours.push( made.colours[ made.colours.length - 1 ] );
+					made.colors.push( made.colors[ made.colors.length - 1 ] );
 					drawSwatches(); makerChanged();
 				} );
 			} else d.className = 'sw off';
@@ -404,10 +404,10 @@ var TUBS = /*@TUBS@*/;
 		$( 'nameerr' ).textContent = r.ok ? '' : 'That name ' + r.error.replace( /^name /, '' );
 		$( 'mcode' ).textContent = makerCode();
 		$( 'vsoft' ).textContent = made.soft; $( 'vgrain' ).textContent = made.grain; $( 'vmove' ).textContent = made.move;
-		if( r.ok ) playOne( r.flavour, true );
+		if( r.ok ) playOne( r.flavor, true );
 	}
 	function setMaker( f ) {
-		made = { name: f.name, colours: f.colours.slice(), soft: f.soft, grain: f.grain, move: f.move };
+		made = { name: f.name, colors: f.colors.slice(), soft: f.soft, grain: f.grain, move: f.move };
 		$( 'mname' ).value = f.name;
 		$( 'msoft' ).value = f.soft; $( 'mgrain' ).value = f.grain; $( 'mmove' ).value = f.move;
 		drawSwatches();
@@ -427,27 +427,27 @@ var TUBS = /*@TUBS@*/;
 	$( 'mcopy' ).addEventListener( 'click', function() { if( makerOk() ) copy( makerCode(), 'Code' ); } );
 	$( 'mlink' ).addEventListener( 'click', function() { if( makerOk() ) copy( link( made ), 'Link' ); } );
 	$( 'mfile' ).addEventListener( 'click', function() { if( makerOk() ) download( made.name, '# ' + made.name + '\n' + makerCode() + '\n' ); } );
-	// Shake it: new colours in OKLab, spread in lightness so it never turns to mud.
+	// Shake it: new colors in OKLab, spread in lightness so it never turns to mud.
 	$( 'mrandom' ).addEventListener( 'click', function() {
 		var n = 4 + Math.floor( Math.random() * 3 ), h0 = Math.random() * 6.283, spread = 0.4 + Math.random() * 1.8, cols = [];
 		for( var i = 0; i < n; i++ ) {
 			var L = 0.25 + 0.7 * ( ( i * 0.618 + Math.random() * 0.2 ) % 1 ), C = 0.04 + Math.random() * 0.13, h = h0 + ( i / n - 0.5 ) * spread;
 			cols.push( F.labToHex( [ L, C * Math.cos( h ), C * Math.sin( h ) ] ) );
 		}
-		made.colours = cols;
+		made.colors = cols;
 		drawSwatches(); makerChanged();
 	} );
 	$( 'paste' ).addEventListener( 'input', function() {
 		var v = $( 'paste' ).value.trim();
 		if( !v ) { $( 'pasteerr' ).textContent = ''; return; }
 		var r = F.parse( v.indexOf( '://' ) >= 0 || v.charAt( 0 ) !== '#' ? v : 'https://x/' + v );
-		if( r.ok ) { $( 'pasteerr' ).textContent = ''; playOne( r.flavour ); toast( 'Loaded ' + r.flavour.name ); }
+		if( r.ok ) { $( 'pasteerr' ).textContent = ''; playOne( r.flavor ); toast( 'Loaded ' + r.flavor.name ); }
 		else $( 'pasteerr' ).textContent = 'Did not load - ' + r.error;
 	} );
 
 	// ---- the gallery ----
 	function swatchCss( f ) {
-		return 'linear-gradient(90deg, ' + f.colours.map( function( c, i ) { return '#' + c + ' ' + Math.round( i / ( f.colours.length - 1 ) * 100 ) + '%'; } ).join( ', ' ) + ')';
+		return 'linear-gradient(90deg, ' + f.colors.map( function( c, i ) { return '#' + c + ' ' + Math.round( i / ( f.colors.length - 1 ) * 100 ) + '%'; } ).join( ', ' ) + ')';
 	}
 	tubs.forEach( function( t, ti ) {
 		var card = document.createElement( 'div' );
@@ -455,25 +455,25 @@ var TUBS = /*@TUBS@*/;
 		card.innerHTML = '<div class="meta"><h3 class="poster"></h3><button class="small ghost">Download tub</button></div><ol></ol>';
 		card.querySelector( 'h3' ).textContent = t.name;
 		card.querySelector( '.meta button' ).addEventListener( 'click', function() { download( t.name, F.writeTub( t ) ); } );
-		t.flavours.forEach( function( f, fi ) {
+		t.flavors.forEach( function( f, fi ) {
 			var li = document.createElement( 'li' ), b = document.createElement( 'button' ), i = document.createElement( 'i' );
 			i.style.background = swatchCss( f );
 			b.appendChild( i );
 			b.appendChild( document.createTextNode( f.name ) );
 			b.dataset.code = F.write( f );
-			b.addEventListener( 'click', function() { playTub( ti, t.flavours.length > 1 ? fi / ( t.flavours.length - 1 ) : 0 ); } );
+			b.addEventListener( 'click', function() { playTub( ti, t.flavors.length > 1 ? fi / ( t.flavors.length - 1 ) : 0 ); } );
 			li.appendChild( b );
 			card.querySelector( 'ol' ).appendChild( li );
 		} );
 		$( 'gallery' ).appendChild( card );
 	} );
 
-	// ---- links: #softserve1/... plays that flavour ----
+	// ---- links: #softserve1/... plays that flavor ----
 	function fromHash() {
 		if( location.hash.length < 2 || location.hash.indexOf( 'softserve' ) < 0 ) return;
 		var r = F.parse( 'https://x/' + location.hash );
-		if( r.ok ) { playOne( r.flavour ); toast( 'Playing ' + r.flavour.name ); }
-		else toast( 'That link has a broken flavour - ' + r.error );
+		if( r.ok ) { playOne( r.flavor ); toast( 'Playing ' + r.flavor.name ); }
+		else toast( 'That link has a broken flavor - ' + r.error );
 	}
 	setMaker( made );
 	fromHash();

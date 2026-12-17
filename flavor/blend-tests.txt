@@ -1,7 +1,7 @@
-# Soft Serve - OKLab blend numbers. Written by tools/test-flavour.mjs --write-blend.
+# Soft Serve - OKLab blend numbers. Written by tools/test-flavor.mjs --write-blend.
 # Both sides must give these to within 1 in each 8-bit channel and 0.0005 in settings.
-# "mix A B t = C": colour A blended to colour B by t in OKLab, back to sRGB.
-# "flavour": the two codes on the next two lines blended by t, as the six slots the shader draws.
+# "mix A B t = C": color A blended to color B by t in OKLab, back to sRGB.
+# "flavor": the two codes on the next two lines blended by t, as the six slots the shader draws.
 mix 000000 FFFFFF 0.5 = 636363
 mix FF0000 0000FF 0.5 = 8C53A2
 mix FF0000 00FF00 0.5 = D0A800
@@ -19,7 +19,7 @@ mix 8FD3FF 3B0A45 0.6 = 63598B
 mix 050505 0A0A14 0.5 = 07070C
 a: softserve1 / A / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 / move 35
 b: softserve1 / B / FF7A00 FFD1A1 FFF4E0 F25C05 C73E1D / soft 80 / grain 10 / move 50
-flavour 0.5 = 805556 95A7DA C9E4F1 FBAB89 693B4D 9E84A8 soft 0.7000 grain 0.1500 move 0.4250
+flavor 0.5 = 805556 95A7DA C9E4F1 FBAB89 693B4D 9E84A8 soft 0.7000 grain 0.1500 move 0.4250
 a: softserve1 / A / 000000 FFFFFF 000000 FFFFFF
 b: softserve1 / B / FF0000 00FF00 0000FF FFFF00 00FFFF FF00FF / soft 0 / grain 100 / move 100
-flavour 0.25 = 220000 D8FFD4 000022 FEFFD7 002222 FFD4FF soft 0.4500 grain 0.3625 move 0.5125
+flavor 0.25 = 220000 D8FFD4 000022 FEFFD7 002222 FFD4FF soft 0.4500 grain 0.3625 move 0.5125

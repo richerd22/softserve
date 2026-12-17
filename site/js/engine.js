@@ -7,7 +7,7 @@
 //   - Follow the beat swirls at the start of each bar.
 (function( root ) {
 	'use strict';
-	var F = root.SoftServeFlavour || ( typeof require !== 'undefined' ? require( './flavour.js' ) : null );
+	var F = root.SoftServeFlavor || ( typeof require !== 'undefined' ? require( './flavor.js' ) : null );
 
 	var PERIOD = 4096;
 	var SWIRL_TWIST = 2.4;   // radians at the peak
@@ -25,8 +25,8 @@
 		this.pulse = 0;
 		this.sprinkles = 0.5;
 		this.knob = 0;
-		this.flavours = [];
-		this.override = null;      // a single flavour shown instead of the tub (pasted, or made)
+		this.flavors = [];
+		this.override = null;      // a single flavor shown instead of the tub (pasted, or made)
 		this.swirl = { start: -1, dur: 1.5, cx: 0.5, cy: 0.5, sign: 1 };
 		this.lastPhase = -1;
 		this.frame = 0;
@@ -38,7 +38,7 @@
 		this.rng = x;
 		return x / 4294967296;
 	};
-	Engine.prototype.setTub = function( flavours ) { this.flavours = flavours.slice(); };
+	Engine.prototype.setTub = function( flavors ) { this.flavors = flavors.slice(); };
 	Engine.prototype.startSwirl = function( now, bpm ) {
 		this.swirl.start = now;
 		this.swirl.dur = bpm > 0 ? 240 / bpm : 1.5;
@@ -53,7 +53,7 @@
 	};
 	Engine.prototype.currentLook = function() {
 		if( this.override ) return F.look( this.override );
-		return F.lookAt( this.flavours, this.knob );
+		return F.lookAt( this.flavors, this.knob );
 	};
 	// dt and now in seconds.
 	Engine.prototype.step = function( dt, now ) {

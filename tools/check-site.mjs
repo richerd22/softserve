@@ -2,7 +2,7 @@
 //   - no page errors
 //   - zero requests to any other site (every request is logged and printed)
 //   - works with JavaScript storage blocked (localStorage, sessionStorage, indexedDB, cookies all throw)
-//   - a link made on a phone opens on a laptop playing the same flavour
+//   - a link made on a phone opens on a laptop playing the same flavor
 // Also writes screenshots to sheets/site-*.png.
 //   node tools/check-site.mjs
 import { createRequire } from 'node:module';
@@ -38,20 +38,20 @@ async function open( contextOptions, link ) {
 	return { ctx, page, requests, errors };
 }
 
-// ---- phone: make a flavour, take its link ----
+// ---- phone: make a flavor, take its link ----
 const phone = await open( { ...devices[ 'iPhone 13' ] } );
 await phone.page.screenshot( { path: path.join( root, 'sheets/site-phone.png' ) } );
-await phone.page.fill( '#mname', 'Test Phone Flavour' );
+await phone.page.fill( '#mname', 'Test Phone Flavor' );
 await phone.page.evaluate( () => document.getElementById( 'mrandom' ).click() );
-await phone.page.fill( '#mname', 'Test Phone Flavour' );
-const made = await phone.page.evaluate( () => ( { code: window.SoftServeFlavour.write( window.__softserve.current() ), link: window.__softserve.link( window.__softserve.current() ) } ) );
+await phone.page.fill( '#mname', 'Test Phone Flavor' );
+const made = await phone.page.evaluate( () => ( { code: window.SoftServeFlavor.write( window.__softserve.current() ), link: window.__softserve.link( window.__softserve.current() ) } ) );
 console.log( '     phone made:', made.code );
 console.log( '     link:', made.link.replace( /^.*#/, '#' ) );
 
 // ---- laptop: open that link ----
 const laptop = await open( { viewport: { width: 1440, height: 900 } }, url + made.link.replace( /^[^#]*/, '' ) );
-const playing = await laptop.page.evaluate( () => window.SoftServeFlavour.write( window.__softserve.current() ) );
-say( playing === made.code, 'a link made on a phone plays the same flavour on a laptop' );
+const playing = await laptop.page.evaluate( () => window.SoftServeFlavor.write( window.__softserve.current() ) );
+say( playing === made.code, 'a link made on a phone plays the same flavor on a laptop' );
 await laptop.page.screenshot( { path: path.join( root, 'sheets/site-laptop-top.png' ) } );
 for( const id of [ 'play', 'make', 'tubs', 'get' ] ) {
 	await laptop.page.evaluate( id => document.getElementById( id ).scrollIntoView( { behavior: 'instant' } ), id );
@@ -62,7 +62,7 @@ for( const id of [ 'play', 'make', 'tubs', 'get' ] ) {
 // ---- a broken link changes nothing and says why ----
 const broken = await open( { viewport: { width: 1000, height: 700 } }, url + '#softserve1/Bad/123/soft+60' );
 const toast = await broken.page.textContent( '#toast' );
-say( /broken flavour/.test( toast ), 'a broken link says why: "' + toast + '"' );
+say( /broken flavor/.test( toast ), 'a broken link says why: "' + toast + '"' );
 
 // ---- paste box ----
 await laptop.page.fill( '#paste', 'softserve1 / Pasted / 112233 445566 778899 AABBCC' );
@@ -76,8 +76,8 @@ say( tubCount >= 1, `gallery shows ${ tubCount } tubs` );
 const [ dl ] = await Promise.all( [ laptop.page.waitForEvent( 'download' ), laptop.page.locator( '.tubcard .meta button' ).first().click() ] );
 const fs = await import( 'node:fs' );
 const text = fs.readFileSync( await dl.path(), 'utf8' );
-const F = require( path.join( root, 'site/js/flavour.js' ) );
-say( F.parseTub( text ).flavours.length === 8, `Download tub gives a file the reader loads (${ dl.suggestedFilename() })` );
+const F = require( path.join( root, 'site/js/flavor.js' ) );
+say( F.parseTub( text ).flavors.length === 8, `Download tub gives a file the reader loads (${ dl.suggestedFilename() })` );
 
 // ---- requests and errors ----
 for( const p of [ phone, laptop, broken ] ) {
