@@ -461,7 +461,9 @@ void SoftServe::MakeYourOwn( bool on )
 			double rgb[ 3 ];
 			ss::LabToSrgb( look.lab[ i ], rgb );
 			RgbToHsv( rgb, hsb[ i ][ 0 ], hsb[ i ][ 1 ], hsb[ i ][ 2 ] );
-			RaiseParamEvent( HueID( i ), FF_EVENT_FLAG_VALUE );
+			// Resolume moves the picker only when every part gets an event, not hue alone (probe row 6).
+			for( int part = 0; part < 4; ++part )
+				RaiseParamEvent( HueID( i ) + part, FF_EVENT_FLAG_VALUE );
 		}
 		makeSoft  = look.soft;
 		makeGrain = look.grain;

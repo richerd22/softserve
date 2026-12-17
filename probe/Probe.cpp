@@ -41,6 +41,8 @@ enum
 	P_B_BRI,
 #if defined( PROBE_B )
 	P_ADDED,         // build B only
+	P_PUSH,          // B only, row 6b: event: move things from code, raising a value event on every part
+	P_PUSHED,        // B only, row 6b: a plain slider the code moves
 #endif
 	P_COUNT
 };
@@ -133,6 +135,8 @@ public:
 		SetParamInfo( P_B_BRI, "No alpha Bri", FF_TYPE_BRIGHTNESS, 1.0f );
 #if defined( PROBE_B )
 		SetParamInfo( P_ADDED, "Added in B", FF_TYPE_STANDARD, 0.75f );
+		SetParamInfo( P_PUSH, "Push values", FF_TYPE_EVENT, false );
+		SetParamInfo( P_PUSHED, "Pushed slider", FF_TYPE_STANDARD, 0.1f );
 #endif
 		values[ P_RENAME_ME ] = 0.5f;
 		values[ P_DISPLAY ]   = 0.25f;
@@ -141,7 +145,8 @@ public:
 		values[ P_B_HUE ]                                           = 0.6f;
 		values[ P_B_SAT ] = values[ P_B_BRI ] = 1.0f;
 #if defined( PROBE_B )
-		values[ P_ADDED ] = 0.75f;
+		values[ P_ADDED ]  = 0.75f;
+		values[ P_PUSHED ] = 0.1f;
 #endif
 	}
 
@@ -252,6 +257,28 @@ public:
 			hidden = !hidden;
 			SetParamVisibility( P_HIDEABLE, !hidden, true );
 			break;
+#if defined( PROBE_B )
+		case P_PUSH:
+		{
+			// Row 6b: does the panel follow a value the code sets, for a plain slider, for a picker
+			// when every part (hue, sat, bri, alpha) gets an event, and for the list's selection?
+			values[ P_PUSHED ] = std::fmod( values[ P_PUSHED ] + 0.3f, 1.0f );
+			values[ P_A_HUE ]  = std::fmod( values[ P_A_HUE ] + 0.25f, 1.0f );
+			values[ P_B_HUE ]  = std::fmod( values[ P_B_HUE ] + 0.25f, 1.0f );
+			values[ P_A_SAT ]  = values[ P_B_SAT ] = values[ P_A_SAT ] > 0.75f ? 0.5f : 1.0f;
+			values[ P_A_BRI ]  = values[ P_B_BRI ] = values[ P_A_BRI ] > 0.75f ? 0.6f : 1.0f;
+			values[ P_A_ALPHA ] = values[ P_A_ALPHA ] > 0.75f ? 0.5f : 1.0f;
+			values[ P_LIST ]   = float( listSize - 1 );
+			for( unsigned int k : { (unsigned)P_PUSHED, (unsigned)P_A_HUE, (unsigned)P_A_SAT, (unsigned)P_A_BRI, (unsigned)P_A_ALPHA,
+			                        (unsigned)P_B_HUE, (unsigned)P_B_SAT, (unsigned)P_B_BRI, (unsigned)P_LIST } )
+				RaiseParamEvent( k, FF_EVENT_FLAG_VALUE );
+			char t[ 160 ];
+			std::snprintf( t, sizeof t, "pushed: slider %.2f, hues %.2f %.2f, sat %.2f, bri %.2f, alpha %.2f, list item %d",
+			               values[ P_PUSHED ], values[ P_A_HUE ], values[ P_B_HUE ], values[ P_A_SAT ], values[ P_A_BRI ], values[ P_A_ALPHA ], listSize - 1 );
+			Log( t );
+			break;
+		}
+#endif
 		}
 		return FF_SUCCESS;
 	}

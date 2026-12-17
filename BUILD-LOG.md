@@ -215,3 +215,17 @@ Apple command line tools only (Apple clang, the macOS SDK); no Xcode project, no
 **Not verified**
 
 - Nothing has been loaded in Resolume yet. Next: stop C, the probe (`probe/PROBE.md`).
+
+## Dec 17 - stop C, the probe, in Resolume Arena 7.29.0
+
+All 13 rows run with the owner at the MacBook; results are in `probe/PROBE.md`.
+The probe loaded and logged through Resolume, which confirms the export fix above.
+
+**Changed because of it**
+
+- Row 6: Resolume ignores a hue-only value event for a colour picker; it follows when every part (hue, sat, bri, alpha) gets one. `MakeYourOwn` now raises all four per picker.
+- Probe B gained **Push values** / **Pushed slider** (row 6b) to find that out. It also showed that setting an option list's value from code moves its selection, which Keep this one relies on.
+
+**Not verified**
+
+- Soft Serve itself has not been opened in Resolume yet (step 4 next). It is installed in Arena's Extra Effects; the probe folder is removed.
