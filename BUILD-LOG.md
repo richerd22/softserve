@@ -269,3 +269,5 @@ The probe loaded and logged through Resolume, which confirms the export fix abov
 - The site: Pages source and custom domain are the owner's clicks; CNAME is done.
 - The Flavor knob's text after a paste (see above).
 - Avenue and Windows: not tested.
+
+- Dec 17: the site is live at https://softserve.cold.fyi (Pages from Actions, HTTPS enforced). The first deploy failed on a GitHub race - the artifact was uploaded but not yet visible to deploy-pages 0.4 s later; a re-run passed.

@@ -2,7 +2,7 @@
 
 **A living gradient for Resolume.** Drop it in a clip slot. Leave it and it looks good. Touch one knob and it is an instrument. Free. Mac, Arena and Avenue.
 
-**[softserve.cold.fyi](https://softserve.cold.fyi)** - not live yet.
+**[softserve.cold.fyi](https://softserve.cold.fyi)**
 
 > Status: 1.0. Tested in Resolume Arena 7.29 on an Apple silicon Mac, 60 fps at 3840 x 2160. Signed and notarized. Not yet tested in Avenue or on Windows. See [BUILD-LOG.md](BUILD-LOG.md).
 
