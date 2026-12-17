@@ -6,27 +6,33 @@ name: Site
 on:
   workflow_dispatch:
   push:
-    paths: ["site/**"]
+    paths: ["site/**", ".github/workflows/pages.yml"]
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false     # never cancel a deploy halfway
 jobs:
-  deploy:
+  # Two jobs, as in GitHub's own Pages template: with upload and deploy in one job,
+  # deploy-pages twice asked for the artifact before GitHub listed it (Dec 17) and failed.
+  build:
     # Only the repository's default branch publishes.
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
