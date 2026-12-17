@@ -194,3 +194,24 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 - Neither workflow has run yet.
 - First workflow runs, on b1999d3: **Windows build passed** with Visual Studio on GitHub's Windows machine, and made `SoftServe-windows-not-tested` (290 KB). Still never loaded in Resolume on Windows. **Site failed** at "configure-pages", because Pages is not switched on in the repository settings yet - the owner's click (HANDOFF-MAC.md). It will pass once that is done.
 - A private preview of the site was put up as a Claude artifact so the owner could see it (same page, minus the page's own security header, which the artifact viewer's frame needs out). Downloads do not work inside that viewer; they do on the real site.
+
+## Dec 17 - first build on the MacBook (step 2 of HANDOFF-MAC)
+
+Apple command line tools only (Apple clang, the macOS SDK); no Xcode project, no cmake.
+
+**Found and fixed**
+
+- `plugin/build-mac.sh` built, but **exported nothing**: `-fvisibility=hidden` hid `plugMain`, and on the Mac `FFGL.h` gives it no export attribute. Resolume would not have found the entry point, so the plugin would never have loaded. The Linux test build does not use that flag, which is why the checks passed. Now the build drops the flag and exports exactly `_plugMain` and `_SetLogCallback` (the second so log lines reach Resolume's log; the probe reports through it).
+- `plugin/build-mac.sh probe` failed: `EXTRA_FLAGS=(...) bundle ...` - bash cannot set an array as a command prefix, so clang got the literal `()`. Now assigned on its own line.
+
+**Checked**
+
+- `build/Soft Serve/`, `build/Soft Serve.app`, `build/probe/A`, `build/probe/B` build; universal (arm64 + x86_64); `codesign --verify --deep --strict` passes on the app (ad-hoc).
+- `nm -gU` shows `_plugMain` and `_SetLogCallback` on both architectures in all bundles.
+- A tiny loader (dlopen, `plugMain(FF_GETINFO)`) reads back FFGL 2.1, `SFSV` "Soft Serve" and `SFPR` "SS Probe", both type 1 (source). No GL in that check.
+- `sh tools/test-all.sh`: all passed (plugin host check skipped - Linux only).
+- `installer/App.m` compiled with no changes needed.
+
+**Not verified**
+
+- Nothing has been loaded in Resolume yet. Next: stop C, the probe (`probe/PROBE.md`).

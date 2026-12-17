@@ -22,8 +22,12 @@ B="$OUT/SoftServe.bundle"
 SRC=(plugin/sdk.cpp plugin/src/flavour.cpp plugin/src/engine.cpp plugin/src/store.cpp plugin/src/SoftServe.cpp)
 
 CXXFLAGS=(-std=c++17 -O2 -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -Iplugin/ffgl
-          -DGL_SILENCE_DEPRECATION -Wall -Wno-unused-variable -Wno-deprecated-declarations -fvisibility=hidden)
+          -DGL_SILENCE_DEPRECATION -Wall -Wno-unused-variable -Wno-deprecated-declarations)
 FRAMEWORKS=(-framework OpenGL -framework Carbon -framework CoreFoundation)
+# Export exactly what the host looks up: plugMain (without it the plugin never loads) and
+# SetLogCallback (without it nothing reaches Resolume's log). Everything else stays private.
+# Not -fvisibility=hidden: on the Mac FFGL.h gives these no export attribute, so it would hide them.
+EXPORTS=(-Wl,-exported_symbol,_plugMain -Wl,-exported_symbol,_SetLogCallback)
 
 plist() {  # plist <file> <executable> <identifier> <package type> [extra xml]
   cat > "$1" <<PLIST
@@ -58,7 +62,7 @@ check_generated() {
 bundle() {
   local dir="$1" exe="$2" id="$3"; shift 3
   mkdir -p "$dir/Contents/MacOS"
-  clang++ -bundle "${CXXFLAGS[@]}" ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} "${FRAMEWORKS[@]}" -o "$dir/Contents/MacOS/$exe" "$@"
+  clang++ -bundle "${CXXFLAGS[@]}" ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} "${FRAMEWORKS[@]}" "${EXPORTS[@]}" -o "$dir/Contents/MacOS/$exe" "$@"
   plist "$dir/Contents/Info.plist" "$exe" "$id" BNDL
   sign "$dir"
 }
@@ -108,8 +112,10 @@ case "${1:-}" in
     ;;
   probe)
     rm -rf build/probe
-    EXTRA_FLAGS=()       bundle "build/probe/A/SSProbe.bundle" SSProbe fyi.cold.ffgl.SSProbe plugin/sdk.cpp probe/Probe.cpp
-    EXTRA_FLAGS=(-DPROBE_B) bundle "build/probe/B/SSProbe.bundle" SSProbe fyi.cold.ffgl.SSProbe plugin/sdk.cpp probe/Probe.cpp
+    EXTRA_FLAGS=()
+    bundle "build/probe/A/SSProbe.bundle" SSProbe fyi.cold.ffgl.SSProbe plugin/sdk.cpp probe/Probe.cpp
+    EXTRA_FLAGS=(-DPROBE_B)
+    bundle "build/probe/B/SSProbe.bundle" SSProbe fyi.cold.ffgl.SSProbe plugin/sdk.cpp probe/Probe.cpp
     echo "Built build/probe/A and build/probe/B"
     if [ "${2:-}" = "install" ]; then
       quit_first
