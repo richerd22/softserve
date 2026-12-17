@@ -192,3 +192,5 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 
 - Repository settings (Pages source, custom domain) could not be read or changed from here - the GitHub access refused that API. They are the owner's clicks in HANDOFF-MAC.md.
 - Neither workflow has run yet.
+- First workflow runs, on b1999d3: **Windows build passed** with Visual Studio on GitHub's Windows machine, and made `SoftServe-windows-not-tested` (290 KB). Still never loaded in Resolume on Windows. **Site failed** at "configure-pages", because Pages is not switched on in the repository settings yet - the owner's click (HANDOFF-MAC.md). It will pass once that is done.
+- A private preview of the site was put up as a Claude artifact so the owner could see it (same page, minus the page's own security header, which the artifact viewer's frame needs out). Downloads do not work inside that viewer; they do on the real site.
