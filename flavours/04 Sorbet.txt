@@ -1,0 +1,9 @@
+# Sorbet
+softserve1 / Lemon Sorbet / FFF3A3 FFE45C FFFBE0 F2C230 FFFFFF / soft 70 / grain 10 / move 35
+softserve1 / Raspberry Sorbet / E0245E FF6F91 FFC2D1 A3123F FFE8EE / soft 60 / grain 15 / move 40
+softserve1 / Mango / FFB347 FF8C1A FFD98A F26B1D FFF0C7 / soft 65 / grain 10 / move 40
+softserve1 / Blood Orange / C81D25 F26430 FF9E58 5E0B15 FFD0A8 / soft 55 / grain 15 / move 45
+softserve1 / Lime / C8F060 8FD13F EFFFB8 4E9A2A F7FFE6 / soft 65 / grain 10 / move 40
+softserve1 / Passion Fruit / F9C80E F86624 EA3546 662E9B FFE6A0 / soft 50 / grain 15 / move 50
+softserve1 / Watermelon / FF4F6D FF8FA3 2F8F4E FFD3DB 1B5E33 / soft 55 / grain 15 / move 45
+softserve1 / Blackcurrant / 3C0F3D 7B2A6E B44C9A E6A4D6 1E0620 / soft 55 / grain 20 / move 40

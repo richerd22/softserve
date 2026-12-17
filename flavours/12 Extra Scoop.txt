@@ -1,0 +1,9 @@
+# Extra Scoop
+softserve1 / Neapolitan / F4B6C2 FFF4E2 5A3221 E88FA1 F2E2C4 3B1F14 / soft 50 / grain 20 / move 40
+softserve1 / Cookies & Cream / F4F1EA 1C1A19 D9D4CA 3A3633 FFFFFF / soft 50 / grain 30 / move 35
+softserve1 / Rocky Road / 3A2015 F3E9DE 6B3E26 C7A27A 1E0F08 / soft 50 / grain 30 / move 45
+softserve1 / Pink Lemonade / FFD1DC FFF59D FF8FAB FFFBEA FFB3C6 / soft 70 / grain 10 / move 40
+softserve1 / Brick and Ivy / 8E3B2E 2F5D3A B5654A 1D3A24 D9A38A / soft 55 / grain 20 / move 35
+softserve1 / Velvet Hour / 1C0A14 4A1430 2A1A4A 8A2A50 0A050C / soft 60 / grain 25 / move 35
+softserve1 / Bubblegum Shock / FF4DD2 00E5FF FFF000 FF0080 0A0A1A / soft 40 / grain 20 / move 60
+softserve1 / Red Sky / 3A0A0A 8C1A1A E0441A FF9A3D 1A0505 / soft 55 / grain 20 / move 40

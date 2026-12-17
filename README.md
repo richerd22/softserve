@@ -45,7 +45,7 @@ softserve1 / Blue Raspberry / 0A1F5C 1E6BFF 8FD3FF F6F1E7 / soft 60 / grain 20 /
 
 A name, 4 to 6 colours, and three numbers from 0 to 100: how soft the blend is, how much grain, how far the colour moves. Anything after that the plugin does not know, it skips, so an old plugin reads a newer code.
 
-A **tub** is a text file with up to 8 of those lines. Lines starting with `#` are notes; the first one names the tub. The plugin reads every `.txt` file in the `Flavours` folder next to it, on top of the 24 built-in flavours. Keep this one writes `My Flavours.txt` there.
+A **tub** is a text file with up to 8 of those lines. Lines starting with `#` are notes; the first one names the tub. The plugin reads every `.txt` file in the `Flavours` folder next to it, on top of the 96 built-in flavours. Keep this one writes `My Flavours.txt` there.
 
 Make flavours in the browser at [softserve.cold.fyi](https://softserve.cold.fyi). It runs the same drawing code as the plugin, so what you see there is what Resolume draws. A link carries the flavour after the `#`, which never reaches a server.
 

@@ -29,3 +29,16 @@ Reply with the numbers to kill, and any renames. 96 stay, 8 per tub.
 - **Built in for now:** Classics (001-008), After Hours (042, 043, 046, 049, 050, 051, 053, 055) and Neon (056, 057, 059, 060, 062, 064, 066, 069) are the 24 compiled into the plugin today. After the cut, the first three tubs you keep become the built-ins.
 
 To change a palette: edit `tools/candidates.py`, run it, then `node tools/sheet.mjs candidates --w=320`.
+
+## The cut - made Dec 17
+
+The owner said: whatever you think best. 96 kept, 12 tubs of 8, all compiled into the plugin:
+
+01 Classics 001-008 / 02 After Hours 042 043 046 049 050 051 053 055 /
+03 Neon 056 057 059 060 062 064 066 069 / 04 Sorbet 015-021 024 /
+05 Boston 029-033 037 039 040 / 06 Pastel 070 071 072 074 075 078 079 081 /
+07 Warm 083 085 086 087 090 093 095 096 / 08 Cold 097-101 103 104 110 /
+09 Sunrise-Sunset 123-126 128-131 / 10 Mono 111-117 121 / 11 TPA 137-140 142 144-146 /
+12 Extra Scoop 009 011 014 027 038 054 067 133 - the best of what the other tubs had no room for.
+
+Guest stays out until people send flavours in. The rest of the candidates stay in this folder.

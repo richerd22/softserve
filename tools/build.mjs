@@ -29,7 +29,7 @@ const core = read( 'shader/core.glsl' );
 // Built-in tubs: the files in flavours/ whose names start with a number, in order.
 const tubFiles = fs.readdirSync( path.join( root, 'flavours' ) ).filter( f => /^\d+ .*\.txt$/.test( f ) ).sort();
 const tubs = tubFiles.map( f => ( { file: f.replace( /^\d+ /, '' ).replace( /\.txt$/, '' ), text: read( 'flavours/' + f ) } ) );
-const BUILTIN_TUBS = 3;   // how many tubs the plugin carries: 24 flavours
+const BUILTIN_TUBS = 12;  // how many tubs the plugin carries: all 96 flavours, so a clean install has every one
 
 const js = [ 'site/js/flavour.js', 'site/js/engine.js', 'site/js/gl.js' ].map( read ).join( '\n' );
 const safe = s => s.replace( /<\/script/gi, '<\\/script' ).replace( /<!--/g, '<\\!--' );

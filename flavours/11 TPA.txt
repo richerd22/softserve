@@ -1,0 +1,9 @@
+# TPA
+softserve1 / Brand Blue / 003FBA 34A1E5 FFFFFF 002A80 / soft 60 / grain 20 / move 35
+softserve1 / Alarm Box / E5170F 8A0D08 FF6A5C FFFFFF / soft 50 / grain 20 / move 45
+softserve1 / Hard Stop / E5170F 003FBA FFFFFF 0A0A0A / soft 40 / grain 20 / move 55
+softserve1 / Signal / 003FBA E5170F 34A1E5 FFFFFF 001F5C / soft 45 / grain 20 / move 50
+softserve1 / Deep Brand / 001F5C 003FBA 002A80 34A1E5 000F2E / soft 60 / grain 25 / move 35
+softserve1 / Blue Light / 003FBA 34A1E5 001F5C 6FB8EB / soft 55 / grain 20 / move 45
+softserve1 / Red Alert / E5170F 1A0302 8A0D08 FF6A5C 0A0A0A / soft 50 / grain 25 / move 50
+softserve1 / House Lights / FFFFFF 34A1E5 003FBA E5170F / soft 55 / grain 15 / move 45

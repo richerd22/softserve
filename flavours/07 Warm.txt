@@ -1,0 +1,9 @@
+# Warm
+softserve1 / Caramel / C8742A E8A45C F5D29E 8A4A18 FFF0D6 / soft 65 / grain 15 / move 35
+softserve1 / Honeycomb / F2A900 FFC93C FFE7A0 C47A00 5A3300 / soft 60 / grain 20 / move 40
+softserve1 / Pumpkin Spice / D9661F F2994A 8A3A12 F5C890 4A1E0A / soft 60 / grain 20 / move 35
+softserve1 / Cinnamon Roll / A65A2E D99A6C F5E1C8 6E3618 FFF6EA / soft 65 / grain 20 / move 35
+softserve1 / Saffron / F5A300 FFCC33 E06A00 FFE699 7A2E00 / soft 55 / grain 15 / move 45
+softserve1 / Hot Fudge Sundae / 2B120A FFF6EA 7A2E1A D91E36 F2D7B8 / soft 50 / grain 20 / move 45
+softserve1 / Marmalade / F27A12 FFA94D FFD299 B84A00 FFF0D9 / soft 60 / grain 15 / move 40
+softserve1 / Ginger Snap / 9C4A1A C97B3F E8B583 5E2A0C F5DCC0 / soft 60 / grain 25 / move 35

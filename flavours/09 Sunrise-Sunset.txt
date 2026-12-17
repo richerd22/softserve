@@ -1,0 +1,9 @@
+# Sunrise-Sunset
+softserve1 / First Light / 1A1F3A 4A4A7A E8A0A0 FFD9B3 FFF2E0 / soft 70 / grain 15 / move 30
+softserve1 / Golden Hour / FFB347 FF8A5C FFD27F F25F5C FFF0C2 / soft 65 / grain 15 / move 35
+softserve1 / Pink Sky / FFB3C6 FF8FAB FFD6A5 C77DFF FFE5EC / soft 70 / grain 10 / move 35
+softserve1 / Dusk Sherbet / 2E2A5A 7A4A8C E07A8A FFB38A 140F2E / soft 60 / grain 15 / move 40
+softserve1 / Tequila Sunrise / FF4D1A FF9933 FFD24D E01A4F FFF2B3 / soft 55 / grain 15 / move 45
+softserve1 / Blue Hour / 0A1433 1F3A73 4A6FB3 8AA3D9 05091A / soft 65 / grain 20 / move 35
+softserve1 / Sunset Swirl / FF6B35 F7C59F 2E294E EFEFD0 D7263D / soft 50 / grain 15 / move 50
+softserve1 / Afterlight / 3A1F4A 8A3A6E E86A5A FFB36B 1A0F26 / soft 60 / grain 15 / move 40

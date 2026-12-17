@@ -171,3 +171,24 @@ Per milestone: what was built, what was checked and how, what is not verified, w
 
 - Mac folder (Remote Control) - to build, run the probe, and get Soft Serve into Resolume (stops C and D).
 - Stop G (sign, notarize, release, go public with the site), stop H (the workflow, who tests on Windows), stop I (send or not).
+
+## Dec 17 - answers, and the wrap-up before the Mac
+
+**The owner said**
+
+- Stop F: "whatever u think best". The builder made the cut: 96 in 12 tubs (`flavours/candidates/CUT.md`). Guest is the 12th draft tub's place taken by Extra Scoop, the best leftovers.
+- Stop E: GitHub Pages is fine. The workflow is now in `.github/workflows/pages.yml`.
+- The red: E5170F is fine. No tie-ins needed - it just has to be dope on its own.
+- Stop H: get it done. `.github/workflows/windows.yml` added. Testers: maybe the Bijou PC after a run; nothing else.
+- Overall: get it done and live. Release follows once it works in Resolume.
+
+**Changed**
+
+- All 12 tubs are compiled into the plugin (not 24 flavours plus files), so a clean install has all 96 on the knob and updates never have to touch the Flavours folder. Checked in the test host: the Tub list shows all 12.
+- Both workflows run only on the repository's default branch (this branch - there is no main).
+- `docs/HANDOFF-MAC.md` - everything left, for the MacBook chat, plus the owner's clicks for Pages and DNS.
+
+**Not verified**
+
+- Repository settings (Pages source, custom domain) could not be read or changed from here - the GitHub access refused that API. They are the owner's clicks in HANDOFF-MAC.md.
+- Neither workflow has run yet.

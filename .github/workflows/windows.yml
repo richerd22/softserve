@@ -1,5 +1,4 @@
-# DRAFT - not active. Stop H: no workflow is added without the owner's yes.
-# To use it: move this file to .github/workflows/windows.yml.
+# Builds the Windows plugin. Approved at stop H, Dec 17. Not tested on Windows by anyone yet.
 # It builds the Windows plugin on GitHub's Windows machines and keeps the result
 # as a downloadable artifact of the run. It publishes nothing and signs nothing.
 # Only GitHub's own actions are used. GLEW comes from the FFGL SDK at the pinned commit.
@@ -7,12 +6,12 @@ name: Windows build
 on:
   workflow_dispatch:
   push:
-    branches: [main]
     paths: ["plugin/**", "shader/**", "flavours/*.txt"]
 permissions:
   contents: read
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

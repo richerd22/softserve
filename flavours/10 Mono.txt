@@ -1,0 +1,9 @@
+# Mono
+softserve1 / Milk / FFFFFF F5F3EF E8E5DE FAF8F4 / soft 85 / grain 20 / move 25
+softserve1 / Charcoal / 1A1A1A 2E2E2E 454545 0D0D0D / soft 65 / grain 30 / move 30
+softserve1 / All Strawberry / FFD6DE F7A1B2 E8586E B32E48 / soft 65 / grain 15 / move 35
+softserve1 / All Blueberry / D9DEFF 9CA6F0 5A66D1 2A3399 / soft 65 / grain 15 / move 35
+softserve1 / All Lime / EFFFC2 C8F060 8FD13F 4E9A2A / soft 65 / grain 15 / move 35
+softserve1 / All Mango / FFE6B3 FFC266 FF9E1A D96E00 / soft 65 / grain 15 / move 35
+softserve1 / All Grape / EAD9F5 C79BE6 9A5AD1 5E2A99 / soft 65 / grain 15 / move 35
+softserve1 / All Cherry / FFC2CC E04A5F A3122E 5E0A18 / soft 60 / grain 15 / move 40

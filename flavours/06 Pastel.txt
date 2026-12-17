@@ -1,0 +1,9 @@
+# Pastel
+softserve1 / Strawberry Milk / FFD6DE FFC2CF FFF0F3 F5A9B8 FFFFFF / soft 80 / grain 10 / move 30
+softserve1 / Lavender Honey / E6DDF5 D1C2EB F5E9C9 FFF8E7 BBA8DE / soft 80 / grain 10 / move 30
+softserve1 / Baby Blue / D6ECFF B8DCFF F0F8FF 9CCBF5 FFFFFF / soft 80 / grain 10 / move 30
+softserve1 / Peach Melba / FFE0CC FFC9AD FFF3EB F7D0D9 FFB89A / soft 80 / grain 10 / move 30
+softserve1 / Mint Cream / D9F7EA C2F0DC F2FFF9 A8E6CC FFFFFF / soft 80 / grain 10 / move 30
+softserve1 / Cotton Candy / FFC8E8 C8E8FF FFE6F5 E6F5FF FFFFFF / soft 75 / grain 10 / move 35
+softserve1 / Rainbow Sherbet / FFC2D1 FFE0A3 C8F0B0 B8DCFF F0C8F0 / soft 70 / grain 10 / move 40
+softserve1 / Sea Glass / CFEDE6 A8DCD1 E8F7F3 8CC7BA D6E9F0 / soft 80 / grain 15 / move 30

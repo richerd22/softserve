@@ -1,0 +1,9 @@
+# Cold
+softserve1 / Glacier / E6F4FA B3DCEE 7FC1DE FFFFFF 4A93B8 / soft 75 / grain 15 / move 30
+softserve1 / Blue Ice / 1E4FD9 6B9BFF B3CCFF E6EEFF 0A2266 / soft 60 / grain 15 / move 40
+softserve1 / Frozen Lake / 0E3A5A 2A6F99 9CC9E0 E8F4FA 06202F / soft 65 / grain 20 / move 30
+softserve1 / Peppermint / FFFFFF E8F7F2 C8102E 9FE0C8 FFE6EA / soft 55 / grain 15 / move 45
+softserve1 / Arctic Berry / 2A2F6B 5A5FB3 A8AEF0 E6E8FF 7A3F8C / soft 60 / grain 15 / move 40
+softserve1 / Ice Blue Slush / 8FE3FF 3DC1F2 E0F8FF 0A8AC7 FFFFFF / soft 65 / grain 15 / move 40
+softserve1 / Wintergreen / 0F4D3A 2A8A66 7FD1B0 E6FFF5 062A20 / soft 60 / grain 20 / move 35
+softserve1 / Cold Brew / 1A120D 3D2E24 6E5A4A A8C4D1 0D0906 / soft 60 / grain 25 / move 35
