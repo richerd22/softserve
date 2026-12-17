@@ -4,7 +4,7 @@
 
 **[softserve.cold.fyi](https://softserve.cold.fyi)** - not live yet.
 
-> Status: built and tested on Linux in a test host. Not yet run in Resolume, not yet built on a Mac, no release yet. See [BUILD-LOG.md](BUILD-LOG.md).
+> Status: 1.0. Tested in Resolume Arena 7.29 on an Apple silicon Mac, 60 fps at 3840 x 2160. Signed and notarized. Not yet tested in Avenue or on Windows. See [BUILD-LOG.md](BUILD-LOG.md).
 
 Soft color that drifts and folds into itself, with no hard edges and no loop you can spot. Made to sit under everything else on the wall.
 

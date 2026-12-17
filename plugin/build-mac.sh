@@ -81,6 +81,7 @@ build_plugin_folder() {
   rm -rf "$OUT"
   bundle "$B" SoftServe fyi.cold.ffgl.SoftServe "${SRC[@]}"
   mkdir -p "$OUT/Flavors"
+  cp plugin/ffgl/LICENSE.md "$OUT/FFGL license.md"   # FFGL is BSD: binaries carry its notice
   echo "Built $OUT"
 }
 

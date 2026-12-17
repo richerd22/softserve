@@ -25,5 +25,5 @@ cl /nologo /LD /std:c++17 /O2 /EHsc /MT /W3 /utf-8 /DGLEW_STATIC /DNOMINMAX ^
    /Fe"build\Soft Serve\SoftServe.dll" ^
    /link "%GLEW%\lib\Release\x64\glew32s.lib" opengl32.lib user32.lib gdi32.lib
 if errorlevel 1 exit /b 1
-copy /y plugin\ffgl\LICENSE.md "build\Soft Serve\FFGL licence.md" >nul
+copy /y plugin\ffgl\LICENSE.md "build\Soft Serve\FFGL license.md" >nul
 echo Built build\Soft Serve\SoftServe.dll
